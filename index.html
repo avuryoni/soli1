@@ -153,6 +153,14 @@ ul.clean{padding-inline-start:20px;margin:6px 0 12px} ul.clean li{margin:5px 0}
 .page-head .ic{width:52px;height:52px;border-radius:16px;background:var(--brand-soft);color:var(--brand-dark);display:flex;align-items:center;justify-content:center;flex:none}
 .page-head .ic svg.i{width:28px;height:28px}
 .page-head h1{margin:0}
+.flow{list-style:none;padding:0;margin:12px 0 0;counter-reset:fl}
+.flow li{position:relative;padding:0 0 18px;padding-inline-start:48px;counter-increment:fl}
+.flow li::before{content:counter(fl);position:absolute;inset-inline-start:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--night);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.flow li::after{content:"";position:absolute;inset-inline-start:16px;top:38px;bottom:4px;width:2px;background:var(--line)}
+.flow li:last-child{padding-bottom:0}.flow li:last-child::after{display:none}
+.tbl{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:6px}
+.tbl td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top;text-align:start}
+.tbl td:first-child{font-weight:600;white-space:nowrap;width:1%;padding-inline-start:0}
 footer{background:var(--night);color:#C9D4E3;padding:26px 0 40px;font-size:14.5px}
 footer a{color:#fff} footer .wrap{max-width:1100px}
 .toast{position:fixed;inset-inline:0;bottom:20px;display:flex;justify-content:center;pointer-events:none;z-index:50}
@@ -212,6 +220,37 @@ const store = {
 const I18N = {
 he:{
   appName:"חברים לדרך", otherLang:"العربية",
+  nav_guide:"איך המערכת עובדת",
+  guideIntro:"העמוד הזה מיועד למלווים ולרכזים. הוא מסביר מה קורה מהרגע שמישהו מבקש ליווי ועד שהליווי מתקיים.",
+  guideNoAccess:"העמוד הזה מיועד למלווים ולרכזים. כדי לראות אותו, הצטרפו לרשת המלווים.",
+  guideFlowT:"התהליך שלב אחר שלב",
+  guideFlow:[
+    ["בקשה","מי שמבקש ליווי ממלא טופס: עיר ושכונה, יעד, מתי, סוג הליווי והעדפות. הבקשה לא מתפרסמת באתר."],
+    ["הצעה","רכז או רכזת מהעיר בוחרים מלווה מתוך רשימה שהמערכת מציעה, ושולחים לו את הבקשה."],
+    ["תשובת המלווה","המלווה רואה באזור האישי תקציר של הבקשה, בלי שם משפחה, טלפון או כתובת מדויקת, ועונה ״מתאים לי״ או ״לא הפעם״."],
+    ["אישור המבקש","אם המלווה הסכים, המבקש רואה כרטיס עם השם הפרטי, האות הראשונה של שם המשפחה, קישור לפרופיל ותג אימות, ומאשר או מסרב."],
+    ["יוצאים לדרך","אחרי ששני הצדדים מאשרים, כל אחד רואה את הטלפון של השני, ומתאמים ישירות את נקודת המפגש."],
+    ["הגעתי בשלום","בסוף הדרך המבקש לוחץ ״הגעתי בשלום״. בליווי חד־פעמי, אם הכפתור לא נלחץ עד שעתיים אחרי השעה שנקבעה, הרכזים מקבלים התראה ובודקים שהכול בסדר."]],
+  guideMatchT:"איך המערכת מציעה מלווים",
+  guideMatchIntro:"המערכת לא מתאימה לבד. היא מציגה לרכז עד שישה מלווים מתאימים, והרכז מחליט. כדי שמלווה יופיע ברשימה, כל התנאים האלה צריכים להתקיים:",
+  guideMust:[
+    ["עיר","אחת הערים שהמלווה סימן היא עיר היציאה של הבקשה."],
+    ["סוג ליווי","יש לפחות סוג ליווי אחד שגם המבקש ביקש וגם המלווה הציע."],
+    ["רמת אימות","מלווה שעוד לא עבר שיחת היכרות מתאים רק לליווי בטלפון."],
+    ["רכב","נסיעה ברכב של המלווה מתאימה רק למי שסימן שיש לו רכב."],
+    ["מגדר","אם המבקש ביקש מלווה אישה או גבר, מופיעים רק מלווים מהמגדר הזה."]],
+  guideRankT:"מה מקדם מלווה ברשימה",
+  guideRank:["יותר סוגי ליווי משותפים.","שפה משותפת.","זמינות בימים של הבקשה.","זמינות בחלק היום שבו נופלת השעה המשוערת."],
+  guideLevelsT:"רמות אימות",
+  guideLevels:[
+    ["רשום","מיד אחרי ההצטרפות. אפשר ללוות בטלפון בלבד."],
+    ["מאומת","אחרי שיחת היכרות עם רכז ובדיקת הפרופיל ברשת החברתית. אפשר ללוות בכל הדרכים שסימנתם."],
+    ["מושהה","אחרי דיווח או בעיה. החשבון לא מקבל הצעות עד שהרכזים בודקים."]],
+  guideTipsT:"חשוב לדעת",
+  guideTips:["כרגע לא נשלחות התראות במייל. כדאי להיכנס לאזור האישי מדי פעם, והרכזים יעדכנו גם בטלפון כשיש בקשה בשבילכם.","מותר לסרב להצעה בלי להסביר.","אם משהו קרה בדרך, לוחצים ״דיווח לרכזים״ בכרטיס הליווי.","פרטי המבקשים נשארים בינכם. לא מצלמים, לא מפרסמים ולא מעבירים הלאה."],
+  guideCoordT:"לרכזים: מה המערכת עדיין לא בודקת",
+  guideCoord:["שכונה ויעד: ההתאמה היא לפי עיר היציאה בלבד. כדאי לבדוק שהמלווה באמת קרוב.","מקומות ברכב: המערכת לא משווה את מספר הנוסעים למקומות הפנויים.","עומס: מלווה עם כמה ליווים פעילים מופיע כמו מלווה פנוי.","סירוב קודם: מלווה שסירב יכול להופיע שוב לאותה בקשה.","התראות: המלווה לא מקבל מייל על הצעה. כדאי להודיע לו גם בטלפון."],
+  guideCoordOnly:"רק רכזים רואים את החלק הזה.",
   heroT:"הולכים יחד, מגיעים בשלום", heroSub2:"מתנדבים ומתנדבות, יהודים וערבים, מלווים אתכם בדרך לעבודה, ללימודים ובחזרה הביתה. בחינם, בהתנדבות, בכבוד.",
   privacyPre:"קראתי את ", privacyLink:"מדיניות הפרטיות", privacyPost:" ואני מסכים/ה לה", writeUs:"שליחת מייל", optional:"(לא חובה)",
   picked:"התאריך שנבחר:", dateNone:"בחרו תאריך בלוח", escort:"מלווה", privacyFullT:"מדיניות פרטיות",
@@ -316,6 +355,37 @@ he:{
 },
 ar:{
   appName:"رفاق الطريق", otherLang:"עברית",
+  nav_guide:"كيف يعمل النظام",
+  guideIntro:"هذه الصفحة مخصّصة للمرافقين والمنسّقين. تشرح ما يحدث منذ لحظة طلب المرافقة وحتى تنفيذها.",
+  guideNoAccess:"هذه الصفحة مخصّصة للمرافقين والمنسّقين. لرؤيتها، انضمّوا إلى شبكة المرافقين.",
+  guideFlowT:"المسار خطوة بخطوة",
+  guideFlow:[
+    ["الطلب","يعبّئ طالب المرافقة نموذجًا: المدينة والحي، الوجهة، الموعد، نوع المرافقة والتفضيلات. الطلب لا يُنشر في الموقع."],
+    ["الاقتراح","يختار منسّق أو منسّقة من المدينة مرافقًا من قائمة يقترحها النظام، ويرسلون إليه الطلب."],
+    ["ردّ المرافق","يرى المرافق في صفحة حسابه ملخّصًا للطلب، بدون اسم العائلة أو الهاتف أو العنوان الدقيق، ويجيب «يناسبني» أو «ليس هذه المرة»."],
+    ["موافقة طالب المرافقة","إذا وافق المرافق، يرى طالب المرافقة بطاقة فيها الاسم الشخصي، والحرف الأول من اسم العائلة، ورابط الملف الشخصي وشارة التوثيق، ثم يوافق أو يرفض."],
+    ["الانطلاق","بعد موافقة الطرفين، يرى كل طرف رقم هاتف الآخر، وينسّقان نقطة اللقاء مباشرة."],
+    ["وصلت بسلام","في نهاية الطريق يضغط طالب المرافقة «وصلت بسلام». في المرافقة لمرة واحدة، إذا لم يُضغط الزرّ خلال ساعتين من الموعد، يتلقّى المنسّقون تنبيهًا ويتأكّدون من أنّ كل شيء على ما يرام."]],
+  guideMatchT:"كيف يقترح النظام المرافقين",
+  guideMatchIntro:"النظام لا يطابق وحده. يعرض على المنسّق حتى ستة مرافقين مناسبين، والمنسّق هو من يقرّر. كي يظهر المرافق في القائمة، يجب أن تتحقّق كل هذه الشروط:",
+  guideMust:[
+    ["المدينة","إحدى المدن التي اختارها المرافق هي مدينة الانطلاق في الطلب."],
+    ["نوع المرافقة","يوجد نوع مرافقة واحد على الأقل طلبه طالب المرافقة وعرضه المرافق."],
+    ["مستوى التوثيق","المرافق الذي لم يُجرِ محادثة التعارف بعد يناسب المرافقة الهاتفية فقط."],
+    ["السيارة","السفر في سيارة المرافق يناسب فقط من أشار إلى أنّ لديه سيارة."],
+    ["النوع الاجتماعي","إذا طلب طالب المرافقة مرافقًا امرأةً أو رجلًا، يظهر فقط المرافقون من هذا النوع."]],
+  guideRankT:"ما الذي يرفع المرافق في القائمة",
+  guideRank:["أنواع مرافقة مشتركة أكثر.","لغة مشتركة.","التوفّر في أيام الطلب.","التوفّر في الفترة التي تقع فيها الساعة التقريبية."],
+  guideLevelsT:"مستويات التوثيق",
+  guideLevels:[
+    ["مسجَّل","فور الانضمام. يمكن المرافقة عبر الهاتف فقط."],
+    ["معتمَد","بعد محادثة تعارف مع منسّق وفحص الملف الشخصي على وسائل التواصل الاجتماعي. يمكن المرافقة بكل الطرق التي اخترتموها."],
+    ["موقوف","بعد بلاغ أو مشكلة. لا يتلقّى الحساب اقتراحات حتى يفحص المنسّقون الأمر."]],
+  guideTipsT:"من المهم أن تعرفوا",
+  guideTips:["حاليًا لا تُرسَل تنبيهات بالبريد الإلكتروني. يُستحسن الدخول إلى صفحة حسابكم من حين لآخر، وسيُعلمكم المنسّقون هاتفيًا أيضًا عندما يصل طلب لكم.","يحقّ لكم رفض الاقتراح دون تفسير.","إذا حدث شيء في الطريق، اضغطوا «إبلاغ المنسّقين» في بطاقة المرافقة.","تفاصيل طالبي المرافقة تبقى بينكم. لا تصوير ولا نشر ولا نقل لأي جهة."],
+  guideCoordT:"للمنسّقين: ما لا يفحصه النظام بعد",
+  guideCoord:["الحي والوجهة: المطابقة حسب مدينة الانطلاق فقط. يُستحسن التأكّد من أنّ المرافق قريب فعلًا.","مقاعد السيارة: لا يقارن النظام عدد المسافرين بالمقاعد المتاحة.","العبء: المرافق الذي لديه عدّة مرافقات جارية يظهر كأيّ مرافق متاح.","رفض سابق: المرافق الذي رفض قد يظهر مجددًا للطلب نفسه.","التنبيهات: لا يتلقّى المرافق بريدًا إلكترونيًا عن الاقتراح. يُستحسن إعلامه هاتفيًا أيضًا."],
+  guideCoordOnly:"هذا القسم يظهر للمنسّقين فقط.",
   heroT:"نمشي معًا، ونصل سالمين", heroSub2:"متطوّعون ومتطوّعات، يهود وعرب، يرافقونكم في طريقكم إلى العمل أو الدراسة، وفي طريق العودة إلى البيت. مجانًا، بروح التطوّع، وبما يصون كرامتكم.",
   privacyPre:"قرأت ", privacyLink:"سياسة الخصوصية", privacyPost:" وأوافق عليها", writeUs:"إرسال بريد إلكتروني", optional:"(اختياري)",
   picked:"التاريخ المختار:", dateNone:"اختاروا تاريخًا من التقويم", escort:"المرافق", privacyFullT:"سياسة الخصوصية",
@@ -708,6 +778,7 @@ function header(){
       <a class="hide-sm" href="#safety">${t("nav_safety")}</a>
       <a class="hide-sm" href="#about">${t("nav_about")}</a>
       ${SESSION ? `<a href="#me">${t("nav_me")}</a>` : ""}
+      ${(PROFILE?.is_volunteer || isCoord) ? `<a class="hide-sm" href="#guide">${t("nav_guide")}</a>` : ""}
       ${isCoord ? `<a href="#admin">${t("nav_admin")}</a>` : ""}
       ${SESSION ? `<button data-act="logout">${t("nav_logout")}</button>` : `<a href="#login">${t("nav_login")}</a>`}
       <button class="lang" data-act="lang">${t("otherLang")}</button>
@@ -897,7 +968,7 @@ async function viewMe(){
     const lvlBadge = lvl >= 2 ? `<span class="badge green">✓ ${t("lvl2")}</span>` : lvl === 1 ? `<span class="badge amber">${t("lvl1")}</span>` : `<span class="badge red">${t("lvlBlocked")}</span>`;
     const cards = vms.map(m => matchCardForVolunteer(m)).join("");
     volSection = `<h2>${t("myEscorts")}</h2>
-      <div class="row" style="justify-content:space-between">${lvlBadge}<a href="#volunteer" class="small">${t("editVol")}</a></div>
+      <div class="row" style="justify-content:space-between">${lvlBadge}<span class="row small"><a href="#guide">${t("nav_guide")}</a><a href="#volunteer">${t("editVol")}</a></span></div>
       ${cards || `<div class="card empty">${t("noProposals")}</div>`}`;
   } else {
     volSection = `<h2>${t("myEscorts")}</h2><div class="card"><p>${t("notVolunteer")}</p><a class="btn secondary small" href="#volunteer">${t("ctaGive")}</a></div>`;
@@ -1033,9 +1104,25 @@ async function viewAdmin(){
       <div class="row" style="margin-top:6px">${v.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${v.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${v.id}" data-l="-1">${t("block")}</button>`}</div></div></div></div>`).join("");
   }
   return `<h1>${t("adminTitle")}</h1>
-    <p class="small muted">${icon("pin")} ${myCities.map(cityName).join(", ")}</p>
+    <p class="small muted">${icon("pin")} ${myCities.map(cityName).join(", ")} · <a href="#guide">${t("nav_guide")}</a></p>
     <div class="tabs">${tabs.map(([k,n]) => `<button class="${adminTab===k?"on":""}" data-act="tab" data-t="${k}">${t("tab_"+k)}${n?`<span class="count">${n}</span>`:""}</button>`).join("")}</div>
     ${body || `<div class="card empty">${t("noItems")}</div>`}`;
+}
+
+function viewGuide(){
+  const isCoord = PROFILE && ["coordinator","admin"].includes(PROFILE.role);
+  if (!(PROFILE?.is_volunteer || isCoord)) return `<div class="card empty"><p>${t("guideNoAccess")}</p><a class="btn primary small" href="#volunteer">${t("ctaGive")}</a></div>`;
+  const rows = (arr) => `<table class="tbl">${arr.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>`;
+  const list = (arr) => `<ul class="clean">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  return `<div class="page-head"><div class="ic">${icon("info")}</div><h1>${t("nav_guide")}</h1></div>
+  <p class="muted">${t("guideIntro")}</p>
+  <div class="card"><h3>${t("guideFlowT")}</h3>
+    <ol class="flow">${t("guideFlow").map(([a,b]) => `<li><b>${esc(a)}</b><div class="small muted">${esc(b)}</div></li>`).join("")}</ol></div>
+  <div class="card"><h3>${t("guideMatchT")}</h3><p class="small">${t("guideMatchIntro")}</p>${rows(t("guideMust"))}
+    <h3 style="margin-top:18px">${t("guideRankT")}</h3>${list(t("guideRank"))}</div>
+  <div class="card"><h3>${t("guideLevelsT")}</h3>${rows(t("guideLevels"))}</div>
+  <div class="card"><h3>${t("guideTipsT")}</h3>${list(t("guideTips"))}</div>
+  ${isCoord ? `<div class="card" style="background:var(--amber-soft);border:0"><h3>${t("guideCoordT")}</h3><p class="hint" style="margin-top:0">${t("guideCoordOnly")}</p>${list(t("guideCoord"))}</div>` : ""}`;
 }
 
 function viewSafety(){
@@ -1085,9 +1172,10 @@ async function render(){
     else if (path === "safety") content = viewSafety();
     else if (path === "about") content = viewAbout();
     else if (path === "privacy") content = viewPrivacy();
+    else if (path === "guide") content = (await needLogin("guide")) ? "" : viewGuide();
     else content = await viewHome();
   } catch(e){ console.error(e); content = `<div class="notice err">${t("error")}</div>`; }
-  const isHome = path === "" || !["login","request","volunteer","thanks-need","thanks-give","me","admin","safety","about","privacy"].includes(path);
+  const isHome = path === "" || !["login","request","volunteer","thanks-need","thanks-give","me","admin","safety","about","privacy","guide"].includes(path);
   app.innerHTML = header() + (isHome ? `<main class="home">${content}</main>` : `<main><div class="wrap">${content}</div></main>`) + footer();
   bindForms();
 }
