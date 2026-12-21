@@ -7,120 +7,177 @@
 <meta name="claude:search" content="Bilingual Hebrew and Arabic volunteer escort matching website, demo version. People request an escort for a walk, bus ride, car ride or phone call along their route, volunteers sign up, and coordinators match them. Warm terracotta and green design with a personal area, safety rules and a coordinator dashboard.">
 <meta name="description" content="מתנדבים ומתנדבות מלווים בדרך לעבודה, ללימודים ובחזרה הביתה · متطوعون ومتطوعات يرافقونك في الطريق">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800&family=Noto+Sans+Hebrew:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;600;800&family=Noto+Sans+Hebrew:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FBF6EE; --card:#FFFFFF; --ink:#2A2622; --muted:#6F665D; --line:#E9E0D3;
-  --brand:#C8553D; --brand-ink:#FFFFFF; --brand-soft:#F7E3DC;
-  --green:#2F7D6B; --green-soft:#DDEFE9; --amber:#B7791F; --amber-soft:#FBEED5;
+  --bg:#FFF8EE; --card:#FFFFFF; --ink:#1F2A37; --muted:#5B6472; --line:#EADFCF;
+  --night:#1E3A5F; --night2:#2C4D75; --sun:#F6C26B; --cream:#FFF3E2;
+  --brand:#E4572E; --brand-dark:#C4421D; --brand-soft:#FCE3D9;
+  --green:#2E8B6E; --green-soft:#DCF1E8; --amber:#B7791F; --amber-soft:#FBEED5;
   --red:#B42318; --red-soft:#FDE8E7;
-  --radius:16px; --shadow:0 1px 2px rgba(42,38,34,.06),0 4px 16px rgba(42,38,34,.06);
+  --radius:18px; --shadow:0 1px 2px rgba(31,42,55,.05),0 8px 24px rgba(31,42,55,.07);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:"Noto Sans Hebrew","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
-[lang=ar] body, body.ar{font-family:"Noto Sans Arabic","Noto Sans Hebrew",system-ui,Arial,sans-serif}
-a{color:var(--brand)}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header.top{position:sticky;top:0;z-index:10;background:rgba(251,246,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:10px;height:60px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:var(--ink);font-size:18px;white-space:nowrap}
-.logo svg{flex:none}
-nav.main{display:flex;gap:4px;margin-inline-start:auto;align-items:center;flex-wrap:nowrap;overflow-x:auto}
-nav.main a,nav.main button{font:inherit;font-size:15px;background:none;border:0;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:10px;cursor:pointer;white-space:nowrap}
-nav.main a:hover,nav.main button:hover{background:var(--brand-soft)}
-.lang{border:1px solid var(--line)!important;font-weight:600}
+body{font-family:"Rubik","Noto Sans Hebrew","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6;overflow-x:clip}
+a{color:var(--brand-dark)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:10;background:var(--night);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:10px;height:62px;max-width:1100px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:#fff;font-size:19px;white-space:nowrap}
+nav.main{display:flex;gap:2px;margin-inline-start:auto;align-items:center;overflow-x:auto}
+nav.main a,nav.main button{font:inherit;font-size:15px;background:none;border:0;color:#fff;text-decoration:none;padding:7px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;opacity:.92}
+nav.main a:hover,nav.main button:hover{background:rgba(255,255,255,.12);opacity:1}
+nav.main .lang{border:1.5px solid rgba(255,255,255,.4);font-weight:600}
 .demo-bar{background:var(--amber-soft);color:#6b4a10;font-size:14px}
-.demo-bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.demo-bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;max-width:1100px}
 .demo-bar select{font:inherit;font-size:14px;padding:4px 8px;border-radius:8px;border:1px solid #e4cf9f;background:#fff}
-main{padding:22px 0 60px}
-h1{font-size:30px;line-height:1.25;margin:8px 0 10px}
-h2{font-size:22px;margin:28px 0 10px}
-h3{font-size:18px;margin:0 0 6px}
+main{padding:26px 0 70px}
+main.home{padding-top:0}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 12px;font-weight:800;letter-spacing:-.3px}
+h2{font-size:24px;margin:34px 0 12px;font-weight:700}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
 p{margin:0 0 12px}
-.muted{color:var(--muted)}
-.small{font-size:14px}
-.hero{display:grid;gap:18px;align-items:center;padding:10px 0 6px}
-.hero .art{display:flex;justify-content:center}
-.cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:14px;border:2px solid transparent;padding:13px 18px;cursor:pointer;text-decoration:none;text-align:center;min-height:52px}
-.btn.primary{background:var(--brand);color:var(--brand-ink)}
-.btn.primary:hover{filter:brightness(.95)}
+.muted{color:var(--muted)} .small{font-size:14.5px}
+/* hero */
+.hero-band{background:var(--night);color:#fff;overflow:hidden}
+.hero{max-width:1100px;margin:0 auto;padding:34px 18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:end}
+.hero .copy{padding-bottom:40px}
+.hero h1{color:#fff;font-size:clamp(30px,5.2vw,50px);line-height:1.08}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero h1 span{display:block}
+.hero h1 span.alt{font-size:.68em;font-weight:600;color:#D9E2EE;margin-top:8px}
+.hero p.sub{margin-bottom:6px}
+.hero p.sub.alt{font-size:16px;color:#AFC0D6}
+.hero p.sub{color:#D9E2EE;font-size:18px;max-width:30em}
+.hero .art svg{display:block;width:100%;height:auto}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.cities{display:inline-flex;gap:8px;align-items:center;color:#D9E2EE;font-size:15px}
+.cities b{color:#fff}
+.stats-band{background:var(--cream);border-bottom:1px solid var(--line)}
+.stats{max-width:1100px;margin:0 auto;padding:20px 18px;display:flex;gap:40px;flex-wrap:wrap}
+.stat b{display:block;font-size:40px;line-height:1;color:var(--brand-dark);font-weight:800}
+.stat span{color:var(--muted);font-size:15px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:999px;border:2px solid transparent;padding:12px 22px;cursor:pointer;text-decoration:none;text-align:center;min-height:50px;transition:transform .12s, filter .12s}
+.btn:hover{filter:brightness(.97)} .btn:active{transform:scale(.98)}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(228,87,46,.28)}
+.btn.light{background:#fff;color:var(--night)}
+.btn.outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .btn.secondary{background:var(--card);color:var(--ink);border-color:var(--ink)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:600;padding:9px 14px;min-height:42px}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);font-weight:600;padding:8px 16px;min-height:42px}
 .btn.green{background:var(--green);color:#fff}
-.btn.danger{background:transparent;color:var(--red);border-color:#f1c3bf;font-weight:600;padding:9px 14px;min-height:42px}
-.btn.small{padding:7px 12px;min-height:38px;font-size:15px;border-radius:11px}
+.btn.danger{background:transparent;color:var(--red);border-color:#f1c3bf;font-weight:600;padding:8px 16px;min-height:42px}
+.btn.small{padding:7px 16px;min-height:40px;font-size:15px}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:12px 0;border:1px solid var(--line)}
-.steps{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:6px 0}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-.step .n{width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:8px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.stat{background:var(--green-soft);border-radius:var(--radius);padding:14px 16px}
-.stat b{display:block;font-size:30px;color:var(--green);line-height:1.1}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:14px 0;border:1px solid var(--line)}
+/* home sections */
+.steps{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step .ic{width:46px;height:46px;border-radius:14px;background:var(--brand-soft);color:var(--brand-dark);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.step .ic svg.i{width:26px;height:26px}
+.types-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.type-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:10px;align-items:center;font-size:15.5px;font-weight:500}
+.type-card .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+.safe-band{background:var(--green-soft);border-radius:var(--radius);padding:22px;margin-top:30px;display:flex;gap:16px;align-items:flex-start}
+.safe-band .ic{width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+/* forms */
 form .field{margin:0 0 18px}
-label.lbl{display:block;font-weight:700;margin-bottom:6px}
-.hint{font-size:14px;color:var(--muted);margin-top:4px}
-input[type=text],input[type=tel],input[type=url],input[type=email],input[type=date],input[type=time],input[type=number],select,textarea{
-  width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+label.lbl{display:block;font-weight:600;margin-bottom:7px}
+.hint{font-size:14px;color:var(--muted);margin-top:5px}
+input[type=text],input[type=tel],input[type=url],input[type=email],input[type=time],input[type=number],select,textarea{
+  width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fffdf9;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);background:#fff}
 textarea{min-height:84px;resize:vertical}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:15px;user-select:none}
-.chip input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip span{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:15.5px;user-select:none;transition:background .12s,border-color .12s}
+.chip input:hover + span{border-color:#d9c6ad}
+.chip input:checked + span{background:var(--night);border-color:var(--night);color:#fff}
 .chip input:focus-visible + span{box-shadow:0 0 0 3px var(--brand-soft)}
-.chips.big .chip span{padding:12px 16px;border-radius:14px;font-size:16px}
-.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
-.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--brand)}
-fieldset{border:0;padding:0;margin:0}
-.section-title{font-size:15px;font-weight:800;color:var(--brand);letter-spacing:.2px;margin:26px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
-.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
+.chips.big .chip span{padding:12px 16px;border-radius:14px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:9px 0}
+.check input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--brand)}
+.form-head{background:var(--night);color:#fff;border-radius:var(--radius) var(--radius) 0 0;padding:22px 22px 18px;margin-top:6px}
+.form-head h1{color:#fff;margin:0 0 6px}
+.form-head p{color:#D9E2EE;margin:0}
+form.card.attached{border-radius:0 0 var(--radius) var(--radius);margin-top:0}
+.section-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--night);margin:30px 0 14px;padding-top:20px;border-top:1px solid var(--line)}
+.section-title:first-child{margin-top:0;padding-top:0;border:0}
+form{counter-reset:sec}.section-title{counter-increment:sec}.section-title::before{content:counter(sec);width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+/* calendar */
+.cal{border:1.5px solid var(--line);border-radius:14px;padding:12px;max-width:360px;background:#fffdf9}
+.cal .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-weight:700}
+.cal .head button{font:inherit;border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+.cal .head button[disabled]{opacity:.3;cursor:default}
+.cal .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;direction:rtl;text-align:center}
+.cal .dn{font-size:12.5px;color:var(--muted);padding:4px 0}
+.cal .d{font:inherit;font-size:15px;border:0;background:none;height:38px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.cal .d:hover{background:var(--brand-soft)}
+.cal .d.today{box-shadow:inset 0 0 0 1.5px var(--brand)}
+.cal .d.sel{background:var(--night);color:#fff}
+.cal .d[disabled]{color:#c9c2b8;cursor:default;background:none}
+.cal .picked{margin-top:8px;font-size:14.5px;color:var(--muted)}
+/* misc */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F1EADF;color:var(--ink)}
 .badge.green{background:var(--green-soft);color:var(--green)}
 .badge.amber{background:var(--amber-soft);color:#7a5210}
 .badge.red{background:var(--red-soft);color:var(--red)}
-.badge.brand{background:var(--brand-soft);color:var(--brand)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:8px 0}
+.badge.brand{background:var(--brand-soft);color:var(--brand-dark)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px;margin:10px 0}
 .kv dt{color:var(--muted)} .kv dd{margin:0}
 .vcard{display:flex;gap:12px;align-items:center}
-.avatar{width:48px;height:48px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
-.contact{background:var(--green-soft);border-radius:12px;padding:12px 14px;margin:10px 0}
-.contact a{font-weight:800;font-size:20px;color:var(--green);text-decoration:none;direction:ltr;display:inline-block}
+.avatar{width:50px;height:50px;border-radius:50%;background:var(--night);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none}
+.contact{background:var(--green-soft);border-radius:14px;padding:12px 16px;margin:12px 0}
+.contact a{font-weight:800;font-size:21px;color:var(--green);text-decoration:none;direction:ltr;display:inline-block}
 .notice{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
-.notice.info{background:var(--green-soft)}
-.notice.warn{background:var(--amber-soft)}
-.notice.err{background:var(--red-soft);color:var(--red)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
-.tabs button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.notice.info{background:var(--green-soft)} .notice.warn{background:var(--amber-soft)} .notice.err{background:var(--red-soft);color:var(--red)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.tabs button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;cursor:pointer}
+.tabs button.on{background:var(--night);color:#fff;border-color:var(--night)}
 .tabs .count{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px}
-.sugg{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
-.sugg .item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.sugg{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.sugg .item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .sugg .item:last-child{border-bottom:0}
-.empty{text-align:center;color:var(--muted);padding:26px 10px}
-ul.clean{padding-inline-start:20px;margin:6px 0 12px}
-ul.clean li{margin:4px 0}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+ul.clean{padding-inline-start:20px;margin:6px 0 12px} ul.clean li{margin:5px 0}
 .ltr{direction:ltr;unicode-bidi:embed}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
-footer a{color:var(--muted)}
+.mail{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mail .addr{direction:rtl;unicode-bidi:bidi-override;user-select:none;-webkit-user-select:none;font-weight:600}
+.page-head{display:flex;gap:14px;align-items:center;margin:6px 0 6px}
+.page-head .ic{width:52px;height:52px;border-radius:16px;background:var(--brand-soft);color:var(--brand-dark);display:flex;align-items:center;justify-content:center;flex:none}
+.page-head .ic svg.i{width:28px;height:28px}
+.page-head h1{margin:0}
+footer{background:var(--night);color:#C9D4E3;padding:26px 0 40px;font-size:14.5px}
+footer a{color:#fff} footer .wrap{max-width:1100px}
 .toast{position:fixed;inset-inline:0;bottom:20px;display:flex;justify-content:center;pointer-events:none;z-index:50}
-.toast[hidden]{display:none}
-.toast div{max-width:90vw;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:var(--shadow)}
-.modal{position:fixed;inset:0;background:rgba(42,38,34,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
-.modal[hidden]{display:none}
-.modal .box{background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:var(--shadow)}
-.sep{height:1px;background:var(--line);margin:14px 0}
-@media (max-width:620px){
-  h1{font-size:25px}
-  .cta,.stats,.grid2{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
+.toast div{max-width:90vw;background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:15px;box-shadow:var(--shadow)}
+.modal{position:fixed;inset:0;background:rgba(31,42,55,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
+.modal .box{background:#fff;border-radius:18px;padding:22px;max-width:440px;width:100%;box-shadow:var(--shadow)}
+.sep{height:1px;background:var(--line);margin:16px 0}
+.thanks{text-align:center;padding:36px 22px}
+.thanks .ic{width:72px;height:72px;border-radius:50%;background:var(--green-soft);color:var(--green);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px}
+.thanks .ic svg.i{width:38px;height:38px}
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:26px;gap:0}
+  .hero .copy{padding-bottom:18px}
+  .steps,.types-grid{grid-template-columns:minmax(0,1fr)}
+  .types-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .types-grid{grid-template-columns:minmax(0,1fr)}
   .logo span.full{display:none}
   nav.main a.hide-sm{display:none}
+  .cta .btn{flex:1 1 100%}
+  .stats{gap:28px}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -139,7 +196,7 @@ const CONFIG = {
   GOOGLE_CLIENT_ID: "569700933827-5qs1dutgbuc2k8g0lij871e5i68r21qk.apps.googleusercontent.com",      // ה-Client ID מ-Google Cloud (מסתיים ב-.apps.googleusercontent.com). כשהוא מוגדר, הכניסה עם גוגל נעשית בחלון של גוגל עם שם האתר שלכם
   ORG_NAME_HE: "שם הארגון",
   ORG_NAME_AR: "اسم المنظمة",
-  CONTACT_EMAIL: "contact@example.org",
+  CONTACT: ["avuryoni", "gmail.com"],   // מייל ליצירת קשר, מפוצל לשניים כדי שרובוטים לא יאספו אותו
   CITIES: ["haifa", "jerusalem"],
 };
 const DEMO = !(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
@@ -155,6 +212,19 @@ const store = {
 const I18N = {
 he:{
   appName:"חברים לדרך", otherLang:"العربية",
+  heroT:"הולכים יחד, מגיעים בשלום", heroSub2:"מתנדבים ומתנדבות, יהודים וערבים, מלווים אתכם בדרך לעבודה, ללימודים ובחזרה הביתה. בחינם, בהתנדבות, בכבוד.",
+  privacyPre:"קראתי את ", privacyLink:"מדיניות הפרטיות", privacyPost:" ואני מסכים/ה לה", writeUs:"שליחת מייל", optional:"(לא חובה)",
+  picked:"התאריך שנבחר:", dateNone:"בחרו תאריך בלוח", escort:"מלווה", privacyFullT:"מדיניות פרטיות",
+  privacyFull:[
+    ["מי אנחנו","האתר ״חברים לדרך״ מופעל על ידי {org}. אנחנו אחראים על המידע שנאסף בו."],
+    ["איזה מידע אנחנו אוספים","שם, טלפון, כתובת המייל של החשבון שאיתו נכנסתם, וקישור לרשת חברתית אם מסרתם. מבקשי ליווי: עיר, שכונה או רחוב, יעד, ימים ושעות, סוג הליווי, שפות והערות. מלווים: מגדר, ערים, ימים ושעות פנויים, האם יש רכב, וממליץ אם מסרתם. אנחנו לא שואלים על לאום, דת או מספר תעודת זהות."],
+    ["למה אנחנו צריכים את המידע","רק כדי להתאים ליווי, לשמור על הביטחון של כל המשתתפים ולטפל בדיווחים."],
+    ["מי רואה מה","הבקשות לא מתפרסמות באתר. רכזים רואים את פרטי הבקשות והמלווים כדי להתאים ביניהם. מלווה רואה רק תקציר של בקשה שהוצעה לו, בלי טלפון ובלי כתובת מדויקת. הטלפון של כל צד נחשף לצד השני רק אחרי ששניכם אישרתם."],
+    ["כמה זמן המידע נשמר","בקשות חד־פעמיות נמחקות 30 יום אחרי שהסתיימו או בוטלו. שאר המידע נשמר כל עוד החשבון פעיל."],
+    ["הזכויות שלכם","אתם יכולים לעיין במידע שלכם, לתקן אותו ולמחוק את החשבון וכל המידע בכל רגע, מהאזור האישי. לכל שאלה אפשר לפנות אלינו."],
+    ["אבטחת מידע","המידע נשמר אצל ספק שירותי ענן (Supabase) בחיבור מוצפן, עם הרשאות שמגבילות כל משתמש למידע שלו בלבד."],
+    ["העברה לאחרים","אנחנו לא מוכרים ולא מעבירים מידע לאף גורם, אלא אם החוק מחייב זאת."],
+    ["עדכונים","אם המדיניות תשתנה, נעדכן אותה בעמוד הזה."]],
   tagline:"אף אחד לא צריך ללכת לבד. מתנדבים ומתנדבות מלווים אתכם בדרך לעבודה, ללימודים ובחזרה הביתה.",
   heroSub:"רשת של שכנים, יהודים וערבים, שמלווים זה את זה. בחינם, בהתנדבות, בכבוד.",
   ctaNeed:"אני מחפש/ת ליווי", ctaGive:"אני רוצה ללוות",
@@ -169,10 +239,10 @@ he:{
   safeHome:"הבקשות שלכם לא מתפרסמות באתר. רק רכזים ומלווים שאושרו רואים אותן, ורק בקווים כלליים. הטלפון נחשף רק אחרי ששני הצדדים מאשרים.",
   readSafety:"כללי הבטיחות",
   nav_home:"בית", nav_me:"האזור שלי", nav_safety:"בטיחות", nav_about:"מי אנחנו", nav_admin:"ניהול", nav_login:"כניסה", nav_logout:"יציאה",
-  loginTitle:"כניסה לאתר", loginWhy:"הכניסה עוזרת לנו לשמור על הביטחון של כולם. לא נפרסם שום דבר בשמכם.",
+  loginTitle:"כניסה לאתר", loginWhy:"הכניסה נעשית עם חשבון גוגל. היא עוזרת לנו לשמור על הביטחון של כולם, ולא נפרסם שום דבר בשמכם.",
   google:"המשך עם Google", facebook:"המשך עם Facebook", emailLabel:"או קבלו קישור כניסה למייל", emailPh:"כתובת מייל", sendLink:"שליחת קישור", linkSent:"שלחנו קישור כניסה. בדקו את תיבת המייל.",
   demoNote:"מצב הדגמה: הנתונים נשמרים רק בדפדפן הזה.", demoAs:"צפייה בתור:", demoNew:"משתמש חדש", demoReset:"איפוס ההדגמה",
-  demoLoginNote:"במצב הדגמה הכפתורים יוצרים משתמש חדש לדוגמה, בלי חיבור אמיתי לגוגל או לפייסבוק.",
+  demoLoginNote:"במצב הדגמה הכפתור יוצר משתמש חדש לדוגמה, בלי חיבור אמיתי לגוגל.",
   needTitle:"בקשת ליווי", needIntro:"כמה פרטים קצרים, ונמצא לכם מלווה. רק מה שחייב, בלי פרטים מיותרים.",
   giveTitle:"הצטרפות לרשת המלווים", giveIntro:"תודה שאתם כאן. כמה פרטים כדי שנוכל להתאים אתכם, ושמי שאתם מלווים ירגישו בטוחים.",
   sec_about:"עליכם", sec_route:"המסלול", sec_when:"מתי", sec_more:"עוד כמה דברים", sec_avail:"מתי ואיפה", sec_trust:"אמון וביטחון",
@@ -184,8 +254,8 @@ he:{
   carNoInsurance:"שימו לב: נסיעה ברכב של מתנדב היא בהתנדבות מלאה, בלי תשלום ובלי החזר דלק.",
   fromCity:"עיר יציאה", fromArea:"שכונה או רחוב", fromAreaHint:"בלי מספר בית. את הכתובת המדויקת תמסרו ישירות למלווה.",
   toCity:"לאן?", toCityPh:"עיר או יישוב", toArea:"שכונה, רחוב או מקום", toAreaPh:"למשל: בית החולים רמב״ם",
-  once:"פעם אחת", recurring:"קבוע", date:"תאריך", time:"שעה", days:"באילו ימים?",
-  people:"כמה אנשים נוסעים?",
+  once:"פעם אחת", recurring:"קבוע", date:"תאריך", time:"שעה משוערת", days:"באילו ימים?",
+  people:"כמה אנשים יהיו בנוסף אליך?",
   genderPref:"מלווה מועדף", any:"ללא העדפה", female:"אישה", male:"גבר", other:"אחר",
   languages:"שפות", l_he:"עברית", l_ar:"ערבית", l_en:"אנגלית", l_ru:"רוסית", l_am:"אמהרית",
   social:"קישור לפרופיל ברשת חברתית", socialNeedHint:"לא חובה, אבל עוזר למלווים להכיר אתכם.", socialGiveHint:"פייסבוק, אינסטגרם, לינקדאין או אחר. הרכזים יבדקו שהפרופיל אמיתי ופעיל.",
@@ -196,7 +266,7 @@ he:{
   thanksGiveT:"תודה שהצטרפתם!", thanksGive:"רכז או רכזת יפנו אליכם לשיחת היכרות קצרה. עד אז אפשר כבר ללוות בטלפון.",
   toMe:"לאזור האישי",
   volCities:"באילו ערים?", volAreas:"שכונות או אזורים מועדפים", volAreasPh:"למשל: הדר, הכרמל, נווה שאנן",
-  availDays:"באילו ימים אתם פנויים?", parts:"באילו שעות?", p_morning:"בוקר", p_noon:"צהריים", p_evening:"ערב",
+  availDays:"באילו ימים אתם פנויים בדרך כלל?", parts:"באילו שעות?", p_morning:"בוקר", p_noon:"צהריים", p_evening:"ערב",
   gender:"מגדר", genderHint:"עוזר לנו לכבד בקשות למלווה אישה.",
   hasCar:"יש לי רכב ואפשר להסיע בו", seats:"כמה מקומות פנויים?",
   recommender:"מישהו שיכול להמליץ עליכם", recommenderPh:"שם וטלפון, או שם של ארגון שמכיר אתכם",
@@ -246,6 +316,19 @@ he:{
 },
 ar:{
   appName:"رفاق الطريق", otherLang:"עברית",
+  heroT:"نمشي معًا، ونصل بسلام", heroSub2:"متطوعون ومتطوعات، يهود وعرب، يرافقونكم في الطريق إلى العمل والدراسة والعودة إلى البيت. مجانًا، تطوعًا، وباحترام.",
+  privacyPre:"قرأت ", privacyLink:"سياسة الخصوصية", privacyPost:" وأوافق عليها", writeUs:"إرسال بريد", optional:"(اختياري)",
+  picked:"التاريخ المختار:", dateNone:"اختاروا تاريخًا من التقويم", escort:"المرافق", privacyFullT:"سياسة الخصوصية",
+  privacyFull:[
+    ["من نحن","موقع \"رفاق الطريق\" تديره {org}. نحن مسؤولون عن المعلومات التي تُجمع فيه."],
+    ["ما المعلومات التي نجمعها","الاسم، الهاتف، البريد الإلكتروني للحساب الذي دخلتم به، ورابط لشبكة اجتماعية إن أعطيتموه. لطالبي المرافقة: المدينة، الحي أو الشارع، الوجهة، الأيام والساعات، نوع المرافقة، اللغات والملاحظات. للمرافقين: الجنس، المدن، الأيام والساعات المتاحة، وجود سيارة، وشخص موصٍ إن أعطيتموه. لا نسأل عن القومية أو الدين أو رقم الهوية."],
+    ["لماذا نحتاج المعلومات","فقط لمطابقة المرافقة، وللحفاظ على أمان جميع المشاركين، ولمعالجة البلاغات."],
+    ["من يرى ماذا","الطلبات لا تُنشر في الموقع. المنسّقون يرون تفاصيل الطلبات والمرافقين كي يطابقوا بينهم. المرافق يرى فقط ملخصًا لطلب اقتُرح عليه، بدون هاتف وبدون عنوان دقيق. هاتف كل طرف يظهر للطرف الآخر فقط بعد موافقتكما."],
+    ["كم من الوقت تُحفظ المعلومات","الطلبات لمرة واحدة تُحذف بعد 30 يومًا من انتهائها أو إلغائها. باقي المعلومات تُحفظ ما دام الحساب فعّالًا."],
+    ["حقوقكم","يمكنكم الاطلاع على معلوماتكم وتصحيحها وحذف الحساب وكل المعلومات في أي وقت، من المنطقة الشخصية. لأي سؤال يمكن التواصل معنا."],
+    ["أمن المعلومات","تُحفظ المعلومات لدى مزوّد خدمات سحابية (Supabase) باتصال مشفّر، مع صلاحيات تقصر كل مستخدم على معلوماته فقط."],
+    ["النقل لجهات أخرى","لا نبيع ولا ننقل المعلومات لأي جهة، إلا إذا ألزمنا القانون بذلك."],
+    ["تحديثات","إذا تغيّرت السياسة، سنحدّثها في هذه الصفحة."]],
   tagline:"لا أحد يجب أن يمشي وحده. متطوعون ومتطوعات يرافقونكم في الطريق إلى العمل والدراسة والعودة إلى البيت.",
   heroSub:"شبكة من الجيران، يهودًا وعربًا، يرافقون بعضهم البعض. مجانًا، تطوعًا، وباحترام.",
   ctaNeed:"أبحث عن مرافقة", ctaGive:"أريد أن أرافق",
@@ -260,10 +343,10 @@ ar:{
   safeHome:"طلباتكم لا تُنشر في الموقع. فقط المنسّقون والمرافقون الموثَّقون يرونها، وبخطوط عامة فقط. رقم الهاتف يظهر فقط بعد موافقة الطرفين.",
   readSafety:"قواعد الأمان",
   nav_home:"الرئيسية", nav_me:"منطقتي", nav_safety:"الأمان", nav_about:"من نحن", nav_admin:"الإدارة", nav_login:"دخول", nav_logout:"خروج",
-  loginTitle:"الدخول إلى الموقع", loginWhy:"الدخول يساعدنا في الحفاظ على أمان الجميع. لن ننشر أي شيء باسمكم.",
+  loginTitle:"الدخول إلى الموقع", loginWhy:"الدخول يتم بحساب Google. يساعدنا ذلك في الحفاظ على أمان الجميع، ولن ننشر أي شيء باسمكم.",
   google:"المتابعة عبر Google", facebook:"المتابعة عبر Facebook", emailLabel:"أو استلموا رابط دخول إلى البريد الإلكتروني", emailPh:"البريد الإلكتروني", sendLink:"إرسال الرابط", linkSent:"أرسلنا رابط دخول. افحصوا بريدكم الإلكتروني.",
   demoNote:"وضع تجريبي: البيانات محفوظة في هذا المتصفح فقط.", demoAs:"العرض كـ:", demoNew:"مستخدم جديد", demoReset:"إعادة ضبط العرض",
-  demoLoginNote:"في الوضع التجريبي تُنشئ الأزرار مستخدمًا جديدًا للتجربة، بدون اتصال حقيقي بـ Google أو Facebook.",
+  demoLoginNote:"في الوضع التجريبي يُنشئ الزر مستخدمًا جديدًا للتجربة، بدون اتصال حقيقي بـ Google.",
   needTitle:"طلب مرافقة", needIntro:"بعض التفاصيل القصيرة، وسنجد لكم مرافقًا. فقط ما هو ضروري، بلا تفاصيل زائدة.",
   giveTitle:"الانضمام إلى شبكة المرافقين", giveIntro:"شكرًا لوجودكم هنا. بعض التفاصيل كي نتمكن من المطابقة، وكي يشعر من ترافقونهم بالأمان.",
   sec_about:"عنكم", sec_route:"المسار", sec_when:"متى", sec_more:"بعض الأمور الأخرى", sec_avail:"متى وأين", sec_trust:"الثقة والأمان",
@@ -275,8 +358,8 @@ ar:{
   carNoInsurance:"انتبهوا: السفر في سيارة متطوع هو تطوع كامل، بلا دفع وبلا تعويض عن الوقود.",
   fromCity:"مدينة الانطلاق", fromArea:"الحي أو الشارع", fromAreaHint:"بدون رقم البيت. العنوان الدقيق تعطونه للمرافق مباشرة.",
   toCity:"إلى أين؟", toCityPh:"مدينة أو بلدة", toArea:"الحي أو الشارع أو المكان", toAreaPh:"مثلًا: مستشفى رمبام",
-  once:"مرة واحدة", recurring:"بشكل ثابت", date:"التاريخ", time:"الساعة", days:"في أي أيام؟",
-  people:"كم شخصًا يسافر؟",
+  once:"مرة واحدة", recurring:"بشكل ثابت", date:"التاريخ", time:"الساعة التقريبية", days:"في أي أيام؟",
+  people:"كم شخصًا آخر سيكون معك؟",
   genderPref:"المرافق المفضّل", any:"بدون تفضيل", female:"امرأة", male:"رجل", other:"آخر",
   languages:"اللغات", l_he:"العبرية", l_ar:"العربية", l_en:"الإنجليزية", l_ru:"الروسية", l_am:"الأمهرية",
   social:"رابط لحسابكم في شبكة اجتماعية", socialNeedHint:"ليس إلزاميًا، لكنه يساعد المرافقين على التعرّف عليكم.", socialGiveHint:"فيسبوك، إنستغرام، لينكدإن أو غيرها. سيتحقق المنسّقون من أن الحساب حقيقي وفعّال.",
@@ -287,7 +370,7 @@ ar:{
   thanksGiveT:"شكرًا لانضمامكم!", thanksGive:"سيتواصل معكم منسّق أو منسّقة لمحادثة تعارف قصيرة. حتى ذلك الحين يمكنكم المرافقة عبر الهاتف.",
   toMe:"إلى منطقتي الشخصية",
   volCities:"في أي مدن؟", volAreas:"أحياء أو مناطق مفضّلة", volAreasPh:"مثلًا: الهدار، الكرمل، نفيه شأنان",
-  availDays:"في أي أيام أنتم متاحون؟", parts:"في أي ساعات؟", p_morning:"صباحًا", p_noon:"ظهرًا", p_evening:"مساءً",
+  availDays:"في أي أيام تكونون متاحين عادةً؟", parts:"في أي ساعات؟", p_morning:"صباحًا", p_noon:"ظهرًا", p_evening:"مساءً",
   gender:"الجنس", genderHint:"يساعدنا على احترام طلبات مرافقة من امرأة.",
   hasCar:"لدي سيارة ويمكنني التوصيل بها", seats:"كم مقعدًا متاحًا؟",
   recommender:"شخص يمكنه التوصية بكم", recommenderPh:"الاسم والهاتف، أو اسم مؤسسة تعرفكم",
@@ -338,8 +421,28 @@ ar:{
 const DAYS = { he:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"], ar:["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"] };
 const CITY = { haifa:{he:"חיפה",ar:"حيفا"}, jerusalem:{he:"ירושלים",ar:"القدس"} };
 const TYPES = ["walk","transit","wait","phone","car_volunteer","car_mine"];
-const TYPE_ICON = { walk:"🚶", transit:"🚌", wait:"🚏", phone:"📞", car_volunteer:"🚗", car_mine:"🚙" };
-const LANGS = ["he","ar","en","ru","am"];
+const IC = {
+  walk:'<circle cx="13" cy="4.5" r="2"/><path d="M10 21l2.5-6.5L15 17v4M7.5 12.5L10 9l4-1 2 3.5 2.5 1M12.5 14.5L14 8"/>',
+  transit:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',
+  wait:'<path d="M7 21V3"/><rect x="7" y="3" width="10" height="7" rx="1.5"/><path d="M4 21h6M13 21v-5h8v5M13 16h8"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  car_volunteer:'<path d="M3 17v-4l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v4M3 13h18M5 17h14"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>',
+  car_mine:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10.5h6M14.5 10.5h6M12 14.5V21"/>',
+  pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  form:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 10h6M9 14h6M9 18h3"/>',
+  people:'<circle cx="8.5" cy="7.5" r="3"/><circle cx="16.5" cy="8.5" r="2.5"/><path d="M3 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6M14 14.3c.8-.2 1.6-.3 2.5-.3 2.6 0 4.5 2 4.5 5.5"/>',
+  road:'<path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v2"/>',
+  heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+};
+const icon = (k) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||""}</svg>`;
+const TYPE_ICON = Object.fromEntries(Object.keys(IC).map(k => [k, icon(k)]));
+const DAYS_SHORT = { he:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"], ar:["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"] };
+const LANGS = ["he","ar","en"];
 const PARTS = ["morning","noon","evening"];
 
 let LANG = store.get("lang") || ((navigator.language||"").startsWith("ar") ? "ar" : "he");
@@ -514,21 +617,80 @@ function ask(msg, withInput=false){
 function toast(msg, ms=2600){ const el = document.getElementById("toast"); el.firstElementChild.textContent = msg; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => el.hidden = true, ms); }
 function showError(err){ console.error(err); const d = err && (err.message || err.error_description || err.details || err.code) || String(err); toast(`${t("error")} (${String(d).slice(0,160)})`, 12000); }
 
-const logoSvg = `<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#C8553D"/><circle cx="14.5" cy="13" r="3.3" fill="#fff"/><circle cx="25.5" cy="13" r="3.3" fill="#fff"/><path d="M9.5 30c0-6 2.2-10.5 5-10.5s4.5 2 5.5 4c1-2 2.7-4 5.5-4s5 4.5 5 10.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M17.5 22.5q2.5 2.2 5 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-const heroArt = `<svg viewBox="0 0 360 170" width="100%" style="max-width:420px" aria-hidden="true">
-  <path d="M0 150 C 90 120, 160 160, 240 130 S 330 110, 360 120 L360 170 L0 170Z" fill="#EFE3D3"/>
-  <path d="M20 160 C 110 128, 180 168, 260 138 S 340 120, 360 126" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
-  <circle cx="300" cy="40" r="22" fill="#F4C98B"/>
-  <g transform="translate(130 46)">
-    <circle cx="20" cy="12" r="11" fill="#2F7D6B"/>
-    <path d="M20 26 c-12 0 -16 14 -16 30 l0 22 h10 l2 -26 4 0 2 26 h10 l0 -22 c0 -16 -4 -30 -16 -30z" fill="#2F7D6B"/>
-    <circle cx="66" cy="14" r="11" fill="#C8553D"/>
-    <path d="M66 28 c-12 0 -16 14 -16 30 l0 20 h10 l2 -24 4 0 2 24 h10 l0 -20 c0 -16 -4 -30 -16 -30z" fill="#C8553D"/>
-    <path d="M33 52 q10 8 20 0" fill="none" stroke="#2A2622" stroke-width="4" stroke-linecap="round"/>
+const logoSvg = `<svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#F6C26B"/><circle cx="14.5" cy="12.5" r="3.4" fill="#1E3A5F"/><circle cx="25.5" cy="12.5" r="3.4" fill="#E4572E"/><path d="M9.5 31c0-6.5 2.2-11 5-11s4.4 2.2 5.5 4.3" fill="none" stroke="#1E3A5F" stroke-width="3.4" stroke-linecap="round"/><path d="M30.5 31c0-6.5-2.2-11-5-11s-4.4 2.2-5.5 4.3" fill="none" stroke="#E4572E" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+const heroArt = `<svg viewBox="0 0 600 380" role="img" aria-label="">
+  <defs>
+    <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A5F"/><stop offset=".5" stop-color="#3A5A85"/><stop offset=".85" stop-color="#D98F73"/><stop offset="1" stop-color="#F2B582"/></linearGradient>
+    <radialGradient id="hlamp"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="380" fill="url(#hsky)"/>
+  <g fill="#fff" opacity=".75"><circle cx="70" cy="40" r="1.6"/><circle cx="150" cy="78" r="1.2"/><circle cx="260" cy="30" r="1.5"/><circle cx="360" cy="64" r="1.1"/><circle cx="540" cy="44" r="1.6"/><circle cx="470" cy="96" r="1"/><circle cx="30" cy="112" r="1.1"/></g>
+  <circle cx="430" cy="214" r="84" fill="#F6C26B" opacity=".16"/>
+  <circle cx="430" cy="214" r="48" fill="#F6C26B"/>
+  <path d="M0 236 C80 200 150 214 220 196 S360 170 430 196 S540 214 600 190 V380 H0Z" fill="#33547E"/>
+  <g fill="#22406A">
+    <rect x="20" y="214" width="46" height="70" rx="3"/><rect x="72" y="190" width="34" height="94" rx="3"/><rect x="112" y="226" width="54" height="58" rx="3"/>
+    <path d="M176 284 V236 a26 26 0 0 1 52 0 V284Z"/><rect x="199" y="200" width="6" height="12"/>
+    <rect x="236" y="206" width="40" height="78" rx="3"/><rect x="282" y="230" width="58" height="54" rx="3"/>
+    <rect x="470" y="222" width="44" height="62" rx="3"/><rect x="520" y="196" width="32" height="88" rx="3"/><rect x="558" y="230" width="42" height="54" rx="3"/>
   </g>
+  <g fill="#F6C26B">
+    <rect x="30" y="228" width="7" height="9" rx="1"/><rect x="48" y="246" width="7" height="9" rx="1"/><rect x="82" y="204" width="6" height="8" rx="1"/><rect x="92" y="236" width="6" height="8" rx="1"/>
+    <rect x="124" y="240" width="8" height="9" rx="1"/><rect x="146" y="256" width="8" height="9" rx="1"/><rect x="198" y="250" width="8" height="12" rx="4"/>
+    <rect x="246" y="220" width="7" height="9" rx="1"/><rect x="260" y="250" width="7" height="9" rx="1"/><rect x="296" y="246" width="8" height="9" rx="1"/><rect x="318" y="246" width="8" height="9" rx="1"/>
+    <rect x="482" y="236" width="7" height="9" rx="1"/><rect x="530" y="212" width="6" height="8" rx="1"/><rect x="530" y="240" width="6" height="8" rx="1"/><rect x="572" y="246" width="8" height="9" rx="1"/>
+  </g>
+  <path d="M0 284 H600 V380 H0Z" fill="#FFF3E2"/>
+  <path d="M0 300 C150 290 420 292 600 304 V340 C420 330 160 330 0 340Z" fill="#EBD8BE"/>
+  <path d="M20 320 H580" stroke="#fff" stroke-width="3" stroke-dasharray="16 14" stroke-linecap="round"/>
+  <circle cx="512" cy="216" r="44" fill="url(#hlamp)"/>
+  <rect x="509" y="214" width="6" height="84" rx="3" fill="#1B2F4B"/><path d="M500 214h24l-4-10h-16z" fill="#1B2F4B"/><circle cx="512" cy="216" r="5" fill="#FFE3A3"/>
+  <g transform="translate(70 262)">
+    <rect x="0" y="0" width="92" height="40" rx="9" fill="#E4572E"/><rect x="8" y="8" width="16" height="13" rx="2" fill="#FFE3A3"/><rect x="28" y="8" width="16" height="13" rx="2" fill="#FFE3A3"/><rect x="48" y="8" width="16" height="13" rx="2" fill="#FFE3A3"/><rect x="70" y="8" width="14" height="22" rx="2" fill="#FFE3A3"/>
+    <circle cx="20" cy="40" r="7" fill="#1F2A37"/><circle cx="72" cy="40" r="7" fill="#1F2A37"/>
+  </g>
+  <ellipse cx="300" cy="342" rx="70" ry="7" fill="#1F2A37" opacity=".12"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M262 340 l7 -40" stroke="#1F2A37" stroke-width="10"/><path d="M282 340 l-9 -40" stroke="#1F2A37" stroke-width="10"/>
+    <path d="M318 340 l7 -40" stroke="#33415C" stroke-width="10"/><path d="M338 340 l-9 -40" stroke="#33415C" stroke-width="10"/>
+  </g>
+  <path d="M250 304 q-3 -50 22 -58 q25 8 22 58z" fill="#E4572E"/>
+  <path d="M306 304 q-3 -50 22 -58 q25 8 22 58z" fill="#2E8B6E"/>
+  <path d="M289 258 q6 16 2 32" stroke="#C9461F" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="291" cy="293" r="5" fill="#C68B5E"/>
+  <path d="M255 258 q-6 16 -2 32" stroke="#C9461F" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="253" cy="293" r="5" fill="#C68B5E"/>
+  <path d="M311 258 q-6 16 -2 32" stroke="#257559" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="309" cy="293" r="5" fill="#E9B98C"/>
+  <path d="M345 258 q6 16 2 32" stroke="#257559" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="347" cy="293" r="5" fill="#E9B98C"/>
+  <circle cx="272" cy="228" r="15" fill="#C68B5E"/>
+  <path d="M257 226 a15 15 0 0 1 30 -2 q-8 -7 -16 -6 q-9 1 -14 8z" fill="#2A1E17"/>
+  <path d="M311 236 a17 17 0 0 1 34 0 v10 q-17 8 -34 0z" fill="#F6C26B"/>
+  <circle cx="328" cy="231" r="12.5" fill="#E9B98C"/>
+  <path d="M313 232 a15 15 0 0 1 30 0 q-15 -10 -30 0z" fill="#F6C26B"/>
 </svg>`;
 
 /* ---------------- רכיבי טופס ---------------- */
+const privacyLabel = () => `${esc(t("privacyPre"))}<a href="#privacy" target="_blank" rel="noopener">${esc(t("privacyLink"))}</a>${esc(t("privacyPost"))}`;
+const mailHTML = () => { const a = CONFIG.CONTACT.join("@"); return `<span class="mail"><span class="addr" aria-label="${esc(CONFIG.CONTACT[0])} at ${esc(CONFIG.CONTACT[1])}">${esc([...a].reverse().join(""))}</span><button class="btn ghost small" data-act="mail">${icon("mail")} ${t("writeUs")}</button></span>`; };
+let calMonth = null;
+const isoLocal = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const locale = () => LANG === "ar" ? "ar-u-nu-latn" : "he-IL";
+function drawCal(box, input){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const max = new Date(today); max.setDate(max.getDate() + 60);
+  if (!calMonth) calMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  const y = calMonth.getFullYear(), m = calMonth.getMonth();
+  const startDow = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
+  const canPrev = new Date(y, m, 1) > new Date(today.getFullYear(), today.getMonth(), 1);
+  const canNext = new Date(y, m + 1, 1) <= max;
+  const title = new Date(y, m, 1).toLocaleDateString(locale(), { month:"long", year:"numeric" });
+  let cells = DAYS_SHORT[LANG].map(d => `<div class="dn">${d}</div>`).join("");
+  for (let i = 0; i < startDow; i++) cells += "<div></div>";
+  for (let d = 1; d <= n; d++){
+    const dt = new Date(y, m, d), iso = isoLocal(dt), dis = dt < today || dt > max;
+    cells += `<button type="button" class="d${iso===isoLocal(today)?" today":""}${input.value===iso?" sel":""}" data-day="${iso}" ${dis?"disabled":""}>${d}</button>`;
+  }
+  const picked = input.value ? `${t("picked")} <b>${esc(new Date(input.value+"T12:00:00").toLocaleDateString(locale(), { weekday:"long", day:"numeric", month:"long" }))}</b>` : t("dateNone");
+  box.innerHTML = `<div class="head"><button type="button" data-nav="-1" ${canPrev?"":"disabled"} aria-label="‹">‹</button><span>${esc(title)}</span><button type="button" data-nav="1" ${canNext?"":"disabled"} aria-label="›">›</button></div><div class="grid">${cells}</div><div class="picked">${picked}</div>`;
+}
 const chips = (name, items, labelFn, selected=[], cls="") => `<div class="chips ${cls}">${items.map(v => `<label class="chip"><input type="checkbox" name="${name}" value="${esc(v)}" ${selected.includes(v)?"checked":""}><span>${labelFn(v)}</span></label>`).join("")}</div>`;
 const radios = (name, items, labelFn, selected) => `<div class="chips">${items.map(v => `<label class="chip"><input type="radio" name="${name}" value="${esc(v)}" ${selected===v?"checked":""}><span>${labelFn(v)}</span></label>`).join("")}</div>`;
 const typeLabel = (v) => `${TYPE_ICON[v]} ${esc(t("t_"+v))}`;
@@ -552,7 +714,7 @@ function header(){
     </nav>
   </div></header>
   ${API.demo ? `<div class="demo-bar"><div class="wrap">
-      <span>⚙️ ${t("demoNote")}</span>
+      <span>${t("demoNote")}</span>
       <label>${t("demoAs")} <select data-act="persona">
         <option value="">—</option>
         ${API.personas().map(([id,n]) => `<option value="${id}" ${SESSION?.id===id?"selected":""}>${esc(n)}</option>`).join("")}
@@ -561,7 +723,7 @@ function header(){
   </div></div>` : ""}`;
 }
 const footer = () => `<footer><div class="wrap">
-  <p>${esc(t("footer").replace("{org}", org()))} · <a href="#about">${t("privacyT")}</a> · <a href="#safety">${t("nav_safety")}</a></p>
+  <p>${esc(t("footer").replace("{org}", org()))} · <a href="#privacy" target="_blank" rel="noopener">${t("privacyFullT")}</a> · <a href="#safety">${t("nav_safety")}</a> · <a href="#about">${t("nav_about")}</a></p>
   <p>${t("emergencyT")}: ${t("police")} <b class="ltr">100</b> · ${t("mda")} <b class="ltr">101</b></p>
 </div></footer>`;
 
@@ -569,32 +731,27 @@ async function viewHome(){
   let stats = { volunteers:0, completed:0 };
   try { stats = await API.publicStats(); } catch(e){}
   return `
-  <section class="hero">
-    <div class="art">${heroArt}</div>
-    <div>
-      <h1>${esc(t("tagline"))}</h1>
-      <p class="muted">${esc(t("heroSub"))}</p>
+  <section class="hero-band"><div class="hero">
+    <div class="copy">
+      ${(() => { const ls = [LANG, LANG === "he" ? "ar" : "he"]; return `<h1>${ls.map((l, i) => `<span lang="${l}" class="${i ? "alt" : ""}">${esc(I18N[l].heroT)}</span>`).join("")}</h1>${ls.map((l, i) => `<p lang="${l}" class="sub${i ? " alt" : ""}">${esc(I18N[l].heroSub2)}</p>`).join("")}`; })()}
       <div class="cta">
         <a class="btn primary" href="#request">${t("ctaNeed")}</a>
-        <a class="btn secondary" href="#volunteer">${t("ctaGive")}</a>
+        <a class="btn outline-light" href="#volunteer">${t("ctaGive")}</a>
       </div>
-      <p class="small muted">📍 ${t("citiesNow")}</p>
+      <div class="cities">${icon("pin")}<span>${t("citiesNow")}</span></div>
     </div>
-  </section>
-  <div class="stats">
-    <div class="stat"><b>${stats.volunteers}</b>${t("statsVol")}</div>
-    <div class="stat"><b>${stats.completed}</b>${t("statsDone")}</div>
-  </div>
-  <h2>${t("howTitle")}</h2>
-  <div class="steps">
-    ${[1,2,3].map(i => `<div class="step"><div class="n">${i}</div><h3>${t("how"+i+"t")}</h3><p class="small muted">${t("how"+i)}</p></div>`).join("")}
-  </div>
-  <h2>${t("typesTitle")}</h2>
-  <div class="chips big">${TYPES.map(v => `<span class="chip"><span>${typeLabel(v)}</span></span>`).join("")}</div>
-  <div class="card" style="margin-top:22px">
-    <h3>🛡️ ${t("safeTitle")}</h3>
-    <p class="small">${t("safeHome")}</p>
-    <a href="#safety">${t("readSafety")} ←</a>
+    <div class="art">${heroArt}</div>
+  </div></section>
+  <section class="stats-band"><div class="stats">
+    <div class="stat"><b>${stats.volunteers}</b><span>${t("statsVol")}</span></div>
+    <div class="stat"><b>${stats.completed}</b><span>${t("statsDone")}</span></div>
+  </div></section>
+  <div class="wrap">
+    <h2>${t("howTitle")}</h2>
+    <div class="steps">${[["form",1],["people",2],["road",3]].map(([ic,i]) => `<div class="step"><div class="ic">${icon(ic)}</div><h3>${t("how"+i+"t")}</h3><p class="small muted">${t("how"+i)}</p></div>`).join("")}</div>
+    <h2>${t("typesTitle")}</h2>
+    <div class="types-grid">${TYPES.map(v => `<div class="type-card"><span class="ic">${icon(v)}</span><span>${esc(t("t_"+v))}</span></div>`).join("")}</div>
+    <div class="safe-band"><div class="ic">${icon("shield")}</div><div><h3>${t("safeTitle")}</h3><p class="small">${t("safeHome")}</p><a href="#safety">${t("readSafety")}</a></div></div>
   </div>`;
 }
 
@@ -607,16 +764,7 @@ function viewLogin(){
       ${(!API.demo && CONFIG.GOOGLE_CLIENT_ID) ? `<div id="gsi-btn" style="display:flex;justify-content:center;min-height:44px"></div>` : `<button class="btn secondary" data-act="oauth" data-p="google">
         <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
         ${t("google")}</button>`}
-      <button class="btn secondary" data-act="oauth" data-p="facebook">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
-        ${t("facebook")}</button>
     </div>
-    <div class="sep"></div>
-    <form data-form="email">
-      <label class="lbl">${t("emailLabel")}</label>
-      <div class="row"><input type="email" name="email" required placeholder="${t("emailPh")}" class="ltr" style="flex:1;min-width:200px">
-      <button class="btn primary small" type="submit">${t("sendLink")}</button></div>
-    </form>
     ${API.demo ? `<p class="hint" style="margin-top:12px">${t("demoLoginNote")}</p>` : ""}
   </div>`;
 }
@@ -627,10 +775,9 @@ function viewRequest(){
   const p = PROFILE || {};
   const first = (p.full_name||"").split(" ")[0];
   return `
-  <h1>${t("needTitle")}</h1>
-  <p class="muted">${t("needIntro")}</p>
-  <form data-form="request" novalidate class="card">
-    <div class="section-title" style="border:0;margin-top:0;padding-top:0">${t("sec_about")}</div>
+  <div class="form-head"><h1>${t("needTitle")}</h1><p>${t("needIntro")}</p></div>
+  <form data-form="request" novalidate class="card attached">
+    <div class="section-title">${t("sec_about")}</div>
     <div class="grid2">
       ${field(t("firstName")+" *", `<input type="text" name="first" value="${esc(first)}" autocomplete="given-name">`, "", "first")}
       ${field(t("phone")+" *", `<input type="tel" name="phone" value="${esc(p.phone)}" class="ltr" autocomplete="tel">`, t("phoneHint"), "phone")}
@@ -648,18 +795,13 @@ function viewRequest(){
 
     <div class="section-title">${t("sec_when")}</div>
     ${field("", radios("frequency", ["once","recurring"], v=>t(v), "once"), "", "frequency")}
-    <div data-once class="grid2">
-      ${field(t("date")+" *", `<input type="date" name="date">`, "", "date")}
-      ${field(t("time")+" *", `<input type="time" name="time_once">`, "", "time_once")}
-    </div>
-    <div data-rec hidden>
-      ${field(t("days")+" *", chips("days", [0,1,2,3,4,5,6].map(String), d=>DAYS[LANG][d]), "", "days")}
-      ${field(t("time")+" *", `<input type="time" name="time_rec" style="max-width:200px">`, "", "time_rec")}
-    </div>
+    <div data-once>${field(t("date")+" *", `<input type="hidden" name="date"><div class="cal" data-cal></div>`, "", "date")}</div>
+    <div data-rec hidden>${field(t("days")+" *", chips("days", [0,1,2,3,4,5,6].map(String), d=>DAYS[LANG][d]), "", "days")}</div>
+    ${field(`${t("time")} <span data-timeopt class="muted" style="font-weight:400">*</span>`, `<input type="time" name="time" style="max-width:200px">`, "", "time")}
 
     <div class="section-title">${t("sec_more")}</div>
     <div class="grid2">
-      ${field(t("people"), `<input type="number" name="people" min="1" max="8" value="1">`)}
+      ${field(t("people"), `<input type="number" name="people" min="0" max="8" value="0">`)}
       ${field(t("genderPref"), `<select name="gender_pref">${["any","female","male"].map(g=>`<option value="${g}">${t(g)}</option>`).join("")}</select>`)}
     </div>
     ${field(t("languages"), chips("languages", LANGS, v=>t("l_"+v), p.languages||[]))}
@@ -668,7 +810,7 @@ function viewRequest(){
 
     <div class="field" data-f="consent">
       <label class="check"><input type="checkbox" name="age18"> <span>${t("age18")}</span></label>
-      <label class="check"><input type="checkbox" name="privacy"> <span>${t("privacyOk").replace("מדיניות הפרטיות",`<a href="#about" target="_blank">מדיניות הפרטיות</a>`).replace("سياسة الخصوصية",`<a href="#about" target="_blank">سياسة الخصوصية</a>`)}</span></label>
+      <label class="check"><input type="checkbox" name="privacy"> <span>${privacyLabel()}</span></label>
     </div>
     <div class="notice err" data-err hidden>${t("required")}</div>
     <button class="btn primary" type="submit" style="width:100%">${t("submitNeed")}</button>
@@ -679,10 +821,9 @@ function viewVolunteer(){
   const p = PROFILE || {};
   const editing = !!p.is_volunteer;
   return `
-  <h1>${editing ? t("editVol") : t("giveTitle")}</h1>
-  <p class="muted">${t("giveIntro")}</p>
-  <form data-form="volunteer" novalidate class="card">
-    <div class="section-title" style="border:0;margin-top:0;padding-top:0">${t("sec_about")}</div>
+  <div class="form-head"><h1>${editing ? t("editVol") : t("giveTitle")}</h1><p>${t("giveIntro")}</p></div>
+  <form data-form="volunteer" novalidate class="card attached">
+    <div class="section-title">${t("sec_about")}</div>
     <div class="grid2">
       ${field(t("fullName")+" *", `<input type="text" name="full_name" value="${esc(p.full_name)}" autocomplete="name">`, t("fullNameHint"), "full_name")}
       ${field(t("phone")+" *", `<input type="tel" name="phone" value="${esc(p.phone)}" class="ltr" autocomplete="tel">`, t("phoneHint"), "phone")}
@@ -692,7 +833,6 @@ function viewVolunteer(){
 
     <div class="section-title">${t("sec_avail")}</div>
     ${field(t("volCities")+" *", chips("vol_cities", CONFIG.CITIES, cityName, p.vol_cities||[]), "", "vol_cities")}
-    ${field(t("volAreas"), `<input type="text" name="vol_areas" value="${esc(p.vol_areas)}" placeholder="${t("volAreasPh")}">`)}
     ${field(t("typesGive")+" *", chips("vol_types", TYPES, typeLabel, p.vol_types||[], "big"), t("typesMulti"), "vol_types")}
     ${field(t("availDays")+" *", chips("vol_days", [0,1,2,3,4,5,6].map(String), d=>DAYS[LANG][d], (p.vol_days||[]).map(String)), "", "vol_days")}
     ${field(t("parts")+" *", chips("vol_parts", PARTS, v=>t("p_"+v), p.vol_parts||[]), "", "vol_parts")}
@@ -709,7 +849,7 @@ function viewVolunteer(){
       <div data-f="pledge">
         <label class="check"><input type="checkbox" name="pledge" ${p.pledged_at?"checked":""}> <b>${t("pledgeOk")}</b></label>
         <label class="check"><input type="checkbox" name="age18" ${p.pledged_at?"checked":""}> <span>${t("age18")}</span></label>
-        <label class="check"><input type="checkbox" name="privacy" ${p.pledged_at?"checked":""}> <span>${t("privacyOk")}</span></label>
+        <label class="check"><input type="checkbox" name="privacy" ${p.pledged_at?"checked":""}> <span>${privacyLabel()}</span></label>
       </div>
     </div>
     <div class="notice err" data-err hidden>${t("required")}</div>
@@ -718,8 +858,8 @@ function viewVolunteer(){
 }
 
 function viewThanks(kind){
-  return `<div class="card" style="text-align:center;padding:34px 20px">
-    <div style="font-size:46px">${kind==="need"?"🤝":"💛"}</div>
+  return `<div class="card thanks">
+    <div class="ic">${icon(kind==="need"?"people":"heart")}</div>
     <h1>${t(kind==="need"?"thanksNeedT":"thanksGiveT")}</h1>
     <p class="muted">${t(kind==="need"?"thanksNeed":"thanksGive")}</p>
     <a class="btn primary" href="#me">${t("toMe")}</a>
@@ -727,9 +867,10 @@ function viewThanks(kind){
 }
 
 function whenText(r){
-  if (r.frequency === "recurring") return `${(r.days||[]).map(d=>DAYS[LANG][d]).join(", ")} · <span class="ltr">${esc((r.time||"").slice(0,5))}</span>`;
-  const d = r.date ? new Date(r.date+"T12:00:00").toLocaleDateString(LANG==="ar"?"ar":"he-IL", { weekday:"short", day:"numeric", month:"numeric" }) : "";
-  return `${esc(d)} · <span class="ltr">${esc((r.time||"").slice(0,5))}</span>`;
+  const tm = r.time ? ` · <span class="ltr">${esc(r.time.slice(0,5))}</span>` : "";
+  if (r.frequency === "recurring") return `${(r.days||[]).map(d=>DAYS[LANG][d]).join(", ")}${tm}`;
+  const d = r.date ? new Date(r.date+"T12:00:00").toLocaleDateString(locale(), { weekday:"short", day:"numeric", month:"numeric" }) : "";
+  return `${esc(d)}${tm}`;
 }
 function routeText(r){ return `${esc(cityName(r.from_city))}${r.from_area?", "+esc(r.from_area):""} ← ${esc(r.to_city||"")}${r.to_area?", "+esc(r.to_area):""}`; }
 const typesText = (types) => (types||[]).map(v=>`${TYPE_ICON[v]} ${esc(t("t_"+v))}`).join(" · ");
@@ -782,7 +923,7 @@ function matchCardForRequester(m, r){
     <div><b>${name}</b><div class="row small" style="gap:6px;margin-top:2px">${badges}</div>
     ${safeUrl(m.social_url) ? `<a class="small" href="${esc(safeUrl(m.social_url))}" target="_blank" rel="noopener">${t("viewProfile")} ↗</a>` : ""}</div></div>`;
   if (m.status === "volunteer_accepted"){
-    return `<div class="sugg"><b>🙌 ${t("volFound")}</b>${card}<p class="hint">${t("volFoundHint")}</p>
+    return `<div class="sugg"><b>${t("volFound")}</b>${card}<p class="hint">${t("volFoundHint")}</p>
       <div class="row"><button class="btn green small" data-act="req-approve" data-id="${m.id}">${t("approve")}</button>
       <button class="btn ghost small" data-act="req-decline" data-id="${m.id}">${t("decline")}</button></div></div>`;
   }
@@ -826,7 +967,7 @@ function suggestFor(req, profiles, matches){
       let score = types.length*2;
       const langs = (req.languages||[]).filter(l => (v.languages||[]).includes(l)); score += langs.length ? 2 : 0;
       const days = reqDays.filter(d => (v.vol_days||[]).includes(d)); score += reqDays.length ? (days.length/reqDays.length)*3 : 0;
-      if ((v.vol_parts||[]).includes(part)) score += 2;
+      if (req.time && (v.vol_parts||[]).includes(part)) score += 2;
       return { v, types, score, langs, days };
     }).filter(Boolean).sort((a,b) => b.score - a.score);
 }
@@ -879,12 +1020,12 @@ async function viewAdmin(){
       return `<div class="card" ${isOverdue(m)?'style="border-color:#f1c3bf;background:#fffafa"':""}>
         <div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge ${m.status==="confirmed"?"green":"amber"}">${t("ms_"+m.status)}</span></div>
         <div class="small muted">${whenText(r)}</div>
-        ${isOverdue(m)?`<div class="notice err small">⚠️ ${t("overdue")}</div>`:""}
-        <dl class="kv"><dt>${t("requester")}</dt><dd>${esc(q.full_name||"")} <span class="ltr">${esc(q.phone||"")}</span></dd><dt>🤝</dt><dd>${esc(v.full_name||"")} <span class="ltr">${esc(v.phone||"")}</span></dd></dl></div>`; }).join("");
+        ${isOverdue(m)?`<div class="notice err small">${icon("alert")} ${t("overdue")}</div>`:""}
+        <dl class="kv"><dt>${t("requester")}</dt><dd>${esc(q.full_name||"")} <span class="ltr">${esc(q.phone||"")}</span></dd><dt>${t("escort")}</dt><dd>${esc(v.full_name||"")} <span class="ltr">${esc(v.phone||"")}</span></dd></dl></div>`; }).join("");
   } else if (adminTab === "reports"){
     body = reports.map(rep => { const m = d.matches.find(x=>x.id===rep.match_id)||{}; const r = R(m.request_id);
       return `<div class="card"><div class="small muted">${new Date(rep.created_at).toLocaleString("he-IL")} · ${esc(P(rep.reporter_id).full_name||"")}</div>
-        <p style="margin:8px 0">${esc(rep.text)}</p>${r.id?`<div class="small muted">${routeText(r)} · 🤝 ${esc(P(m.volunteer_id).full_name||"")}</div>`:""}
+        <p style="margin:8px 0">${esc(rep.text)}</p>${r.id?`<div class="small muted">${routeText(r)} · ${t("escort")}: ${esc(P(m.volunteer_id).full_name||"")}</div>`:""}
         <button class="btn ghost small" data-act="resolve" data-id="${rep.id}">${t("handled")}</button></div>`; }).join("");
   } else if (adminTab === "vols"){
     body = allVols.map(v => `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${volLine(v)}
@@ -892,27 +1033,32 @@ async function viewAdmin(){
       <div class="row" style="margin-top:6px">${v.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${v.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${v.id}" data-l="-1">${t("block")}</button>`}</div></div></div></div>`).join("");
   }
   return `<h1>${t("adminTitle")}</h1>
-    <p class="small muted">📍 ${myCities.map(cityName).join(", ")}</p>
+    <p class="small muted">${icon("pin")} ${myCities.map(cityName).join(", ")}</p>
     <div class="tabs">${tabs.map(([k,n]) => `<button class="${adminTab===k?"on":""}" data-act="tab" data-t="${k}">${t("tab_"+k)}${n?`<span class="count">${n}</span>`:""}</button>`).join("")}</div>
     ${body || `<div class="card empty">${t("noItems")}</div>`}`;
 }
 
 function viewSafety(){
   const li = (arr) => `<ul class="clean">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  return `<h1>${t("safetyTitle")}</h1>
+  return `<div class="page-head"><div class="ic">${icon("shield")}</div><h1>${t("safetyTitle")}</h1></div>
   <p class="muted">${t("safetyIntro")}</p>
-  <div class="card"><h3>🙋 ${t("safetyNeedT")}</h3>${li(t("safetyNeed"))}</div>
-  <div class="card"><h3>🤝 ${t("safetyGiveT")}</h3>${li(t("safetyGive"))}</div>
+  <div class="card"><h3>${t("safetyNeedT")}</h3>${li(t("safetyNeed"))}</div>
+  <div class="card"><h3>${t("safetyGiveT")}</h3>${li(t("safetyGive"))}</div>
   <div class="card" style="background:var(--red-soft);border:0"><h3>${t("emergencyT")}</h3>
     <div class="row"><a class="btn primary small" href="tel:100">${t("police")} · 100</a><a class="btn primary small" href="tel:101">${t("mda")} · 101</a></div></div>`;
 }
 
 function viewAbout(){
-  return `<h1>${t("aboutTitle")}</h1>
+  return `<div class="page-head"><div class="ic">${icon("people")}</div><h1>${t("aboutTitle")}</h1></div>
   <p>${esc(t("aboutText").replace("{org}", org()))}</p>
-  <div class="card" id="privacy"><h3>${t("privacyT")}</h3><ul class="clean">${t("privacy").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-  <p class="hint">${t("draftLegal")}</p></div>
-  <p>${t("contactUs")}: <a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}" class="ltr">${esc(CONFIG.CONTACT_EMAIL)}</a></p>`;
+  <div class="card"><h3>${t("privacyFullT")}</h3><a href="#privacy" target="_blank" rel="noopener">${t("privacyFullT")} ↗</a></div>
+  <div class="card"><h3>${t("contactUs")}</h3>${mailHTML()}</div>`;
+}
+function viewPrivacy(){
+  return `<div class="page-head"><div class="ic">${icon("lock")}</div><h1>${t("privacyFullT")}</h1></div>
+  <p class="hint">${t("draftLegal")}</p>
+  ${t("privacyFull").map(([h,b]) => `<div class="card"><h3>${esc(h)}</h3><p style="margin:0">${esc(b.replace("{org}", org()))}</p></div>`).join("")}
+  <div class="card"><h3>${t("contactUs")}</h3>${mailHTML()}</div>`;
 }
 
 /* ================================================================
@@ -938,9 +1084,11 @@ async function render(){
     else if (path === "admin") content = (await needLogin("admin")) ? "" : await viewAdmin();
     else if (path === "safety") content = viewSafety();
     else if (path === "about") content = viewAbout();
+    else if (path === "privacy") content = viewPrivacy();
     else content = await viewHome();
   } catch(e){ console.error(e); content = `<div class="notice err">${t("error")}</div>`; }
-  app.innerHTML = header() + `<main><div class="wrap">${content}</div></main>` + footer();
+  const isHome = path === "" || !["login","request","volunteer","thanks-need","thanks-give","me","admin","safety","about","privacy"].includes(path);
+  app.innerHTML = header() + (isHome ? `<main class="home">${content}</main>` : `<main><div class="wrap">${content}</div></main>`) + footer();
   bindForms();
 }
 
@@ -981,15 +1129,27 @@ async function setupGoogle(){
 
 function bindForms(){
   setupGoogle();
+  document.querySelectorAll("form[novalidate]").forEach(f => {
+    const clear = (e) => { const box = e.target.closest("[data-f]"); if (box){ box.style.outline = ""; } if (!f.querySelector('[data-f][style*="outline: 2px"]')){ const er = f.querySelector("[data-err]"); if (er) er.hidden = true; } };
+    f.addEventListener("input", clear); f.addEventListener("change", clear); f.addEventListener("click", (e) => { if (e.target.closest("[data-day]")) clear(e); });
+  });
   const req = document.querySelector('form[data-form="request"]');
   if (req){
     const sync = () => {
       const rec = req.querySelector('input[name="frequency"]:checked')?.value === "recurring";
       req.querySelector("[data-once]").hidden = rec; req.querySelector("[data-rec]").hidden = !rec;
+      req.querySelector("[data-timeopt]").textContent = rec ? t("optional") : "*";
       const car = [...req.querySelectorAll('input[name="types"]:checked')].some(i => i.value.startsWith("car"));
       req.querySelector("[data-carnote]").hidden = !car;
     };
     req.addEventListener("change", sync); sync();
+    const cal = req.querySelector("[data-cal]"), dateIn = req.querySelector('input[name="date"]');
+    calMonth = null; drawCal(cal, dateIn);
+    cal.addEventListener("click", (e) => {
+      const d = e.target.closest("[data-day]"), nv = e.target.closest("[data-nav]");
+      if (d && !d.disabled){ dateIn.value = d.dataset.day; drawCal(cal, dateIn); }
+      else if (nv && !nv.disabled){ calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + parseInt(nv.dataset.nav,10), 1); drawCal(cal, dateIn); }
+    });
     req.addEventListener("submit", async (e) => {
       e.preventDefault();
       const { o, arr } = formVals(req); const rec = o.frequency === "recurring"; const bad = [];
@@ -999,8 +1159,8 @@ function bindForms(){
       if (!o.from_city) bad.push("from_city");
       if (!o.from_area?.trim()) bad.push("from_area");
       if (!o.to_city?.trim()) bad.push("to_city");
-      if (rec){ if (!arr("days").length) bad.push("days"); if (!o.time_rec) bad.push("time_rec"); }
-      else { if (!o.date) bad.push("date"); if (!o.time_once) bad.push("time_once"); }
+      if (rec){ if (!arr("days").length) bad.push("days"); }
+      else { if (!o.date) bad.push("date"); if (!o.time) bad.push("time"); }
       if (!o.age18 || !o.privacy) bad.push("consent");
       markErrors(req, bad); if (bad.length) return;
       const btn = req.querySelector('button[type="submit"]'); btn.disabled = true;
@@ -1009,8 +1169,8 @@ function bindForms(){
         await API.saveProfile({ full_name: (o.first.trim() + (lastName?" "+lastName:"")).trim(), phone:o.phone.trim(), social_url:(o.social_url||"").trim() || PROFILE?.social_url || null, languages: arr("languages") });
         await API.createRequest({
           types:arr("types"), from_city:o.from_city, from_area:o.from_area.trim(), to_city:o.to_city.trim(), to_area:(o.to_area||"").trim(),
-          frequency: rec ? "recurring" : "once", date: rec ? null : o.date, time: rec ? o.time_rec : o.time_once,
-          days: rec ? arr("days").map(Number) : [], people: Math.max(1, parseInt(o.people||"1",10)), gender_pref:o.gender_pref||"any",
+          frequency: rec ? "recurring" : "once", date: rec ? null : o.date, time: o.time || null,
+          days: rec ? arr("days").map(Number) : [], people: 1 + Math.max(0, parseInt(o.people||"0",10) || 0), gender_pref:o.gender_pref||"any",
           languages:arr("languages"), notes:(o.notes||"").trim(),
         });
         go("thanks-need");
@@ -1039,7 +1199,7 @@ function bindForms(){
       try {
         await API.saveProfile({
           full_name:o.full_name.trim(), phone:o.phone.trim(), gender:o.gender, languages:arr("languages"),
-          is_volunteer:true, vol_cities:arr("vol_cities"), vol_areas:(o.vol_areas||"").trim(), vol_types:arr("vol_types"),
+          is_volunteer:true, vol_cities:arr("vol_cities"), vol_types:arr("vol_types"),
           vol_days:arr("vol_days").map(Number), vol_parts:arr("vol_parts"), has_car:!!o.has_car,
           car_seats:o.has_car ? Math.max(1, parseInt(o.car_seats||"1",10)) : null,
           social_url:o.social_url.trim(), recommender:(o.recommender||"").trim(), pledged_at: PROFILE?.pledged_at || new Date().toISOString(),
@@ -1084,6 +1244,7 @@ document.addEventListener("click", async (e) => {
     }
     case "delete-account": if (await ask(t("deleteConfirm"))) run(async () => { await API.deleteAccount(); go(""); }, t("deleted")); break;
     case "tab": adminTab = b.dataset.t; render(); break;
+    case "mail": location.href = "mailto:" + CONFIG.CONTACT.join("@"); break;
     case "propose": run(() => API.proposeMatch(b.dataset.r, b.dataset.v), "✓"); break;
     case "level": run(() => API.setLevel(id, parseInt(b.dataset.l,10)), "✓"); break;
     case "resolve": run(() => API.resolveReport(id), "✓"); break;
