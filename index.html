@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חברים לדרך · رفاق الطريق</title>
+<meta name="claude:search" content="Bilingual Hebrew and Arabic volunteer escort matching website, demo version. People request an escort for a walk, bus ride, car ride or phone call along their route, volunteers sign up, and coordinators match them. Warm terracotta and green design with a personal area, safety rules and a coordinator dashboard.">
+<meta name="description" content="מתנדבים ומתנדבות מלווים בדרך לעבודה, ללימודים ובחזרה הביתה · متطوعون ومتطوعات يرافقونك في الطريق">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;800&family=Noto+Sans+Hebrew:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6EE; --card:#FFFFFF; --ink:#2A2622; --muted:#6F665D; --line:#E9E0D3;
+  --brand:#C8553D; --brand-ink:#FFFFFF; --brand-soft:#F7E3DC;
+  --green:#2F7D6B; --green-soft:#DDEFE9; --amber:#B7791F; --amber-soft:#FBEED5;
+  --red:#B42318; --red-soft:#FDE8E7;
+  --radius:16px; --shadow:0 1px 2px rgba(42,38,34,.06),0 4px 16px rgba(42,38,34,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Noto Sans Hebrew","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+[lang=ar] body, body.ar{font-family:"Noto Sans Arabic","Noto Sans Hebrew",system-ui,Arial,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(251,246,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;color:var(--ink);font-size:18px;white-space:nowrap}
+.logo svg{flex:none}
+nav.main{display:flex;gap:4px;margin-inline-start:auto;align-items:center;flex-wrap:nowrap;overflow-x:auto}
+nav.main a,nav.main button{font:inherit;font-size:15px;background:none;border:0;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav.main a:hover,nav.main button:hover{background:var(--brand-soft)}
+.lang{border:1px solid var(--line)!important;font-weight:600}
+.demo-bar{background:var(--amber-soft);color:#6b4a10;font-size:14px}
+.demo-bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.demo-bar select{font:inherit;font-size:14px;padding:4px 8px;border-radius:8px;border:1px solid #e4cf9f;background:#fff}
+main{padding:22px 0 60px}
+h1{font-size:30px;line-height:1.25;margin:8px 0 10px}
+h2{font-size:22px;margin:28px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.hero{display:grid;gap:18px;align-items:center;padding:10px 0 6px}
+.hero .art{display:flex;justify-content:center}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;border-radius:14px;border:2px solid transparent;padding:13px 18px;cursor:pointer;text-decoration:none;text-align:center;min-height:52px}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(.95)}
+.btn.secondary{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:600;padding:9px 14px;min-height:42px}
+.btn.green{background:var(--green);color:#fff}
+.btn.danger{background:transparent;color:var(--red);border-color:#f1c3bf;font-weight:600;padding:9px 14px;min-height:42px}
+.btn.small{padding:7px 12px;min-height:38px;font-size:15px;border-radius:11px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:12px 0;border:1px solid var(--line)}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:6px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.stat{background:var(--green-soft);border-radius:var(--radius);padding:14px 16px}
+.stat b{display:block;font-size:30px;color:var(--green);line-height:1.1}
+form .field{margin:0 0 18px}
+label.lbl{display:block;font-weight:700;margin-bottom:6px}
+.hint{font-size:14px;color:var(--muted);margin-top:4px}
+input[type=text],input[type=tel],input[type=url],input[type=email],input[type=date],input[type=time],input[type=number],select,textarea{
+  width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+textarea{min-height:84px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:15px;user-select:none}
+.chip input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip input:focus-visible + span{box-shadow:0 0 0 3px var(--brand-soft)}
+.chips.big .chip span{padding:12px 16px;border-radius:14px;font-size:16px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--brand)}
+fieldset{border:0;padding:0;margin:0}
+.section-title{font-size:15px;font-weight:800;color:var(--brand);letter-spacing:.2px;margin:26px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.amber{background:var(--amber-soft);color:#7a5210}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.brand{background:var(--brand-soft);color:var(--brand)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:8px 0}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.vcard{display:flex;gap:12px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex:none}
+.contact{background:var(--green-soft);border-radius:12px;padding:12px 14px;margin:10px 0}
+.contact a{font-weight:800;font-size:20px;color:var(--green);text-decoration:none;direction:ltr;display:inline-block}
+.notice{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.notice.info{background:var(--green-soft)}
+.notice.warn{background:var(--amber-soft)}
+.notice.err{background:var(--red-soft);color:var(--red)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.tabs button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs .count{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px}
+.sugg{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.sugg .item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.sugg .item:last-child{border-bottom:0}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+ul.clean{padding-inline-start:20px;margin:6px 0 12px}
+ul.clean li{margin:4px 0}
+.ltr{direction:ltr;unicode-bidi:embed}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+.toast{position:fixed;inset-inline:0;bottom:20px;display:flex;justify-content:center;pointer-events:none;z-index:50}
+.toast[hidden]{display:none}
+.toast div{background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:var(--shadow)}
+.modal{position:fixed;inset:0;background:rgba(42,38,34,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
+.modal[hidden]{display:none}
+.modal .box{background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:var(--shadow)}
+.sep{height:1px;background:var(--line);margin:14px 0}
+@media (max-width:620px){
+  h1{font-size:25px}
+  .cta,.stats,.grid2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .logo span.full{display:none}
+  nav.main a.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" hidden><div></div></div>
+<div class="modal" id="modal" hidden><div class="box" role="dialog" aria-modal="true"><p id="modal-msg"></p><textarea id="modal-input" hidden></textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost small" id="modal-no"></button><button class="btn primary small" id="modal-ok"></button></div></div></div>
+
+<script>
+/* ================================================================
+   הגדרות — זה החלק היחיד שצריך לשנות כדי להעלות את האתר לאוויר.
+   כשהשדות של Supabase ריקים, האתר רץ במצב הדגמה (הנתונים נשמרים בדפדפן בלבד).
+   ================================================================ */
+const CONFIG = {
+  SUPABASE_URL: "https://llbtczcyxupxxcjycftg.supabase.co",          // למשל: "https://abcd1234.supabase.co"
+  SUPABASE_ANON_KEY: "sb_publishable_PgKFShq4Jr8GAN1Q5DbwjQ_PfyOkOD1",     // המפתח הציבורי (anon public key) מתוך Project Settings > API
+  ORG_NAME_HE: "שם הארגון",
+  ORG_NAME_AR: "اسم المنظمة",
+  CONTACT_EMAIL: "contact@example.org",
+  CITIES: ["haifa", "jerusalem"],
+};
+const DEMO = !(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+
+/* ---------------- אחסון מקומי בטוח ---------------- */
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} },
+};
+
+/* ---------------- תרגום ---------------- */
+const I18N = {
+he:{
+  appName:"חברים לדרך", otherLang:"العربية",
+  tagline:"אף אחד לא צריך ללכת לבד. מתנדבים ומתנדבות מלווים אתכם בדרך לעבודה, ללימודים ובחזרה הביתה.",
+  heroSub:"רשת של שכנים, יהודים וערבים, שמלווים זה את זה. בחינם, בהתנדבות, בכבוד.",
+  ctaNeed:"אני מחפש/ת ליווי", ctaGive:"אני רוצה ללוות",
+  howTitle:"איך זה עובד",
+  how1t:"נרשמים", how1:"ממלאים טופס קצר: מאיפה, לאן ומתי.",
+  how2t:"מתאימים", how2:"רכז או רכזת מקומיים מוצאים מלווה שמתאים לכם באזור.",
+  how3t:"יוצאים לדרך", how3:"אחרי ששני הצדדים מאשרים, מתאמים ישירות בטלפון.",
+  statsVol:"מתנדבים ומתנדבות", statsDone:"ליווים שהושלמו",
+  citiesNow:"כרגע אנחנו פעילים בחיפה ובירושלים.",
+  typesTitle:"סוגי ליווי",
+  safeTitle:"הביטחון שלכם קודם",
+  safeHome:"הבקשות שלכם לא מתפרסמות באתר. רק רכזים ומלווים שאושרו רואים אותן, ורק בקווים כלליים. הטלפון נחשף רק אחרי ששני הצדדים מאשרים.",
+  readSafety:"כללי הבטיחות",
+  nav_home:"בית", nav_me:"האזור שלי", nav_safety:"בטיחות", nav_about:"מי אנחנו", nav_admin:"ניהול", nav_login:"כניסה", nav_logout:"יציאה",
+  loginTitle:"כניסה לאתר", loginWhy:"הכניסה עוזרת לנו לשמור על הביטחון של כולם. לא נפרסם שום דבר בשמכם.",
+  google:"המשך עם Google", facebook:"המשך עם Facebook", emailLabel:"או קבלו קישור כניסה למייל", emailPh:"כתובת מייל", sendLink:"שליחת קישור", linkSent:"שלחנו קישור כניסה. בדקו את תיבת המייל.",
+  demoNote:"מצב הדגמה: הנתונים נשמרים רק בדפדפן הזה.", demoAs:"צפייה בתור:", demoNew:"משתמש חדש", demoReset:"איפוס ההדגמה",
+  demoLoginNote:"במצב הדגמה הכפתורים יוצרים משתמש חדש לדוגמה, בלי חיבור אמיתי לגוגל או לפייסבוק.",
+  needTitle:"בקשת ליווי", needIntro:"כמה פרטים קצרים, ונמצא לכם מלווה. רק מה שחייב, בלי פרטים מיותרים.",
+  giveTitle:"הצטרפות לרשת המלווים", giveIntro:"תודה שאתם כאן. כמה פרטים כדי שנוכל להתאים אתכם, ושמי שאתם מלווים ירגישו בטוחים.",
+  sec_about:"עליכם", sec_route:"המסלול", sec_when:"מתי", sec_more:"עוד כמה דברים", sec_avail:"מתי ואיפה", sec_trust:"אמון וביטחון",
+  firstName:"שם פרטי", fullName:"שם מלא", fullNameHint:"מי שתלוו יראו רק את השם הפרטי ואת האות הראשונה של שם המשפחה.",
+  phone:"טלפון", phoneHint:"יוצג לצד השני רק אחרי ששניכם מאשרים.",
+  typesNeed:"איזה ליווי מתאים לכם?", typesGive:"איזה ליווי אתם יכולים להציע?", typesMulti:"אפשר לבחור יותר מאחד.",
+  t_car_volunteer:"נסיעה ברכב של המלווה", t_car_mine:"מלווה מצטרף לנסיעה ברכב של המבקש",
+  t_transit:"נסיעה משותפת בתחבורה ציבורית", t_walk:"ליווי בהליכה", t_wait:"המתנה יחד בתחנה", t_phone:"ליווי בטלפון לאורך הדרך",
+  carNoInsurance:"שימו לב: נסיעה ברכב של מתנדב היא בהתנדבות מלאה, בלי תשלום ובלי החזר דלק.",
+  fromCity:"עיר יציאה", fromArea:"שכונה או רחוב", fromAreaHint:"בלי מספר בית. את הכתובת המדויקת תמסרו ישירות למלווה.",
+  toCity:"לאן?", toCityPh:"עיר או יישוב", toArea:"שכונה, רחוב או מקום", toAreaPh:"למשל: בית החולים רמב״ם",
+  once:"פעם אחת", recurring:"קבוע", date:"תאריך", time:"שעה", days:"באילו ימים?",
+  people:"כמה אנשים נוסעים?",
+  genderPref:"מלווה מועדף", any:"ללא העדפה", female:"אישה", male:"גבר", other:"אחר",
+  languages:"שפות", l_he:"עברית", l_ar:"ערבית", l_en:"אנגלית", l_ru:"רוסית", l_am:"אמהרית",
+  social:"קישור לפרופיל ברשת חברתית", socialNeedHint:"לא חובה, אבל עוזר למלווים להכיר אתכם.", socialGiveHint:"פייסבוק, אינסטגרם, לינקדאין או אחר. הרכזים יבדקו שהפרופיל אמיתי ופעיל.",
+  notes:"משהו שחשוב שנדע?", notesPh:"למשל: נגישות, עגלת ילדים, שעה גמישה",
+  age18:"אני בן או בת 18 ומעלה", privacyOk:"קראתי את מדיניות הפרטיות ואני מסכים/ה לה",
+  submitNeed:"שליחת הבקשה", submitGive:"הצטרפות", saveGive:"שמירת השינויים",
+  thanksNeedT:"קיבלנו את הבקשה שלכם", thanksNeed:"רכז או רכזת מהאזור יחפשו לכם מלווה. כשמישהו יסכים, תראו את הפרטים שלו באזור האישי ותוכלו לאשר. בדרך כלל זה לוקח עד 48 שעות.",
+  thanksGiveT:"תודה שהצטרפתם!", thanksGive:"רכז או רכזת יפנו אליכם לשיחת היכרות קצרה. עד אז אפשר כבר ללוות בטלפון.",
+  toMe:"לאזור האישי",
+  volCities:"באילו ערים?", volAreas:"שכונות או אזורים מועדפים", volAreasPh:"למשל: הדר, הכרמל, נווה שאנן",
+  availDays:"באילו ימים אתם פנויים?", parts:"באילו שעות?", p_morning:"בוקר", p_noon:"צהריים", p_evening:"ערב",
+  gender:"מגדר", genderHint:"עוזר לנו לכבד בקשות למלווה אישה.",
+  hasCar:"יש לי רכב ואפשר להסיע בו", seats:"כמה מקומות פנויים?",
+  recommender:"מישהו שיכול להמליץ עליכם", recommenderPh:"שם וטלפון, או שם של ארגון שמכיר אתכם",
+  pledgeT:"התחייבות המלווים",
+  pledge1:"להתנדב בלי שום תמורה, גם לא החזר דלק.",
+  pledge2:"לשמור על הכבוד, האדיבות והפרטיות של מי שאני מלווה.",
+  pledge3:"לא להיכנס לעימותים. בסכנה מתקשרים ל־100.",
+  pledge4:"לנהוג רק עם רישיון וביטוח חובה בתוקף.",
+  pledge5:"לדווח לרכזים על כל תקרית.",
+  pledgeOk:"אני מקבל/ת על עצמי את ההתחייבות",
+  required:"נא למלא את השדות המסומנים באדום.",
+  myRequests:"הבקשות שלי", myEscorts:"הליווים שלי", noRequests:"עוד אין לכם בקשות.", newRequest:"בקשה חדשה",
+  st_open:"מחפשים מלווה", st_matched:"יש מלווה", st_done:"הושלם", st_cancelled:"בוטל",
+  ms_proposed:"מחכה לתשובה שלכם", ms_volunteer_accepted:"מחכים לאישור המבקש", ms_confirmed:"מאושר", ms_completed:"הושלם",
+  volFound:"מישהו מוכן ללוות אתכם", volFoundHint:"אפשר להציץ בפרופיל ברשת החברתית לפני שמאשרים. מותר לסרב בלי להסביר.",
+  approve:"מאשרים", decline:"לא מתאים", viewProfile:"לפרופיל", verified:"מאומת", phoneOnly:"ליווי בטלפון בלבד", withCar:"עם רכב",
+  contactT:"פרטי קשר", contactHint:"תאמו ביניכם את הכתובת המדויקת ואת נקודת המפגש.",
+  arrived:"הגעתי בשלום", arrivedThanks:"איזה יופי. תודה שעדכנתם.", arrivedAt:"דווח: הגיע בשלום",
+  share:"שיתוף המסלול עם אדם קרוב", shareText:"אני יוצא/ת לדרך עם מלווה מ״חברים לדרך״:", copied:"הועתק. אפשר להדביק ולשלוח.",
+  report:"דיווח לרכזים", reportPrompt:"מה קרה? הרכזים יחזרו אליכם בהקדם.", reportSent:"הדיווח נשלח. תודה.",
+  cancelReq:"ביטול הבקשה", cancelMatch:"ביטול הליווי", confirmCancel:"לבטל?",
+  proposals:"בקשות ליווי בשבילכם", noProposals:"כרגע אין בקשות בשבילכם. נעדכן כשתהיה.",
+  canDo:"מתאים לי", cantDo:"לא הפעם", waitingReq:"מחכים לאישור של המבקש",
+  lvl1:"רשום: ליווי בטלפון בלבד, עד שיחת ההיכרות", lvl2:"מלווה מאומת", lvlBlocked:"החשבון מושהה. פנו לרכזים.",
+  notVolunteer:"עוד לא הצטרפתם לרשת המלווים.", editVol:"עדכון פרטי ההתנדבות",
+  deleteAccount:"מחיקת החשבון שלי", deleteConfirm:"למחוק את כל הפרטים שלכם מהאתר? אי אפשר לבטל את זה.", deleted:"החשבון נמחק.",
+  requester:"מבקש/ת", passengers:"נוסעים",
+  adminTitle:"ניהול", noAccess:"העמוד הזה מיועד לרכזים בלבד.",
+  tab_verify:"מתנדבים לאימות", tab_open:"בקשות פתוחות", tab_active:"ליווים פעילים", tab_reports:"דיווחים", tab_vols:"כל המלווים",
+  verify:"אימות", block:"השהיה", unblock:"ביטול השהיה", recommendedBy:"ממליץ",
+  suggested:"מלווים מתאימים", propose:"הצעה", proposedTo:"הצעות שנשלחו", noSuggest:"אין כרגע מלווים מתאימים באזור.",
+  overdue:"לא דווח ״הגעתי בשלום״", handled:"סימון כטופל", noItems:"אין כרגע פריטים.",
+  joined:"הצטרף/ה", matchFor:"התאמה ל",
+  safetyTitle:"בטיחות וכללי התנהגות",
+  safetyIntro:"ליווי הוא נוכחות וחברות בדרך. הוא לא אבטחה ולא תחליף למשטרה.",
+  safetyNeedT:"למי שמבקשים ליווי",
+  safetyNeed:["לפני שמאשרים, הציצו בפרופיל של המלווה ברשת החברתית.","מותר לסרב למלווה בלי להסביר.","לפני היציאה שתפו את המסלול עם אדם קרוב, בכפתור באזור האישי.","בסוף הדרך לחצו ״הגעתי בשלום״. אם לא תלחצו, הרכזים יבדקו שהכול בסדר.","אם משהו הרגיש לא נכון, דווחו לרכזים."],
+  safetyGiveT:"למלווים",
+  safetyGive:["אל תיכנסו לעימות ואל תגיבו לפרובוקציות. המטרה היא להגיע בשלום.","בסכנה מתקשרים ל־100 ומתרחקים, רק כשזה בטוח.","לא מקבלים כסף או טובות הנאה, גם לא החזר דלק.","שומרים על הפרטיות של מי שאתם מלווים. לא מצלמים ולא מפרסמים.","אחרי כל אירוע מדווחים לרכזים."],
+  emergencyT:"מספרי חירום", police:"משטרה", mda:"מגן דוד אדום",
+  aboutTitle:"מי אנחנו",
+  aboutText:"״חברים לדרך״ הוא מיזם של {org}. אנחנו מחברים בין מי שמרגישים לא בטוחים בדרך לבין שכנים, יהודים וערבים, שרוצים להיות שם בשבילם.",
+  privacyT:"מדיניות פרטיות (בקצרה)",
+  privacy:["אנחנו אוספים רק את מה שצריך כדי להתאים ליווי: שם, טלפון, מסלול כללי, זמנים וקישור לרשת חברתית.","הבקשות לא מתפרסמות. רק רכזים רואים אותן במלואן. מלווים רואים תקציר בלי כתובת ובלי טלפון, עד שיש אישור הדדי.","בקשות חד־פעמיות נמחקות אוטומטית 30 יום אחרי הליווי.","אפשר למחוק את החשבון וכל המידע בכל רגע, מהאזור האישי.","אנחנו לא מוכרים ולא מעבירים מידע לאף גורם אחר."],
+  contactUs:"יצירת קשר", draftLegal:"נוסח זמני. ייבדק על ידי עורך או עורכת דין לפני ההשקה.",
+  footer:"מיזם של {org}", loading:"טוען…", yes:"כן", no:"חזרה", send:"שליחה", error:"משהו השתבש. נסו שוב.", back:"חזרה",
+},
+ar:{
+  appName:"رفاق الطريق", otherLang:"עברית",
+  tagline:"لا أحد يجب أن يمشي وحده. متطوعون ومتطوعات يرافقونكم في الطريق إلى العمل والدراسة والعودة إلى البيت.",
+  heroSub:"شبكة من الجيران، يهودًا وعربًا، يرافقون بعضهم البعض. مجانًا، تطوعًا، وباحترام.",
+  ctaNeed:"أبحث عن مرافقة", ctaGive:"أريد أن أرافق",
+  howTitle:"كيف يعمل ذلك",
+  how1t:"التسجيل", how1:"تعبئة نموذج قصير: من أين، إلى أين ومتى.",
+  how2t:"المطابقة", how2:"منسّق أو منسّقة من المنطقة يجدون لكم مرافقًا مناسبًا.",
+  how3t:"الانطلاق", how3:"بعد موافقة الطرفين، تنسّقون مباشرة عبر الهاتف.",
+  statsVol:"متطوعون ومتطوعات", statsDone:"مرافقات اكتملت",
+  citiesNow:"نعمل حاليًا في حيفا والقدس.",
+  typesTitle:"أنواع المرافقة",
+  safeTitle:"أمانكم أولًا",
+  safeHome:"طلباتكم لا تُنشر في الموقع. فقط المنسّقون والمرافقون الموثَّقون يرونها، وبخطوط عامة فقط. رقم الهاتف يظهر فقط بعد موافقة الطرفين.",
+  readSafety:"قواعد الأمان",
+  nav_home:"الرئيسية", nav_me:"منطقتي", nav_safety:"الأمان", nav_about:"من نحن", nav_admin:"الإدارة", nav_login:"دخول", nav_logout:"خروج",
+  loginTitle:"الدخول إلى الموقع", loginWhy:"الدخول يساعدنا في الحفاظ على أمان الجميع. لن ننشر أي شيء باسمكم.",
+  google:"المتابعة عبر Google", facebook:"المتابعة عبر Facebook", emailLabel:"أو استلموا رابط دخول إلى البريد الإلكتروني", emailPh:"البريد الإلكتروني", sendLink:"إرسال الرابط", linkSent:"أرسلنا رابط دخول. افحصوا بريدكم الإلكتروني.",
+  demoNote:"وضع تجريبي: البيانات محفوظة في هذا المتصفح فقط.", demoAs:"العرض كـ:", demoNew:"مستخدم جديد", demoReset:"إعادة ضبط العرض",
+  demoLoginNote:"في الوضع التجريبي تُنشئ الأزرار مستخدمًا جديدًا للتجربة، بدون اتصال حقيقي بـ Google أو Facebook.",
+  needTitle:"طلب مرافقة", needIntro:"بعض التفاصيل القصيرة، وسنجد لكم مرافقًا. فقط ما هو ضروري، بلا تفاصيل زائدة.",
+  giveTitle:"الانضمام إلى شبكة المرافقين", giveIntro:"شكرًا لوجودكم هنا. بعض التفاصيل كي نتمكن من المطابقة، وكي يشعر من ترافقونهم بالأمان.",
+  sec_about:"عنكم", sec_route:"المسار", sec_when:"متى", sec_more:"بعض الأمور الأخرى", sec_avail:"متى وأين", sec_trust:"الثقة والأمان",
+  firstName:"الاسم الشخصي", fullName:"الاسم الكامل", fullNameHint:"من ترافقونهم سيرون الاسم الشخصي والحرف الأول من اسم العائلة فقط.",
+  phone:"الهاتف", phoneHint:"سيظهر للطرف الآخر فقط بعد موافقتكما.",
+  typesNeed:"أي مرافقة تناسبكم؟", typesGive:"أي مرافقة يمكنكم تقديمها؟", typesMulti:"يمكن اختيار أكثر من خيار.",
+  t_car_volunteer:"السفر في سيارة المرافق", t_car_mine:"المرافق ينضم للسفر في سيارة طالب المرافقة",
+  t_transit:"سفر مشترك في المواصلات العامة", t_walk:"مرافقة سيرًا على الأقدام", t_wait:"الانتظار معًا في المحطة", t_phone:"مرافقة هاتفية طوال الطريق",
+  carNoInsurance:"انتبهوا: السفر في سيارة متطوع هو تطوع كامل، بلا دفع وبلا تعويض عن الوقود.",
+  fromCity:"مدينة الانطلاق", fromArea:"الحي أو الشارع", fromAreaHint:"بدون رقم البيت. العنوان الدقيق تعطونه للمرافق مباشرة.",
+  toCity:"إلى أين؟", toCityPh:"مدينة أو بلدة", toArea:"الحي أو الشارع أو المكان", toAreaPh:"مثلًا: مستشفى رمبام",
+  once:"مرة واحدة", recurring:"بشكل ثابت", date:"التاريخ", time:"الساعة", days:"في أي أيام؟",
+  people:"كم شخصًا يسافر؟",
+  genderPref:"المرافق المفضّل", any:"بدون تفضيل", female:"امرأة", male:"رجل", other:"آخر",
+  languages:"اللغات", l_he:"العبرية", l_ar:"العربية", l_en:"الإنجليزية", l_ru:"الروسية", l_am:"الأمهرية",
+  social:"رابط لحسابكم في شبكة اجتماعية", socialNeedHint:"ليس إلزاميًا، لكنه يساعد المرافقين على التعرّف عليكم.", socialGiveHint:"فيسبوك، إنستغرام، لينكدإن أو غيرها. سيتحقق المنسّقون من أن الحساب حقيقي وفعّال.",
+  notes:"هل هناك شيء مهم أن نعرفه؟", notesPh:"مثلًا: إتاحة، عربة أطفال، ساعة مرنة",
+  age18:"عمري 18 عامًا أو أكثر", privacyOk:"قرأت سياسة الخصوصية وأوافق عليها",
+  submitNeed:"إرسال الطلب", submitGive:"الانضمام", saveGive:"حفظ التغييرات",
+  thanksNeedT:"وصلنا طلبكم", thanksNeed:"سيبحث منسّق أو منسّقة من المنطقة عن مرافق لكم. عندما يوافق أحد، ستجدون تفاصيله في منطقتكم الشخصية ويمكنكم الموافقة. عادةً يستغرق ذلك حتى 48 ساعة.",
+  thanksGiveT:"شكرًا لانضمامكم!", thanksGive:"سيتواصل معكم منسّق أو منسّقة لمحادثة تعارف قصيرة. حتى ذلك الحين يمكنكم المرافقة عبر الهاتف.",
+  toMe:"إلى منطقتي الشخصية",
+  volCities:"في أي مدن؟", volAreas:"أحياء أو مناطق مفضّلة", volAreasPh:"مثلًا: الهدار، الكرمل، نفيه شأنان",
+  availDays:"في أي أيام أنتم متاحون؟", parts:"في أي ساعات؟", p_morning:"صباحًا", p_noon:"ظهرًا", p_evening:"مساءً",
+  gender:"الجنس", genderHint:"يساعدنا على احترام طلبات مرافقة من امرأة.",
+  hasCar:"لدي سيارة ويمكنني التوصيل بها", seats:"كم مقعدًا متاحًا؟",
+  recommender:"شخص يمكنه التوصية بكم", recommenderPh:"الاسم والهاتف، أو اسم مؤسسة تعرفكم",
+  pledgeT:"تعهّد المرافقين",
+  pledge1:"التطوع دون أي مقابل، ولا حتى تعويض عن الوقود.",
+  pledge2:"الحفاظ على كرامة من أرافقه وخصوصيته، والتعامل معه بلطف.",
+  pledge3:"عدم الدخول في مواجهات. في حالة الخطر نتصل بـ 100.",
+  pledge4:"القيادة فقط مع رخصة وتأمين إلزامي ساري المفعول.",
+  pledge5:"إبلاغ المنسّقين عن أي حادثة.",
+  pledgeOk:"أتعهّد بكل ما ورد أعلاه",
+  required:"يرجى تعبئة الحقول المؤشَّرة بالأحمر.",
+  myRequests:"طلباتي", myEscorts:"مرافقاتي", noRequests:"لا توجد لديكم طلبات بعد.", newRequest:"طلب جديد",
+  st_open:"نبحث عن مرافق", st_matched:"يوجد مرافق", st_done:"اكتمل", st_cancelled:"أُلغي",
+  ms_proposed:"بانتظار ردّكم", ms_volunteer_accepted:"بانتظار موافقة طالب المرافقة", ms_confirmed:"مؤكَّد", ms_completed:"اكتمل",
+  volFound:"شخص مستعد لمرافقتكم", volFoundHint:"يمكنكم إلقاء نظرة على حسابه في الشبكة الاجتماعية قبل الموافقة. يحق لكم الرفض دون تفسير.",
+  approve:"موافقة", decline:"غير مناسب", viewProfile:"إلى الحساب", verified:"موثَّق", phoneOnly:"مرافقة هاتفية فقط", withCar:"مع سيارة",
+  contactT:"تفاصيل التواصل", contactHint:"نسّقوا بينكم العنوان الدقيق ونقطة اللقاء.",
+  arrived:"وصلت بسلام", arrivedThanks:"رائع. شكرًا على التحديث.", arrivedAt:"تم الإبلاغ: وصل بسلام",
+  share:"مشاركة المسار مع شخص قريب", shareText:"أنا في الطريق مع مرافق من \"رفاق الطريق\":", copied:"تم النسخ. يمكنكم اللصق والإرسال.",
+  report:"إبلاغ المنسّقين", reportPrompt:"ماذا حدث؟ سيعود إليكم المنسّقون قريبًا.", reportSent:"تم إرسال البلاغ. شكرًا.",
+  cancelReq:"إلغاء الطلب", cancelMatch:"إلغاء المرافقة", confirmCancel:"هل تريدون الإلغاء؟",
+  proposals:"طلبات مرافقة لكم", noProposals:"لا توجد حاليًا طلبات لكم. سنُعلمكم عندما يصل طلب.",
+  canDo:"يناسبني", cantDo:"ليس هذه المرة", waitingReq:"بانتظار موافقة طالب المرافقة",
+  lvl1:"مسجَّل: مرافقة هاتفية فقط، حتى محادثة التعارف", lvl2:"مرافق موثَّق", lvlBlocked:"الحساب موقوف. تواصلوا مع المنسّقين.",
+  notVolunteer:"لم تنضمّوا إلى شبكة المرافقين بعد.", editVol:"تحديث تفاصيل التطوع",
+  deleteAccount:"حذف حسابي", deleteConfirm:"حذف جميع بياناتكم من الموقع؟ لا يمكن التراجع عن ذلك.", deleted:"تم حذف الحساب.",
+  requester:"طالب/ة المرافقة", passengers:"مسافرين",
+  adminTitle:"الإدارة", noAccess:"هذه الصفحة مخصصة للمنسّقين فقط.",
+  tab_verify:"متطوعون للتوثيق", tab_open:"طلبات مفتوحة", tab_active:"مرافقات جارية", tab_reports:"بلاغات", tab_vols:"كل المرافقين",
+  verify:"توثيق", block:"إيقاف", unblock:"إلغاء الإيقاف", recommendedBy:"موصٍ",
+  suggested:"مرافقون مناسبون", propose:"اقتراح", proposedTo:"اقتراحات أُرسلت", noSuggest:"لا يوجد حاليًا مرافقون مناسبون في المنطقة.",
+  overdue:"لم يُبلَّغ \"وصلت بسلام\"", handled:"تحديد كمعالَج", noItems:"لا توجد عناصر حاليًا.",
+  joined:"انضم/ت", matchFor:"مطابقة لـ",
+  safetyTitle:"الأمان وقواعد السلوك",
+  safetyIntro:"المرافقة هي حضور ورفقة في الطريق. ليست حراسة وليست بديلًا عن الشرطة.",
+  safetyNeedT:"لطالبي المرافقة",
+  safetyNeed:["قبل الموافقة، ألقوا نظرة على حساب المرافق في الشبكة الاجتماعية.","يحق لكم رفض مرافق دون تفسير.","قبل الخروج شاركوا المسار مع شخص قريب، عبر الزر في منطقتكم الشخصية.","في نهاية الطريق اضغطوا \"وصلت بسلام\". إن لم تضغطوا، سيتأكد المنسّقون أن كل شيء على ما يرام.","إذا شعرتم أن شيئًا ليس على ما يرام، أبلغوا المنسّقين."],
+  safetyGiveT:"للمرافقين",
+  safetyGive:["لا تدخلوا في مواجهة ولا تردّوا على الاستفزازات. الهدف هو الوصول بسلام.","في حالة الخطر اتصلوا بـ 100 وابتعدوا، فقط عندما يكون ذلك آمنًا.","لا نأخذ مالًا أو أي منفعة، ولا حتى تعويضًا عن الوقود.","احفظوا خصوصية من ترافقونهم. لا تصوير ولا نشر.","بعد كل حادثة أبلغوا المنسّقين."],
+  emergencyT:"أرقام الطوارئ", police:"الشرطة", mda:"نجمة داود الحمراء (الإسعاف)",
+  aboutTitle:"من نحن",
+  aboutText:"\"رفاق الطريق\" هو مشروع لـ {org}. نحن نربط بين من يشعرون بعدم الأمان في الطريق وبين جيران، يهودًا وعربًا، يريدون أن يكونوا هناك من أجلهم.",
+  privacyT:"سياسة الخصوصية (باختصار)",
+  privacy:["نجمع فقط ما يلزم لمطابقة المرافقة: الاسم، الهاتف، المسار العام، الأوقات ورابط لشبكة اجتماعية.","الطلبات لا تُنشر. فقط المنسّقون يرونها كاملة. المرافقون يرون ملخصًا بدون عنوان وبدون هاتف، حتى الموافقة المتبادلة.","الطلبات لمرة واحدة تُحذف تلقائيًا بعد 30 يومًا من المرافقة.","يمكن حذف الحساب وكل المعلومات في أي وقت، من المنطقة الشخصية.","لا نبيع ولا ننقل المعلومات لأي جهة أخرى."],
+  contactUs:"للتواصل", draftLegal:"صيغة مؤقتة. ستُراجَع من قبل محامٍ أو محامية قبل الإطلاق.",
+  footer:"مشروع لـ {org}", loading:"جارٍ التحميل…", yes:"نعم", no:"رجوع", send:"إرسال", error:"حدث خطأ ما. حاولوا مرة أخرى.", back:"رجوع",
+}};
+const DAYS = { he:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"], ar:["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"] };
+const CITY = { haifa:{he:"חיפה",ar:"حيفا"}, jerusalem:{he:"ירושלים",ar:"القدس"} };
+const TYPES = ["walk","transit","wait","phone","car_volunteer","car_mine"];
+const TYPE_ICON = { walk:"🚶", transit:"🚌", wait:"🚏", phone:"📞", car_volunteer:"🚗", car_mine:"🚙" };
+const LANGS = ["he","ar","en","ru","am"];
+const PARTS = ["morning","noon","evening"];
+
+let LANG = store.get("lang") || ((navigator.language||"").startsWith("ar") ? "ar" : "he");
+const t = (k) => (I18N[LANG][k] ?? I18N.he[k] ?? k);
+const org = () => LANG === "ar" ? CONFIG.ORG_NAME_AR : CONFIG.ORG_NAME_HE;
+const cityName = (c) => CITY[c] ? CITY[c][LANG] : (c || "");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "";
+const partOf = (time) => { const h = parseInt((time||"12").slice(0,2),10); return h < 11 ? "morning" : h < 16 ? "noon" : "evening"; };
+const dayOf = (date) => date ? new Date(date + "T12:00:00").getDay() : null;
+
+/* ================================================================
+   שכבת נתונים — שתי מימושים עם אותו ממשק: הדגמה (localStorage) ו-Supabase
+   ================================================================ */
+function makeDemoAPI(){
+  const KEY = "haverim_demo_v1";
+  const uid = () => Math.random().toString(36).slice(2,10);
+  const now = () => new Date().toISOString();
+  const seed = () => {
+    const d = new Date(); d.setDate(d.getDate()+2);
+    const in2 = d.toISOString().slice(0,10);
+    return {
+      profiles:[
+        { id:"u_samah", full_name:"סמאח חורי", phone:"050-1234567", social_url:"https://facebook.com/", gender:"female", languages:["ar","he"], is_volunteer:false, vol_level:0, role:"user", created_at:now() },
+        { id:"u_rami", full_name:"ראמי נסאר", phone:"052-7654321", social_url:"", gender:"male", languages:["ar","he","en"], is_volunteer:false, vol_level:0, role:"user", created_at:now() },
+        { id:"u_michal", full_name:"מיכל כהן", phone:"054-1112233", social_url:"https://facebook.com/", gender:"female", languages:["he","en"], is_volunteer:true, vol_cities:["haifa"], vol_areas:"הדר, הכרמל", vol_types:["walk","transit","wait","phone","car_volunteer"], vol_days:[0,1,2,3,4], vol_parts:["morning","evening"], has_car:true, car_seats:3, recommender:"עמותת שכנים בהדר", vol_level:2, pledged_at:now(), role:"user", created_at:now() },
+        { id:"u_yoav", full_name:"יואב שמיר", phone:"053-9998877", social_url:"https://instagram.com/", gender:"male", languages:["he","ar"], is_volunteer:true, vol_cities:["jerusalem"], vol_areas:"בית הכרם, רחביה", vol_types:["walk","transit","phone"], vol_days:[0,2,4], vol_parts:["morning","noon"], has_car:false, recommender:"דנה, 050-0000000", vol_level:1, pledged_at:now(), role:"user", created_at:now() },
+        { id:"u_noa", full_name:"נועה רכזת", phone:"050-0000000", gender:"female", languages:["he","ar"], is_volunteer:false, vol_level:0, role:"coordinator", coord_cities:["haifa","jerusalem"], created_at:now() },
+      ],
+      requests:[
+        { id:"r1", requester_id:"u_samah", types:["walk","transit"], from_city:"haifa", from_area:"ואדי ניסנאס", to_city:"חיפה", to_area:"בית החולים רמב״ם", frequency:"recurring", date:null, time:"07:15", days:[0,1,2,3,4], people:1, gender_pref:"female", languages:["ar","he"], notes:"", status:"open", created_at:now() },
+        { id:"r2", requester_id:"u_rami", types:["transit","phone"], from_city:"jerusalem", from_area:"בית צפאפא", to_city:"תל אביב", to_area:"תחנה מרכזית", frequency:"once", date:in2, time:"08:00", days:[], people:1, gender_pref:"any", languages:["ar","he"], notes:"", status:"open", created_at:now() },
+      ],
+      matches:[], reports:[],
+    };
+  };
+  let db = store.get(KEY) || seed();
+  let me = store.get(KEY+"_me") || null;
+  const save = () => store.set(KEY, db);
+  const P = (id) => db.profiles.find(p => p.id === id);
+  const R = (id) => db.requests.find(r => r.id === id);
+  const M = (id) => db.matches.find(m => m.id === id);
+  const setMe = (id) => { me = id; id ? store.set(KEY+"_me", id) : store.del(KEY+"_me"); };
+  const split = (n) => (n||"").trim().split(/\s+/);
+  save();
+  return {
+    demo:true,
+    personas:() => [["u_samah","סמאח · מבקשת ליווי"],["u_rami","ראמי · מבקש ליווי"],["u_michal","מיכל · מלווה מאומתת"],["u_yoav","יואב · מלווה חדש"],["u_noa","נועה · רכזת"]],
+    async session(){ return me && P(me) ? { id:me } : null; },
+    async signIn(provider, email){ const id = "u_"+uid(); db.profiles.push({ id, email:email||"", languages:[], is_volunteer:false, vol_level:0, role:"user", created_at:now() }); save(); setMe(id); return { redirected:false }; },
+    async signInAs(id){ setMe(id); },
+    async signOut(){ setMe(null); },
+    async reset(){ db = seed(); save(); setMe(null); },
+    async profile(){ return me ? { ...P(me) } : null; },
+    async saveProfile(patch){
+      const p = P(me); const keep = { role:p.role, coord_cities:p.coord_cities, vol_level:p.vol_level };
+      Object.assign(p, patch, keep);
+      if (patch.is_volunteer && p.vol_level === 0) p.vol_level = 1;
+      save();
+    },
+    async createRequest(r){ db.requests.push({ ...r, id:"r_"+uid(), requester_id:me, status:"open", created_at:now() }); save(); },
+    async myRequests(){ return db.requests.filter(r => r.requester_id === me).sort((a,b)=>b.created_at.localeCompare(a.created_at)); },
+    async cancelRequest(id){ const r = R(id); if (!r || r.requester_id !== me) return; r.status = "cancelled"; db.matches.forEach(m => { if (m.request_id===id && ["proposed","volunteer_accepted","confirmed"].includes(m.status)) m.status="cancelled"; }); save(); },
+    async requesterMatches(){
+      return db.matches.filter(m => R(m.request_id)?.requester_id === me && ["volunteer_accepted","confirmed","completed"].includes(m.status)).map(m => {
+        const v = P(m.volunteer_id) || {}; const n = split(v.full_name);
+        return { id:m.id, status:m.status, request_id:m.request_id, volunteer_first:n[0], volunteer_initial:(n[1]||"").slice(0,1), social_url:v.social_url, languages:v.languages||[], vol_level:v.vol_level, has_car:v.has_car, gender:v.gender, volunteer_phone:["confirmed","completed"].includes(m.status)?v.phone:null, arrived_at:m.arrived_at };
+      });
+    },
+    async volunteerMatches(){
+      return db.matches.filter(m => m.volunteer_id === me && !["declined","cancelled"].includes(m.status)).map(m => {
+        const r = R(m.request_id) || {}; const q = P(r.requester_id) || {};
+        return { id:m.id, status:m.status, request_id:r.id, types:r.types, from_city:r.from_city, from_area:r.from_area, to_city:r.to_city, to_area:r.to_area, frequency:r.frequency, date:r.date, time:r.time, days:r.days, people:r.people, languages:r.languages, notes:r.notes, requester_first:split(q.full_name)[0], requester_phone:["confirmed","completed"].includes(m.status)?q.phone:null };
+      });
+    },
+    async volunteerRespond(id, accept){ const m = M(id); if (m && m.volunteer_id===me && m.status==="proposed"){ m.status = accept ? "volunteer_accepted" : "declined"; save(); } },
+    async requesterRespond(id, accept){
+      const m = M(id); const r = m && R(m.request_id); if (!r || r.requester_id!==me || m.status!=="volunteer_accepted") return;
+      if (accept){ m.status="confirmed"; r.status="matched"; db.matches.forEach(o => { if (o.request_id===r.id && o.id!==m.id && ["proposed","volunteer_accepted"].includes(o.status)) o.status="cancelled"; }); }
+      else m.status="declined";
+      save();
+    },
+    async markArrived(id){ const m = M(id); const r = m && R(m.request_id); if (!r || r.requester_id!==me || m.status!=="confirmed") return; m.arrived_at = now(); if (r.frequency==="once"){ m.status="completed"; r.status="done"; } save(); },
+    async cancelMatch(id){ const m = M(id); const r = m && R(m.request_id); if (!r || !(m.volunteer_id===me || r.requester_id===me)) return; m.status="cancelled"; if (r.status==="matched") r.status="open"; save(); },
+    async report(matchId, text){ db.reports.push({ id:"rep_"+uid(), match_id:matchId, reporter_id:me, text, handled:false, created_at:now() }); save(); },
+    async publicStats(){ return { volunteers: db.profiles.filter(p=>p.is_volunteer && p.vol_level>=1).length, completed: db.matches.filter(m=>m.status==="completed"||m.arrived_at).length }; },
+    async deleteAccount(){ const id = me; db.requests.filter(r=>r.requester_id===id).forEach(r=>{ db.matches = db.matches.filter(m=>m.request_id!==r.id); }); db.requests = db.requests.filter(r=>r.requester_id!==id); db.matches = db.matches.filter(m=>m.volunteer_id!==id); db.profiles = db.profiles.filter(p=>p.id!==id); save(); setMe(null); },
+    async adminData(){ return JSON.parse(JSON.stringify({ profiles:db.profiles, requests:db.requests, matches:db.matches, reports:db.reports })); },
+    async setLevel(uid_, lvl){ const p = P(uid_); if (p){ p.vol_level = lvl; save(); } },
+    async proposeMatch(reqId, volId){ db.matches.push({ id:"m_"+uid(), request_id:reqId, volunteer_id:volId, status:"proposed", proposed_by:me, created_at:now() }); save(); },
+    async resolveReport(id){ const r = db.reports.find(x=>x.id===id); if (r){ r.handled = true; save(); } },
+  };
+}
+
+async function makeSupabaseAPI(){
+  const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  const sb = mod.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth:{ flowType:"pkce", detectSessionInUrl:true, persistSession:true } });
+  const ok = ({ data, error }) => { if (error) throw error; return data; };
+  let user = (await sb.auth.getSession()).data.session?.user || null;
+  sb.auth.onAuthStateChange((_e, s) => { const was = user?.id; user = s?.user || null; if (was !== user?.id) render(); });
+  const redirect = () => location.origin + location.pathname;
+  return {
+    demo:false,
+    async session(){ return user ? { id:user.id, email:user.email } : null; },
+    async signIn(provider, email){
+      if (provider === "email"){ ok(await sb.auth.signInWithOtp({ email, options:{ emailRedirectTo: redirect() } })); return { redirected:false, emailSent:true }; }
+      ok(await sb.auth.signInWithOAuth({ provider, options:{ redirectTo: redirect() } })); return { redirected:true };
+    },
+    async signOut(){ await sb.auth.signOut(); },
+    async profile(){
+      if (!user) return null;
+      const { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+      return data || { id:user.id, email:user.email, full_name:user.user_metadata?.full_name || "", languages:[], is_volunteer:false, vol_level:0, role:"user", _new:true };
+    },
+    async saveProfile(patch){
+      const clean = { ...patch }; delete clean.role; delete clean.vol_level; delete clean.coord_cities; delete clean._new; delete clean.email;
+      ok(await sb.from("profiles").upsert({ id:user.id, ...clean }));
+    },
+    async createRequest(r){ ok(await sb.from("requests").insert({ ...r, requester_id:user.id })); },
+    async myRequests(){ return ok(await sb.from("requests").select("*").eq("requester_id", user.id).order("created_at", { ascending:false })); },
+    async cancelRequest(id){
+      ok(await sb.from("requests").update({ status:"cancelled" }).eq("id", id));
+      const ms = (await this.requesterMatches()).filter(m => m.request_id===id && ["volunteer_accepted","confirmed"].includes(m.status));
+      for (const m of ms) await this.cancelMatch(m.id);
+    },
+    async requesterMatches(){ return ok(await sb.rpc("my_requester_matches")) || []; },
+    async volunteerMatches(){ return ok(await sb.rpc("my_volunteer_matches")) || []; },
+    async volunteerRespond(id, accept){ ok(await sb.rpc("volunteer_respond", { p_match:id, p_accept:accept })); },
+    async requesterRespond(id, accept){ ok(await sb.rpc("requester_respond", { p_match:id, p_accept:accept })); },
+    async markArrived(id){ ok(await sb.rpc("mark_arrived", { p_match:id })); },
+    async cancelMatch(id){ ok(await sb.rpc("cancel_match", { p_match:id })); },
+    async report(matchId, text){ ok(await sb.from("reports").insert({ match_id:matchId, reporter_id:user.id, text })); },
+    async publicStats(){ const d = ok(await sb.rpc("public_stats")); return (d && d[0]) || { volunteers:0, completed:0 }; },
+    async deleteAccount(){ ok(await sb.rpc("delete_me")); await sb.auth.signOut(); },
+    async adminData(){
+      const [p,r,m,rep] = await Promise.all([
+        sb.from("profiles").select("*"),
+        sb.from("requests").select("*").order("created_at", { ascending:false }),
+        sb.from("matches").select("*").order("created_at", { ascending:false }),
+        sb.from("reports").select("*").order("created_at", { ascending:false }),
+      ]);
+      return { profiles:ok(p), requests:ok(r), matches:ok(m), reports:ok(rep) };
+    },
+    async setLevel(uid_, lvl){ ok(await sb.from("profiles").update({ vol_level:lvl }).eq("id", uid_)); },
+    async proposeMatch(reqId, volId){ ok(await sb.from("matches").insert({ request_id:reqId, volunteer_id:volId, proposed_by:user.id })); },
+    async resolveReport(id){ ok(await sb.from("reports").update({ handled:true }).eq("id", id)); },
+  };
+}
+
+/* ================================================================
+   מצב האפליקציה וניתוב
+   ================================================================ */
+let API = null;
+let SESSION = null, PROFILE = null;
+let adminTab = "open";
+
+function route(){ const h = location.hash.replace(/^#\/?/, ""); const [path, q] = h.split("?"); return { path: path || "", q: new URLSearchParams(q || "") }; }
+function go(path){ location.hash = "#" + path; }
+function ask(msg, withInput=false){
+  return new Promise(res => {
+    const m = document.getElementById("modal"), inp = document.getElementById("modal-input");
+    document.getElementById("modal-msg").textContent = msg;
+    inp.hidden = !withInput; inp.value = "";
+    const ok = document.getElementById("modal-ok"), no = document.getElementById("modal-no");
+    ok.textContent = withInput ? t("send") : t("yes"); no.textContent = t("no");
+    const done = (v) => { m.hidden = true; ok.onclick = no.onclick = null; res(v); };
+    ok.onclick = () => done(withInput ? inp.value : true); no.onclick = () => done(withInput ? null : false);
+    m.hidden = false; (withInput ? inp : ok).focus();
+  });
+}
+function toast(msg){ const el = document.getElementById("toast"); el.firstElementChild.textContent = msg; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => el.hidden = true, 2600); }
+
+const logoSvg = `<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#C8553D"/><circle cx="14.5" cy="13" r="3.3" fill="#fff"/><circle cx="25.5" cy="13" r="3.3" fill="#fff"/><path d="M9.5 30c0-6 2.2-10.5 5-10.5s4.5 2 5.5 4c1-2 2.7-4 5.5-4s5 4.5 5 10.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M17.5 22.5q2.5 2.2 5 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const heroArt = `<svg viewBox="0 0 360 170" width="100%" style="max-width:420px" aria-hidden="true">
+  <path d="M0 150 C 90 120, 160 160, 240 130 S 330 110, 360 120 L360 170 L0 170Z" fill="#EFE3D3"/>
+  <path d="M20 160 C 110 128, 180 168, 260 138 S 340 120, 360 126" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>
+  <circle cx="300" cy="40" r="22" fill="#F4C98B"/>
+  <g transform="translate(130 46)">
+    <circle cx="20" cy="12" r="11" fill="#2F7D6B"/>
+    <path d="M20 26 c-12 0 -16 14 -16 30 l0 22 h10 l2 -26 4 0 2 26 h10 l0 -22 c0 -16 -4 -30 -16 -30z" fill="#2F7D6B"/>
+    <circle cx="66" cy="14" r="11" fill="#C8553D"/>
+    <path d="M66 28 c-12 0 -16 14 -16 30 l0 20 h10 l2 -24 4 0 2 24 h10 l0 -20 c0 -16 -4 -30 -16 -30z" fill="#C8553D"/>
+    <path d="M33 52 q10 8 20 0" fill="none" stroke="#2A2622" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>`;
+
+/* ---------------- רכיבי טופס ---------------- */
+const chips = (name, items, labelFn, selected=[], cls="") => `<div class="chips ${cls}">${items.map(v => `<label class="chip"><input type="checkbox" name="${name}" value="${esc(v)}" ${selected.includes(v)?"checked":""}><span>${labelFn(v)}</span></label>`).join("")}</div>`;
+const radios = (name, items, labelFn, selected) => `<div class="chips">${items.map(v => `<label class="chip"><input type="radio" name="${name}" value="${esc(v)}" ${selected===v?"checked":""}><span>${labelFn(v)}</span></label>`).join("")}</div>`;
+const typeLabel = (v) => `${TYPE_ICON[v]} ${esc(t("t_"+v))}`;
+const field = (label, inner, hint="", name="") => `<div class="field" data-f="${name}"><label class="lbl">${label}</label>${inner}${hint?`<div class="hint">${hint}</div>`:""}</div>`;
+
+/* ================================================================
+   עמודים
+   ================================================================ */
+function header(){
+  const isCoord = PROFILE && ["coordinator","admin"].includes(PROFILE.role);
+  return `
+  <header class="top"><div class="wrap">
+    <a class="logo" href="#">${logoSvg}<span class="full">${esc(t("appName"))}</span></a>
+    <nav class="main">
+      <a class="hide-sm" href="#safety">${t("nav_safety")}</a>
+      <a class="hide-sm" href="#about">${t("nav_about")}</a>
+      ${SESSION ? `<a href="#me">${t("nav_me")}</a>` : ""}
+      ${isCoord ? `<a href="#admin">${t("nav_admin")}</a>` : ""}
+      ${SESSION ? `<button data-act="logout">${t("nav_logout")}</button>` : `<a href="#login">${t("nav_login")}</a>`}
+      <button class="lang" data-act="lang">${t("otherLang")}</button>
+    </nav>
+  </div></header>
+  ${API.demo ? `<div class="demo-bar"><div class="wrap">
+      <span>⚙️ ${t("demoNote")}</span>
+      <label>${t("demoAs")} <select data-act="persona">
+        <option value="">—</option>
+        ${API.personas().map(([id,n]) => `<option value="${id}" ${SESSION?.id===id?"selected":""}>${esc(n)}</option>`).join("")}
+      </select></label>
+      <button class="btn ghost small" data-act="demo-reset">${t("demoReset")}</button>
+  </div></div>` : ""}`;
+}
+const footer = () => `<footer><div class="wrap">
+  <p>${esc(t("footer").replace("{org}", org()))} · <a href="#about">${t("privacyT")}</a> · <a href="#safety">${t("nav_safety")}</a></p>
+  <p>${t("emergencyT")}: ${t("police")} <b class="ltr">100</b> · ${t("mda")} <b class="ltr">101</b></p>
+</div></footer>`;
+
+async function viewHome(){
+  let stats = { volunteers:0, completed:0 };
+  try { stats = await API.publicStats(); } catch(e){}
+  return `
+  <section class="hero">
+    <div class="art">${heroArt}</div>
+    <div>
+      <h1>${esc(t("tagline"))}</h1>
+      <p class="muted">${esc(t("heroSub"))}</p>
+      <div class="cta">
+        <a class="btn primary" href="#request">${t("ctaNeed")}</a>
+        <a class="btn secondary" href="#volunteer">${t("ctaGive")}</a>
+      </div>
+      <p class="small muted">📍 ${t("citiesNow")}</p>
+    </div>
+  </section>
+  <div class="stats">
+    <div class="stat"><b>${stats.volunteers}</b>${t("statsVol")}</div>
+    <div class="stat"><b>${stats.completed}</b>${t("statsDone")}</div>
+  </div>
+  <h2>${t("howTitle")}</h2>
+  <div class="steps">
+    ${[1,2,3].map(i => `<div class="step"><div class="n">${i}</div><h3>${t("how"+i+"t")}</h3><p class="small muted">${t("how"+i)}</p></div>`).join("")}
+  </div>
+  <h2>${t("typesTitle")}</h2>
+  <div class="chips big">${TYPES.map(v => `<span class="chip"><span>${typeLabel(v)}</span></span>`).join("")}</div>
+  <div class="card" style="margin-top:22px">
+    <h3>🛡️ ${t("safeTitle")}</h3>
+    <p class="small">${t("safeHome")}</p>
+    <a href="#safety">${t("readSafety")} ←</a>
+  </div>`;
+}
+
+function viewLogin(){
+  return `
+  <h1>${t("loginTitle")}</h1>
+  <p class="muted">${t("loginWhy")}</p>
+  <div class="card" style="max-width:440px">
+    <div style="display:grid;gap:10px">
+      <button class="btn secondary" data-act="oauth" data-p="google">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        ${t("google")}</button>
+      <button class="btn secondary" data-act="oauth" data-p="facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+        ${t("facebook")}</button>
+    </div>
+    <div class="sep"></div>
+    <form data-form="email">
+      <label class="lbl">${t("emailLabel")}</label>
+      <div class="row"><input type="email" name="email" required placeholder="${t("emailPh")}" class="ltr" style="flex:1;min-width:200px">
+      <button class="btn primary small" type="submit">${t("sendLink")}</button></div>
+    </form>
+    ${API.demo ? `<p class="hint" style="margin-top:12px">${t("demoLoginNote")}</p>` : ""}
+  </div>`;
+}
+
+async function needLogin(next){ if (!SESSION){ store.set("next", next); go("login"); return true; } return false; }
+
+function viewRequest(){
+  const p = PROFILE || {};
+  const first = (p.full_name||"").split(" ")[0];
+  return `
+  <h1>${t("needTitle")}</h1>
+  <p class="muted">${t("needIntro")}</p>
+  <form data-form="request" novalidate class="card">
+    <div class="section-title" style="border:0;margin-top:0;padding-top:0">${t("sec_about")}</div>
+    <div class="grid2">
+      ${field(t("firstName")+" *", `<input type="text" name="first" value="${esc(first)}" autocomplete="given-name">`, "", "first")}
+      ${field(t("phone")+" *", `<input type="tel" name="phone" value="${esc(p.phone)}" class="ltr" autocomplete="tel">`, t("phoneHint"), "phone")}
+    </div>
+    ${field(t("typesNeed")+" *", chips("types", TYPES, typeLabel, [], "big"), t("typesMulti"), "types")}
+    <div class="notice warn small" data-carnote hidden>${t("carNoInsurance")}</div>
+
+    <div class="section-title">${t("sec_route")}</div>
+    <div class="grid2">
+      ${field(t("fromCity")+" *", `<select name="from_city"><option value=""></option>${CONFIG.CITIES.map(c=>`<option value="${c}">${cityName(c)}</option>`).join("")}</select>`, "", "from_city")}
+      ${field(t("fromArea")+" *", `<input type="text" name="from_area">`, t("fromAreaHint"), "from_area")}
+      ${field(t("toCity")+" *", `<input type="text" name="to_city" placeholder="${t("toCityPh")}">`, "", "to_city")}
+      ${field(t("toArea"), `<input type="text" name="to_area" placeholder="${t("toAreaPh")}">`)}
+    </div>
+
+    <div class="section-title">${t("sec_when")}</div>
+    ${field("", radios("frequency", ["once","recurring"], v=>t(v), "once"), "", "frequency")}
+    <div data-once class="grid2">
+      ${field(t("date")+" *", `<input type="date" name="date">`, "", "date")}
+      ${field(t("time")+" *", `<input type="time" name="time_once">`, "", "time_once")}
+    </div>
+    <div data-rec hidden>
+      ${field(t("days")+" *", chips("days", [0,1,2,3,4,5,6].map(String), d=>DAYS[LANG][d]), "", "days")}
+      ${field(t("time")+" *", `<input type="time" name="time_rec" style="max-width:200px">`, "", "time_rec")}
+    </div>
+
+    <div class="section-title">${t("sec_more")}</div>
+    <div class="grid2">
+      ${field(t("people"), `<input type="number" name="people" min="1" max="8" value="1">`)}
+      ${field(t("genderPref"), `<select name="gender_pref">${["any","female","male"].map(g=>`<option value="${g}">${t(g)}</option>`).join("")}</select>`)}
+    </div>
+    ${field(t("languages"), chips("languages", LANGS, v=>t("l_"+v), p.languages||[]))}
+    ${field(t("social"), `<input type="url" name="social_url" value="${esc(p.social_url)}" class="ltr" placeholder="https://">`, t("socialNeedHint"))}
+    ${field(t("notes"), `<textarea name="notes" placeholder="${t("notesPh")}"></textarea>`)}
+
+    <div class="field" data-f="consent">
+      <label class="check"><input type="checkbox" name="age18"> <span>${t("age18")}</span></label>
+      <label class="check"><input type="checkbox" name="privacy"> <span>${t("privacyOk").replace("מדיניות הפרטיות",`<a href="#about" target="_blank">מדיניות הפרטיות</a>`).replace("سياسة الخصوصية",`<a href="#about" target="_blank">سياسة الخصوصية</a>`)}</span></label>
+    </div>
+    <div class="notice err" data-err hidden>${t("required")}</div>
+    <button class="btn primary" type="submit" style="width:100%">${t("submitNeed")}</button>
+  </form>`;
+}
+
+function viewVolunteer(){
+  const p = PROFILE || {};
+  const editing = !!p.is_volunteer;
+  return `
+  <h1>${editing ? t("editVol") : t("giveTitle")}</h1>
+  <p class="muted">${t("giveIntro")}</p>
+  <form data-form="volunteer" novalidate class="card">
+    <div class="section-title" style="border:0;margin-top:0;padding-top:0">${t("sec_about")}</div>
+    <div class="grid2">
+      ${field(t("fullName")+" *", `<input type="text" name="full_name" value="${esc(p.full_name)}" autocomplete="name">`, t("fullNameHint"), "full_name")}
+      ${field(t("phone")+" *", `<input type="tel" name="phone" value="${esc(p.phone)}" class="ltr" autocomplete="tel">`, t("phoneHint"), "phone")}
+    </div>
+    ${field(t("gender")+" *", radios("gender", ["female","male","other"], v=>t(v), p.gender), t("genderHint"), "gender")}
+    ${field(t("languages")+" *", chips("languages", LANGS, v=>t("l_"+v), p.languages||[]), "", "languages")}
+
+    <div class="section-title">${t("sec_avail")}</div>
+    ${field(t("volCities")+" *", chips("vol_cities", CONFIG.CITIES, cityName, p.vol_cities||[]), "", "vol_cities")}
+    ${field(t("volAreas"), `<input type="text" name="vol_areas" value="${esc(p.vol_areas)}" placeholder="${t("volAreasPh")}">`)}
+    ${field(t("typesGive")+" *", chips("vol_types", TYPES, typeLabel, p.vol_types||[], "big"), t("typesMulti"), "vol_types")}
+    ${field(t("availDays")+" *", chips("vol_days", [0,1,2,3,4,5,6].map(String), d=>DAYS[LANG][d], (p.vol_days||[]).map(String)), "", "vol_days")}
+    ${field(t("parts")+" *", chips("vol_parts", PARTS, v=>t("p_"+v), p.vol_parts||[]), "", "vol_parts")}
+    <label class="check"><input type="checkbox" name="has_car" ${p.has_car?"checked":""}> <span>🚗 ${t("hasCar")}</span></label>
+    <div data-seats ${p.has_car?"":"hidden"}>${field(t("seats"), `<input type="number" name="car_seats" min="1" max="7" value="${esc(p.car_seats||1)}" style="max-width:140px">`)}</div>
+
+    <div class="section-title">${t("sec_trust")}</div>
+    ${field(t("social")+" *", `<input type="url" name="social_url" value="${esc(p.social_url)}" class="ltr" placeholder="https://">`, t("socialGiveHint"), "social_url")}
+    ${field(t("recommender"), `<input type="text" name="recommender" value="${esc(p.recommender)}" placeholder="${t("recommenderPh")}">`)}
+
+    <div class="card" style="background:var(--brand-soft);box-shadow:none;border:0">
+      <h3>${t("pledgeT")}</h3>
+      <ul class="clean small">${[1,2,3,4,5].map(i=>`<li>${t("pledge"+i)}</li>`).join("")}</ul>
+      <div data-f="pledge">
+        <label class="check"><input type="checkbox" name="pledge" ${p.pledged_at?"checked":""}> <b>${t("pledgeOk")}</b></label>
+        <label class="check"><input type="checkbox" name="age18" ${p.pledged_at?"checked":""}> <span>${t("age18")}</span></label>
+        <label class="check"><input type="checkbox" name="privacy" ${p.pledged_at?"checked":""}> <span>${t("privacyOk")}</span></label>
+      </div>
+    </div>
+    <div class="notice err" data-err hidden>${t("required")}</div>
+    <button class="btn primary" type="submit" style="width:100%">${editing ? t("saveGive") : t("submitGive")}</button>
+  </form>`;
+}
+
+function viewThanks(kind){
+  return `<div class="card" style="text-align:center;padding:34px 20px">
+    <div style="font-size:46px">${kind==="need"?"🤝":"💛"}</div>
+    <h1>${t(kind==="need"?"thanksNeedT":"thanksGiveT")}</h1>
+    <p class="muted">${t(kind==="need"?"thanksNeed":"thanksGive")}</p>
+    <a class="btn primary" href="#me">${t("toMe")}</a>
+  </div>`;
+}
+
+function whenText(r){
+  if (r.frequency === "recurring") return `${(r.days||[]).map(d=>DAYS[LANG][d]).join(", ")} · <span class="ltr">${esc((r.time||"").slice(0,5))}</span>`;
+  const d = r.date ? new Date(r.date+"T12:00:00").toLocaleDateString(LANG==="ar"?"ar":"he-IL", { weekday:"short", day:"numeric", month:"numeric" }) : "";
+  return `${esc(d)} · <span class="ltr">${esc((r.time||"").slice(0,5))}</span>`;
+}
+function routeText(r){ return `${esc(cityName(r.from_city))}${r.from_area?", "+esc(r.from_area):""} ← ${esc(r.to_city||"")}${r.to_area?", "+esc(r.to_area):""}`; }
+const typesText = (types) => (types||[]).map(v=>`${TYPE_ICON[v]} ${esc(t("t_"+v))}`).join(" · ");
+
+async function viewMe(){
+  const p = PROFILE || {};
+  const [reqs, rms, vms] = await Promise.all([API.myRequests(), API.requesterMatches(), p.is_volunteer ? API.volunteerMatches() : Promise.resolve([])]);
+  const stBadge = (s) => `<span class="badge ${({open:"amber",matched:"green",done:"",cancelled:"red"})[s]||""}">${t("st_"+s)}</span>`;
+
+  const reqCards = reqs.map(r => {
+    const ms = rms.filter(m => m.request_id === r.id);
+    const active = ms.filter(m => ["volunteer_accepted","confirmed","completed"].includes(m.status));
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between"><b>${routeText(r)}</b>${stBadge(r.status)}</div>
+      <div class="small muted" style="margin-top:4px">${whenText(r)} · ${typesText(r.types)}</div>
+      ${active.map(m => matchCardForRequester(m, r)).join("")}
+      ${["open","matched"].includes(r.status) ? `<div class="row" style="margin-top:12px"><button class="btn danger small" data-act="cancel-req" data-id="${r.id}">${t("cancelReq")}</button></div>` : ""}
+    </div>`;
+  }).join("");
+
+  let volSection = "";
+  if (p.is_volunteer){
+    const lvl = p.vol_level;
+    const lvlBadge = lvl >= 2 ? `<span class="badge green">✓ ${t("lvl2")}</span>` : lvl === 1 ? `<span class="badge amber">${t("lvl1")}</span>` : `<span class="badge red">${t("lvlBlocked")}</span>`;
+    const cards = vms.map(m => matchCardForVolunteer(m)).join("");
+    volSection = `<h2>${t("myEscorts")}</h2>
+      <div class="row" style="justify-content:space-between">${lvlBadge}<a href="#volunteer" class="small">${t("editVol")}</a></div>
+      ${cards || `<div class="card empty">${t("noProposals")}</div>`}`;
+  } else {
+    volSection = `<h2>${t("myEscorts")}</h2><div class="card"><p>${t("notVolunteer")}</p><a class="btn secondary small" href="#volunteer">${t("ctaGive")}</a></div>`;
+  }
+
+  return `
+  <h1>${t("nav_me")}</h1>
+  <div class="row" style="justify-content:space-between;margin-top:20px"><h2 style="margin:0">${t("myRequests")}</h2><a class="btn primary small" href="#request">+ ${t("newRequest")}</a></div>
+  ${reqCards || `<div class="card empty">${t("noRequests")}</div>`}
+  ${volSection}
+  <div class="sep" style="margin-top:40px"></div>
+  <button class="btn danger small" data-act="delete-account">${t("deleteAccount")}</button>`;
+}
+
+function matchCardForRequester(m, r){
+  const name = `${esc(m.volunteer_first||"")}${m.volunteer_initial?" "+esc(m.volunteer_initial)+".":""}`;
+  const badges = [
+    m.vol_level>=2 ? `<span class="badge green">✓ ${t("verified")}</span>` : `<span class="badge amber">${t("phoneOnly")}</span>`,
+    m.has_car ? `<span class="badge">${t("withCar")}</span>` : "",
+    (m.languages||[]).length ? `<span class="badge">${(m.languages||[]).map(l=>t("l_"+l)).join(", ")}</span>` : "",
+  ].join(" ");
+  const card = `<div class="vcard" style="margin-top:12px"><div class="avatar">${esc((m.volunteer_first||"?").slice(0,1))}</div>
+    <div><b>${name}</b><div class="row small" style="gap:6px;margin-top:2px">${badges}</div>
+    ${safeUrl(m.social_url) ? `<a class="small" href="${esc(safeUrl(m.social_url))}" target="_blank" rel="noopener">${t("viewProfile")} ↗</a>` : ""}</div></div>`;
+  if (m.status === "volunteer_accepted"){
+    return `<div class="sugg"><b>🙌 ${t("volFound")}</b>${card}<p class="hint">${t("volFoundHint")}</p>
+      <div class="row"><button class="btn green small" data-act="req-approve" data-id="${m.id}">${t("approve")}</button>
+      <button class="btn ghost small" data-act="req-decline" data-id="${m.id}">${t("decline")}</button></div></div>`;
+  }
+  const shareTxt = `${t("shareText")} ${m.volunteer_first||""} ${m.volunteer_phone||""} · ${cityName(r.from_city)} ${r.from_area||""} → ${r.to_city||""} ${r.to_area||""} · ${(r.time||"").slice(0,5)}`;
+  return `<div class="sugg">${card}
+    ${m.volunteer_phone ? `<div class="contact"><div class="small muted">${t("contactT")}</div><a href="tel:${esc(m.volunteer_phone)}">${esc(m.volunteer_phone)}</a><div class="hint">${t("contactHint")}</div></div>` : ""}
+    ${m.arrived_at ? `<div class="small" style="color:var(--green);font-weight:700">✓ ${t("arrivedAt")} · ${new Date(m.arrived_at).toLocaleString(LANG==="ar"?"ar":"he-IL",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})}</div>` : ""}
+    ${m.status === "confirmed" ? `<div class="row" style="margin-top:8px">
+      <button class="btn green small" data-act="arrived" data-id="${m.id}">✓ ${t("arrived")}</button>
+      <button class="btn ghost small" data-act="share" data-text="${esc(shareTxt)}">${t("share")}</button>
+      <button class="btn ghost small" data-act="report" data-id="${m.id}">${t("report")}</button>
+      <button class="btn danger small" data-act="cancel-match" data-id="${m.id}">${t("cancelMatch")}</button></div>` : ""}
+  </div>`;
+}
+
+function matchCardForVolunteer(m){
+  const head = `<div class="row" style="justify-content:space-between"><b>${routeText(m)}</b><span class="badge ${m.status==="confirmed"?"green":m.status==="proposed"?"brand":"amber"}">${t("ms_"+m.status)}</span></div>
+    <div class="small muted" style="margin-top:4px">${whenText(m)} · ${typesText(m.types)}</div>
+    <dl class="kv">${m.requester_first?`<dt>${t("requester")}</dt><dd>${esc(m.requester_first)}</dd>`:""}<dt>${t("passengers")}</dt><dd>${esc(m.people||1)}</dd>
+    ${(m.languages||[]).length?`<dt>${t("languages")}</dt><dd>${m.languages.map(l=>t("l_"+l)).join(", ")}</dd>`:""}
+    ${m.notes?`<dt>${t("notes")}</dt><dd>${esc(m.notes)}</dd>`:""}</dl>`;
+  let actions = "";
+  if (m.status === "proposed") actions = `<div class="row"><button class="btn green small" data-act="vol-accept" data-id="${m.id}">${t("canDo")}</button><button class="btn ghost small" data-act="vol-decline" data-id="${m.id}">${t("cantDo")}</button></div>`;
+  else if (m.status === "volunteer_accepted") actions = `<p class="small muted">${t("waitingReq")}</p><button class="btn danger small" data-act="cancel-match" data-id="${m.id}">${t("cancelMatch")}</button>`;
+  else if (m.status === "confirmed") actions = `${m.requester_phone ? `<div class="contact"><div class="small muted">${t("contactT")}</div><a href="tel:${esc(m.requester_phone)}">${esc(m.requester_phone)}</a><div class="hint">${t("contactHint")}</div></div>`:""}
+    <div class="row"><button class="btn ghost small" data-act="report" data-id="${m.id}">${t("report")}</button><button class="btn danger small" data-act="cancel-match" data-id="${m.id}">${t("cancelMatch")}</button></div>`;
+  return `<div class="card">${head}${actions}</div>`;
+}
+
+/* ---------------- התאמה: הצעת מלווים לבקשה ---------------- */
+function suggestFor(req, profiles, matches){
+  const day = req.frequency === "once" ? dayOf(req.date) : null;
+  const reqDays = req.frequency === "recurring" ? (req.days||[]) : (day!=null?[day]:[]);
+  const part = partOf(req.time);
+  return profiles.filter(v => v.is_volunteer && v.vol_level >= 1 && v.id !== req.requester_id && (v.vol_cities||[]).includes(req.from_city))
+    .filter(v => !matches.some(m => m.request_id===req.id && m.volunteer_id===v.id))
+    .map(v => {
+      const types = (req.types||[]).filter(tp => (v.vol_types||[]).includes(tp) && (v.vol_level>=2 || tp==="phone") && (tp!=="car_volunteer" || v.has_car));
+      if (!types.length) return null;
+      if (req.gender_pref && req.gender_pref!=="any" && v.gender!==req.gender_pref) return null;
+      let score = types.length*2;
+      const langs = (req.languages||[]).filter(l => (v.languages||[]).includes(l)); score += langs.length ? 2 : 0;
+      const days = reqDays.filter(d => (v.vol_days||[]).includes(d)); score += reqDays.length ? (days.length/reqDays.length)*3 : 0;
+      if ((v.vol_parts||[]).includes(part)) score += 2;
+      return { v, types, score, langs, days };
+    }).filter(Boolean).sort((a,b) => b.score - a.score);
+}
+
+async function viewAdmin(){
+  if (!PROFILE || !["coordinator","admin"].includes(PROFILE.role)) return `<div class="card empty">${t("noAccess")}</div>`;
+  const d = await API.adminData();
+  const myCities = PROFILE.role==="admin" || !(PROFILE.coord_cities||[]).length ? CONFIG.CITIES : PROFILE.coord_cities;
+  const P = (id) => d.profiles.find(p=>p.id===id) || {};
+  const R = (id) => d.requests.find(r=>r.id===id) || {};
+  const inMine = (cities) => (cities||[]).some(c => myCities.includes(c));
+
+  const pendingVols = d.profiles.filter(p => p.is_volunteer && p.vol_level===1 && inMine(p.vol_cities));
+  const allVols = d.profiles.filter(p => p.is_volunteer && inMine(p.vol_cities));
+  const openReqs = d.requests.filter(r => r.status==="open" && myCities.includes(r.from_city));
+  const active = d.matches.filter(m => ["proposed","volunteer_accepted","confirmed"].includes(m.status) && myCities.includes(R(m.request_id).from_city));
+  const reports = d.reports.filter(r => !r.handled);
+  const isOverdue = (m) => { const r = R(m.request_id); if (m.status!=="confirmed" || r.frequency!=="once" || m.arrived_at || !r.date) return false; return new Date(`${r.date}T${(r.time||"00:00").slice(0,5)}:00`).getTime() + 2*3600e3 < Date.now(); };
+
+  const tabs = [["open",openReqs.length],["verify",pendingVols.length],["active",active.filter(isOverdue).length],["reports",reports.length],["vols",0]];
+  const volLine = (v, extra="") => `<div><b>${esc(v.full_name||"—")}</b> <span class="small ltr">${esc(v.phone||"")}</span>
+     <div class="small muted">${(v.vol_cities||[]).map(cityName).join(", ")}${v.vol_areas?" · "+esc(v.vol_areas):""} · ${t(v.gender||"other")} · ${(v.languages||[]).map(l=>t("l_"+l)).join(", ")}</div>
+     <div class="small">${typesText(v.vol_types)}</div>${extra}</div>`;
+
+  let body = "";
+  if (adminTab === "open"){
+    body = openReqs.map(r => {
+      const q = P(r.requester_id);
+      const sent = d.matches.filter(m => m.request_id===r.id && ["proposed","volunteer_accepted"].includes(m.status));
+      const sug = suggestFor(r, d.profiles, d.matches.filter(m=>!["declined","cancelled"].includes(m.status)));
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge amber">${t("st_open")}</span></div>
+        <div class="small muted">${whenText(r)} · ${typesText(r.types)}</div>
+        <dl class="kv"><dt>${t("requester")}</dt><dd>${esc(q.full_name||"")} <span class="ltr">${esc(q.phone||"")}</span>${safeUrl(q.social_url)?` · <a href="${esc(safeUrl(q.social_url))}" target="_blank" rel="noopener">${t("viewProfile")}</a>`:""}</dd>
+        <dt>${t("genderPref")}</dt><dd>${t(r.gender_pref||"any")}</dd><dt>${t("passengers")}</dt><dd>${esc(r.people||1)}</dd>
+        ${(r.languages||[]).length?`<dt>${t("languages")}</dt><dd>${r.languages.map(l=>t("l_"+l)).join(", ")}</dd>`:""}
+        ${r.notes?`<dt>${t("notes")}</dt><dd>${esc(r.notes)}</dd>`:""}</dl>
+        ${sent.length?`<div class="small"><b>${t("proposedTo")}:</b> ${sent.map(m=>`${esc(P(m.volunteer_id).full_name||"")} (${t("ms_"+m.status)})`).join(", ")}</div>`:""}
+        <div class="sugg"><b class="small">${t("suggested")}</b>
+          ${sug.length ? sug.slice(0,6).map(s => `<div class="item">${volLine(s.v, `<div class="small">${s.v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:`<span class="badge amber">${t("phoneOnly")}</span>`} ${s.types.map(tp=>TYPE_ICON[tp]).join(" ")}</div>`)}
+             <button class="btn primary small" data-act="propose" data-r="${r.id}" data-v="${s.v.id}">${t("propose")}</button></div>`).join("") : `<p class="small muted">${t("noSuggest")}</p>`}
+        </div></div>`;
+    }).join("");
+  } else if (adminTab === "verify"){
+    body = pendingVols.map(v => `<div class="card"><div class="item" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      ${volLine(v, `<div class="small">${safeUrl(v.social_url)?`<a href="${esc(safeUrl(v.social_url))}" target="_blank" rel="noopener">${t("viewProfile")} ↗</a>`:""}${v.recommender?` · ${t("recommendedBy")}: ${esc(v.recommender)}`:""}</div>`)}
+      <div class="row"><button class="btn green small" data-act="level" data-id="${v.id}" data-l="2">✓ ${t("verify")}</button><button class="btn danger small" data-act="level" data-id="${v.id}" data-l="-1">${t("block")}</button></div></div></div>`).join("");
+  } else if (adminTab === "active"){
+    body = active.sort((a,b)=>isOverdue(b)-isOverdue(a)).map(m => { const r = R(m.request_id); const v = P(m.volunteer_id); const q = P(r.requester_id);
+      return `<div class="card" ${isOverdue(m)?'style="border-color:#f1c3bf;background:#fffafa"':""}>
+        <div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge ${m.status==="confirmed"?"green":"amber"}">${t("ms_"+m.status)}</span></div>
+        <div class="small muted">${whenText(r)}</div>
+        ${isOverdue(m)?`<div class="notice err small">⚠️ ${t("overdue")}</div>`:""}
+        <dl class="kv"><dt>${t("requester")}</dt><dd>${esc(q.full_name||"")} <span class="ltr">${esc(q.phone||"")}</span></dd><dt>🤝</dt><dd>${esc(v.full_name||"")} <span class="ltr">${esc(v.phone||"")}</span></dd></dl></div>`; }).join("");
+  } else if (adminTab === "reports"){
+    body = reports.map(rep => { const m = d.matches.find(x=>x.id===rep.match_id)||{}; const r = R(m.request_id);
+      return `<div class="card"><div class="small muted">${new Date(rep.created_at).toLocaleString("he-IL")} · ${esc(P(rep.reporter_id).full_name||"")}</div>
+        <p style="margin:8px 0">${esc(rep.text)}</p>${r.id?`<div class="small muted">${routeText(r)} · 🤝 ${esc(P(m.volunteer_id).full_name||"")}</div>`:""}
+        <button class="btn ghost small" data-act="resolve" data-id="${rep.id}">${t("handled")}</button></div>`; }).join("");
+  } else if (adminTab === "vols"){
+    body = allVols.map(v => `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${volLine(v)}
+      <div>${v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:v.vol_level===1?`<span class="badge amber">${t("phoneOnly")}</span>`:`<span class="badge red">${t("block")}</span>`}
+      <div class="row" style="margin-top:6px">${v.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${v.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${v.id}" data-l="-1">${t("block")}</button>`}</div></div></div></div>`).join("");
+  }
+  return `<h1>${t("adminTitle")}</h1>
+    <p class="small muted">📍 ${myCities.map(cityName).join(", ")}</p>
+    <div class="tabs">${tabs.map(([k,n]) => `<button class="${adminTab===k?"on":""}" data-act="tab" data-t="${k}">${t("tab_"+k)}${n?`<span class="count">${n}</span>`:""}</button>`).join("")}</div>
+    ${body || `<div class="card empty">${t("noItems")}</div>`}`;
+}
+
+function viewSafety(){
+  const li = (arr) => `<ul class="clean">${arr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  return `<h1>${t("safetyTitle")}</h1>
+  <p class="muted">${t("safetyIntro")}</p>
+  <div class="card"><h3>🙋 ${t("safetyNeedT")}</h3>${li(t("safetyNeed"))}</div>
+  <div class="card"><h3>🤝 ${t("safetyGiveT")}</h3>${li(t("safetyGive"))}</div>
+  <div class="card" style="background:var(--red-soft);border:0"><h3>${t("emergencyT")}</h3>
+    <div class="row"><a class="btn primary small" href="tel:100">${t("police")} · 100</a><a class="btn primary small" href="tel:101">${t("mda")} · 101</a></div></div>`;
+}
+
+function viewAbout(){
+  return `<h1>${t("aboutTitle")}</h1>
+  <p>${esc(t("aboutText").replace("{org}", org()))}</p>
+  <div class="card" id="privacy"><h3>${t("privacyT")}</h3><ul class="clean">${t("privacy").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <p class="hint">${t("draftLegal")}</p></div>
+  <p>${t("contactUs")}: <a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}" class="ltr">${esc(CONFIG.CONTACT_EMAIL)}</a></p>`;
+}
+
+/* ================================================================
+   רינדור
+   ================================================================ */
+async function render(){
+  document.documentElement.lang = LANG; document.documentElement.dir = "rtl";
+  document.body.classList.toggle("ar", LANG==="ar");
+  document.title = `${t("appName")} · ${LANG==="ar"?"חברים לדרך":"رفاق الطريق"}`;
+  const app = document.getElementById("app");
+  SESSION = await API.session();
+  PROFILE = SESSION ? await API.profile() : null;
+  const { path } = route();
+  let content = "";
+  try {
+    if (path === "" ) content = await viewHome();
+    else if (path === "login"){ if (SESSION){ const n = store.get("next")||"me"; store.del("next"); go(n); content=""; } else content = viewLogin(); }
+    else if (path === "request") content = (await needLogin("request")) ? "" : viewRequest();
+    else if (path === "volunteer") content = (await needLogin("volunteer")) ? "" : viewVolunteer();
+    else if (path === "thanks-need") content = viewThanks("need");
+    else if (path === "thanks-give") content = viewThanks("give");
+    else if (path === "me") content = (await needLogin("me")) ? "" : await viewMe();
+    else if (path === "admin") content = (await needLogin("admin")) ? "" : await viewAdmin();
+    else if (path === "safety") content = viewSafety();
+    else if (path === "about") content = viewAbout();
+    else content = await viewHome();
+  } catch(e){ console.error(e); content = `<div class="notice err">${t("error")}</div>`; }
+  app.innerHTML = header() + `<main><div class="wrap">${content}</div></main>` + footer();
+  bindForms();
+}
+
+/* ---------------- טפסים ---------------- */
+function formVals(form){
+  const fd = new FormData(form); const o = {};
+  for (const [k,v] of fd.entries()){ if (k in o){ o[k] = [].concat(o[k], v); } else o[k] = v; }
+  const arr = (k) => o[k] == null ? [] : [].concat(o[k]);
+  return { o, arr };
+}
+function markErrors(form, bad){
+  form.querySelectorAll(".field[data-f], [data-f]").forEach(el => { el.style.outline = ""; el.style.borderRadius=""; });
+  bad.forEach(name => { const el = form.querySelector(`[data-f="${name}"]`); if (el){ el.style.outline = "2px solid #f1a9a2"; el.style.outlineOffset = "4px"; el.style.borderRadius="10px"; } });
+  const err = form.querySelector("[data-err]"); if (err) err.hidden = !bad.length;
+  if (bad.length){ const first = form.querySelector(`[data-f="${bad[0]}"]`); first && first.scrollIntoView({ behavior:"smooth", block:"center" }); }
+}
+
+function bindForms(){
+  const req = document.querySelector('form[data-form="request"]');
+  if (req){
+    const sync = () => {
+      const rec = req.querySelector('input[name="frequency"]:checked')?.value === "recurring";
+      req.querySelector("[data-once]").hidden = rec; req.querySelector("[data-rec]").hidden = !rec;
+      const car = [...req.querySelectorAll('input[name="types"]:checked')].some(i => i.value.startsWith("car"));
+      req.querySelector("[data-carnote]").hidden = !car;
+    };
+    req.addEventListener("change", sync); sync();
+    req.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { o, arr } = formVals(req); const rec = o.frequency === "recurring"; const bad = [];
+      if (!o.first?.trim()) bad.push("first");
+      if (!/\d{7,}/.test((o.phone||"").replace(/\D/g,""))) bad.push("phone");
+      if (!arr("types").length) bad.push("types");
+      if (!o.from_city) bad.push("from_city");
+      if (!o.from_area?.trim()) bad.push("from_area");
+      if (!o.to_city?.trim()) bad.push("to_city");
+      if (rec){ if (!arr("days").length) bad.push("days"); if (!o.time_rec) bad.push("time_rec"); }
+      else { if (!o.date) bad.push("date"); if (!o.time_once) bad.push("time_once"); }
+      if (!o.age18 || !o.privacy) bad.push("consent");
+      markErrors(req, bad); if (bad.length) return;
+      const btn = req.querySelector('button[type="submit"]'); btn.disabled = true;
+      try {
+        const lastName = (PROFILE?.full_name||"").split(" ").slice(1).join(" ");
+        await API.saveProfile({ full_name: (o.first.trim() + (lastName?" "+lastName:"")).trim(), phone:o.phone.trim(), social_url:(o.social_url||"").trim() || PROFILE?.social_url || null, languages: arr("languages") });
+        await API.createRequest({
+          types:arr("types"), from_city:o.from_city, from_area:o.from_area.trim(), to_city:o.to_city.trim(), to_area:(o.to_area||"").trim(),
+          frequency: rec ? "recurring" : "once", date: rec ? null : o.date, time: rec ? o.time_rec : o.time_once,
+          days: rec ? arr("days").map(Number) : [], people: Math.max(1, parseInt(o.people||"1",10)), gender_pref:o.gender_pref||"any",
+          languages:arr("languages"), notes:(o.notes||"").trim(),
+        });
+        go("thanks-need");
+      } catch(err){ console.error(err); toast(t("error")); btn.disabled = false; }
+    });
+  }
+  const vol = document.querySelector('form[data-form="volunteer"]');
+  if (vol){
+    vol.addEventListener("change", () => { vol.querySelector("[data-seats]").hidden = !vol.querySelector('input[name="has_car"]').checked; });
+    vol.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { o, arr } = formVals(vol); const bad = [];
+      if (!o.full_name?.trim() || o.full_name.trim().split(/\s+/).length < 2) bad.push("full_name");
+      if (!/\d{7,}/.test((o.phone||"").replace(/\D/g,""))) bad.push("phone");
+      if (!o.gender) bad.push("gender");
+      if (!arr("languages").length) bad.push("languages");
+      if (!arr("vol_cities").length) bad.push("vol_cities");
+      if (!arr("vol_types").length) bad.push("vol_types");
+      if (!arr("vol_days").length) bad.push("vol_days");
+      if (!arr("vol_parts").length) bad.push("vol_parts");
+      if (!safeUrl((o.social_url||"").trim())) bad.push("social_url");
+      if (!o.pledge || !o.age18 || !o.privacy) bad.push("pledge");
+      markErrors(vol, bad); if (bad.length) return;
+      const btn = vol.querySelector('button[type="submit"]'); btn.disabled = true;
+      const wasVol = !!PROFILE?.is_volunteer;
+      try {
+        await API.saveProfile({
+          full_name:o.full_name.trim(), phone:o.phone.trim(), gender:o.gender, languages:arr("languages"),
+          is_volunteer:true, vol_cities:arr("vol_cities"), vol_areas:(o.vol_areas||"").trim(), vol_types:arr("vol_types"),
+          vol_days:arr("vol_days").map(Number), vol_parts:arr("vol_parts"), has_car:!!o.has_car,
+          car_seats:o.has_car ? Math.max(1, parseInt(o.car_seats||"1",10)) : null,
+          social_url:o.social_url.trim(), recommender:(o.recommender||"").trim(), pledged_at: PROFILE?.pledged_at || new Date().toISOString(),
+        });
+        if (wasVol){ toast("✓"); go("me"); } else go("thanks-give");
+      } catch(err){ console.error(err); toast(t("error")); btn.disabled = false; }
+    });
+  }
+  const em = document.querySelector('form[data-form="email"]');
+  if (em){
+    em.addEventListener("submit", async (e) => {
+      e.preventDefault(); const email = em.email.value.trim(); if (!email) return;
+      try { const r = await API.signIn("email", email); if (r && r.emailSent) toast(t("linkSent")); else render(); }
+      catch(err){ console.error(err); toast(t("error")); }
+    });
+  }
+}
+
+/* ---------------- פעולות (לחיצות) ---------------- */
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]"); if (!b || b.tagName === "SELECT") return;
+  const act = b.dataset.act, id = b.dataset.id;
+  const run = async (fn, msg) => { b.disabled = true; try { await fn(); if (msg) toast(msg); await render(); } catch(err){ console.error(err); toast(t("error")); b.disabled = false; } };
+  switch(act){
+    case "lang": LANG = LANG==="he" ? "ar" : "he"; store.set("lang", LANG); render(); break;
+    case "logout": await API.signOut(); go(""); render(); break;
+    case "oauth": try { const r = await API.signIn(b.dataset.p); if (!r.redirected) render(); } catch(err){ console.error(err); toast(t("error")); } break;
+    case "demo-reset": await API.reset(); go(""); render(); break;
+    case "cancel-req": if (await ask(t("confirmCancel"))) run(() => API.cancelRequest(id)); break;
+    case "cancel-match": if (await ask(t("confirmCancel"))) run(() => API.cancelMatch(id)); break;
+    case "req-approve": run(() => API.requesterRespond(id, true)); break;
+    case "req-decline": run(() => API.requesterRespond(id, false)); break;
+    case "vol-accept": run(() => API.volunteerRespond(id, true)); break;
+    case "vol-decline": run(() => API.volunteerRespond(id, false)); break;
+    case "arrived": run(() => API.markArrived(id), t("arrivedThanks")); break;
+    case "report": { const txt = await ask(t("reportPrompt"), true); if (txt && txt.trim()) run(() => API.report(id, txt.trim()), t("reportSent")); break; }
+    case "share": {
+      const text = b.dataset.text;
+      try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast(t("copied")); } }
+      catch(err){ try { await navigator.clipboard.writeText(text); toast(t("copied")); } catch(_){ await ask(text); } }
+      break;
+    }
+    case "delete-account": if (await ask(t("deleteConfirm"))) run(async () => { await API.deleteAccount(); go(""); }, t("deleted")); break;
+    case "tab": adminTab = b.dataset.t; render(); break;
+    case "propose": run(() => API.proposeMatch(b.dataset.r, b.dataset.v), "✓"); break;
+    case "level": run(() => API.setLevel(id, parseInt(b.dataset.l,10)), "✓"); break;
+    case "resolve": run(() => API.resolveReport(id), "✓"); break;
+  }
+});
+document.addEventListener("change", async (e) => {
+  if (e.target.matches('select[data-act="persona"]')){
+    const v = e.target.value; if (v) await API.signInAs(v); else await API.signOut();
+    go(v === "u_noa" ? "admin" : v ? "me" : ""); render();
+  }
+});
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
+
+/* ---------------- הפעלה ---------------- */
+(async () => {
+  document.getElementById("app").innerHTML = `<div class="wrap" style="padding:40px 18px">${t("loading")}</div>`;
+  try { API = DEMO ? makeDemoAPI() : await makeSupabaseAPI(); }
+  catch(e){ console.error(e); API = makeDemoAPI(); }
+  const s = await API.session();
+  if (s && store.get("next") && !location.hash.replace(/^#\/?/,"")){ const n = store.get("next"); store.del("next"); go(n); }
+  render();
+})();
+</script>
+</body>
+</html>
