@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 footer a{color:var(--muted)}
 .toast{position:fixed;inset-inline:0;bottom:20px;display:flex;justify-content:center;pointer-events:none;z-index:50}
 .toast[hidden]{display:none}
-.toast div{background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:var(--shadow)}
+.toast div{max-width:90vw;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:var(--shadow)}
 .modal{position:fixed;inset:0;background:rgba(42,38,34,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
 .modal[hidden]{display:none}
 .modal .box{background:#fff;border-radius:16px;padding:20px;max-width:440px;width:100%;box-shadow:var(--shadow)}
@@ -511,7 +511,8 @@ function ask(msg, withInput=false){
     m.hidden = false; (withInput ? inp : ok).focus();
   });
 }
-function toast(msg){ const el = document.getElementById("toast"); el.firstElementChild.textContent = msg; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => el.hidden = true, 2600); }
+function toast(msg, ms=2600){ const el = document.getElementById("toast"); el.firstElementChild.textContent = msg; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => el.hidden = true, ms); }
+function showError(err){ console.error(err); const d = err && (err.message || err.error_description || err.details || err.code) || String(err); toast(`${t("error")} (${String(d).slice(0,160)})`, 12000); }
 
 const logoSvg = `<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#C8553D"/><circle cx="14.5" cy="13" r="3.3" fill="#fff"/><circle cx="25.5" cy="13" r="3.3" fill="#fff"/><path d="M9.5 30c0-6 2.2-10.5 5-10.5s4.5 2 5.5 4c1-2 2.7-4 5.5-4s5 4.5 5 10.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M17.5 22.5q2.5 2.2 5 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const heroArt = `<svg viewBox="0 0 360 170" width="100%" style="max-width:420px" aria-hidden="true">
@@ -968,7 +969,7 @@ async function setupGoogle(){
     const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw)))].map(b => b.toString(16).padStart(2,"0")).join("");
     google.accounts.id.initialize({
       client_id: CONFIG.GOOGLE_CLIENT_ID, nonce: hash, ux_mode: "popup", use_fedcm_for_prompt: true,
-      callback: async (resp) => { try { await API.signInGoogleIdToken(resp.credential, raw); await render(); } catch(e){ console.error(e); toast(t("error")); } },
+      callback: async (resp) => { try { await API.signInGoogleIdToken(resp.credential, raw); await render(); } catch(e){ showError(e); } },
     });
     if (!document.body.contains(el)) return;
     google.accounts.id.renderButton(el, { type:"standard", theme:"outline", size:"large", shape:"pill", text:"continue_with", logo_alignment:"left", locale: LANG === "ar" ? "ar" : "iw", width: Math.min(400, el.clientWidth || 320) });
@@ -1013,7 +1014,7 @@ function bindForms(){
           languages:arr("languages"), notes:(o.notes||"").trim(),
         });
         go("thanks-need");
-      } catch(err){ console.error(err); toast(t("error")); btn.disabled = false; }
+      } catch(err){ showError(err); btn.disabled = false; }
     });
   }
   const vol = document.querySelector('form[data-form="volunteer"]');
@@ -1044,7 +1045,7 @@ function bindForms(){
           social_url:o.social_url.trim(), recommender:(o.recommender||"").trim(), pledged_at: PROFILE?.pledged_at || new Date().toISOString(),
         });
         if (wasVol){ toast("✓"); go("me"); } else go("thanks-give");
-      } catch(err){ console.error(err); toast(t("error")); btn.disabled = false; }
+      } catch(err){ showError(err); btn.disabled = false; }
     });
   }
   const em = document.querySelector('form[data-form="email"]');
@@ -1052,7 +1053,7 @@ function bindForms(){
     em.addEventListener("submit", async (e) => {
       e.preventDefault(); const email = em.email.value.trim(); if (!email) return;
       try { const r = await API.signIn("email", email); if (r && r.emailSent) toast(t("linkSent")); else render(); }
-      catch(err){ console.error(err); toast(t("error")); }
+      catch(err){ showError(err); }
     });
   }
 }
@@ -1061,11 +1062,11 @@ function bindForms(){
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-act]"); if (!b || b.tagName === "SELECT") return;
   const act = b.dataset.act, id = b.dataset.id;
-  const run = async (fn, msg) => { b.disabled = true; try { await fn(); if (msg) toast(msg); await render(); } catch(err){ console.error(err); toast(t("error")); b.disabled = false; } };
+  const run = async (fn, msg) => { b.disabled = true; try { await fn(); if (msg) toast(msg); await render(); } catch(err){ showError(err); b.disabled = false; } };
   switch(act){
     case "lang": LANG = LANG==="he" ? "ar" : "he"; store.set("lang", LANG); render(); break;
     case "logout": await API.signOut(); go(""); render(); break;
-    case "oauth": try { const r = await API.signIn(b.dataset.p); if (!r.redirected) render(); } catch(err){ console.error(err); toast(t("error")); } break;
+    case "oauth": try { const r = await API.signIn(b.dataset.p); if (!r.redirected) render(); } catch(err){ showError(err); } break;
     case "demo-reset": await API.reset(); go(""); render(); break;
     case "cancel-req": if (await ask(t("confirmCancel"))) run(() => API.cancelRequest(id)); break;
     case "cancel-match": if (await ask(t("confirmCancel"))) run(() => API.cancelMatch(id)); break;
