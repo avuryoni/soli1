@@ -50,6 +50,11 @@ nav.main{display:flex;gap:2px;margin-inline-start:auto;align-items:center;overfl
 nav.main a,nav.main button{font:inherit;font-size:15px;background:none;border:0;color:#fff;text-decoration:none;padding:7px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;opacity:.92}
 nav.main a:hover,nav.main button:hover{background:rgba(255,255,255,.12);opacity:1}
 nav.main .lang{border:1.5px solid rgba(255,255,255,.4);font-weight:600}
+.ac-wrap{position:relative;display:block}
+.ac{position:absolute;top:100%;inset-inline:0;z-index:30;background:#fff;border:1.5px solid var(--line);border-radius:12px;margin:4px 0 0;box-shadow:var(--shadow);list-style:none;padding:4px;max-height:300px;overflow:auto}
+.ac li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.ac li.on,.ac li:hover{background:var(--brand-soft)}
+.ac li .alt{color:var(--muted);font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .tags:empty{display:none}
 .tag{display:inline-flex;align-items:center;gap:6px;background:var(--night);color:#fff;border-radius:999px;padding:6px 8px;padding-inline-start:14px;font-size:15px}
@@ -2240,9 +2245,9 @@ function viewRequest(){
 
     <div class="section-title">${t("sec_route")}</div>
     <div class="grid2">
-      ${field(t("fromCity")+" *", `<input type="text" name="from_city" list="citylist" autocomplete="off" placeholder="${t("cityPh")}">${cityDatalist()}`, "", "from_city")}
+      ${field(t("fromCity")+" *", `<input type="text" name="from_city" autocomplete="off" placeholder="${t("cityPh")}">`, "", "from_city")}
       ${field(t("fromArea")+" *", `<input type="text" name="from_area">`, t("fromAreaHint"), "from_area")}
-      ${field(t("toCity")+" *", `<input type="text" name="to_city" list="citylist" autocomplete="off" placeholder="${t("toCityPh")}">`, "", "to_city")}
+      ${field(t("toCity")+" *", `<input type="text" name="to_city" autocomplete="off" placeholder="${t("toCityPh")}">`, "", "to_city")}
       ${field(t("toArea"), `<input type="text" name="to_area" placeholder="${t("toAreaPh")}">`)}
     </div>
 
@@ -2285,7 +2290,7 @@ function viewVolunteer(){
     ${field(t("languages")+" *", chips("languages", LANGS, v=>t("l_"+v), p.languages||[]), "", "languages")}
 
     <div class="section-title">${t("sec_avail")}</div>
-    ${field(t("volCities")+" *", `<div class="tags" data-tags="vol_cities">${(p.vol_cities||[]).map(c => tagHTML("vol_cities", c)).join("")}</div><div class="row"><input type="text" list="citylist" autocomplete="off" data-tagin="vol_cities" placeholder="${t("cityPh")}" style="flex:1;min-width:170px"><button type="button" class="btn ghost small" data-tagadd="vol_cities">${t("add")}</button></div>${cityDatalist()}`, t("volCitiesHint"), "vol_cities")}
+    ${field(t("volCities")+" *", `<div class="tags" data-tags="vol_cities">${(p.vol_cities||[]).map(c => tagHTML("vol_cities", c)).join("")}</div><div class="row"><input type="text" autocomplete="off" data-tagin="vol_cities" placeholder="${t("cityPh")}" style="flex:1;min-width:170px"><button type="button" class="btn ghost small" data-tagadd="vol_cities">${t("add")}</button></div>`, t("volCitiesHint"), "vol_cities")}
     ${field(t("typesGive")+" *", chips("vol_types", TYPES, typeLabel, p.vol_types||[], "big"), t("typesMulti"), "vol_types")}
     ${field(t("availDays")+" *", chips("vol_days", [0,1,2,3,4,5,6].map(String), d=>DAYS[LANG][d], (p.vol_days||[]).map(String)), "", "vol_days")}
     ${field(t("parts")+" *", chips("vol_parts", PARTS, v=>t("p_"+v), p.vol_parts||[]), "", "vol_parts")}
@@ -2585,6 +2590,48 @@ function markErrors(form, bad){
   if (bad.length){ const first = form.querySelector(`[data-f="${bad[0]}"]`); first && first.scrollIntoView({ behavior:"smooth", block:"center" }); }
 }
 
+/* השלמה אוטומטית לשמות יישובים: תפריט נפתח שעובד גם בטלפון */
+function citySearch(q){
+  const n = normCity(q); if (!n) return [];
+  const light = (x) => normCity("_" + x).slice(1);   // בלי להסיר את ה-ال בתחילת המילה
+  const ln = light(q);
+  const i = LANG === "ar" ? 2 : 1, o = i === 1 ? 2 : 1, out = [], seen = new Set();
+  CITY_ALL.forEach((c, idx) => {
+    let best = 9;
+    for (const nm of [c[1], c[2], ...(CITY_ALIASES[c[0]] || [])]){
+      if (light(nm).startsWith(ln)){ best = 0; break; }
+      const x = normCity(nm);
+      if (best > 1 && x.startsWith(n)) best = 1;
+      else if (best > 2 && x.includes(n)) best = 2;
+    }
+    if (best < 9 && !seen.has(c[i])){ seen.add(c[i]); out.push({ rank: best, main: idx < CITY_LIST.length ? 0 : 1, name: c[i], alt: c[o] !== c[i] ? c[o] : "" }); }
+  });
+  out.sort((a, b) => a.rank - b.rank || a.main - b.main || a.name.length - b.name.length || a.name.localeCompare(b.name, LANG));
+  return out.slice(0, 8);
+}
+function attachAC(input, onPick){
+  const wrap = document.createElement("span"); wrap.className = "ac-wrap";
+  if (input.style.flex){ wrap.style.flex = input.style.flex; wrap.style.minWidth = input.style.minWidth; input.style.flex = ""; input.style.minWidth = ""; }
+  input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
+  const ul = document.createElement("ul"); ul.className = "ac"; ul.hidden = true; ul.setAttribute("role", "listbox"); wrap.appendChild(ul);
+  input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list");
+  let items = [], on = -1;
+  const draw = () => { ul.innerHTML = items.map((it, k) => `<li role="option" data-k="${k}" class="${k===on?"on":""}">${esc(it.name)}${it.alt?`<span class="alt">${esc(it.alt)}</span>`:""}</li>`).join(""); ul.hidden = !items.length; };
+  const close = () => { items = []; on = -1; ul.hidden = true; };
+  const pick = (k) => { const it = items[k]; if (!it) return; input.value = it.name; close(); input.dispatchEvent(new Event("input", { bubbles:true })); close(); if (onPick) onPick(it.name); };
+  input.addEventListener("input", () => { items = citySearch(input.value); on = -1; draw(); });
+  input.addEventListener("focus", () => { if (input.value.trim()){ items = citySearch(input.value); on = -1; draw(); } });
+  input.addEventListener("keydown", (e) => {
+    if (ul.hidden) return;
+    if (e.key === "ArrowDown"){ e.preventDefault(); on = (on + 1) % items.length; draw(); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); on = (on - 1 + items.length) % items.length; draw(); }
+    else if (e.key === "Enter" && on >= 0){ e.preventDefault(); e.stopImmediatePropagation(); pick(on); }
+    else if (e.key === "Escape"){ close(); }
+  });
+  ul.addEventListener("pointerdown", (e) => { const li = e.target.closest("li"); if (li){ e.preventDefault(); pick(+li.dataset.k); } });
+  input.addEventListener("blur", () => setTimeout(close, 150));
+}
+
 /* כפתור הכניסה של גוגל: חלון של גוגל שמציג את שם האתר, לא את הכתובת של Supabase */
 async function setupGoogle(){
   const el = document.getElementById("gsi-btn"); if (!el) return;
@@ -2607,6 +2654,7 @@ async function setupGoogle(){
 }
 
 function bindForms(){
+  document.querySelectorAll('input[name="from_city"], input[name="to_city"]').forEach(i => attachAC(i));
   setupGoogle();
   document.querySelectorAll("form[novalidate]").forEach(f => {
     const clear = (e) => { const box = e.target.closest("[data-f]"); if (box){ box.style.outline = ""; } if (!f.querySelector('[data-f][style*="outline: 2px"]')){ const er = f.querySelector("[data-err]"); if (er) er.hidden = true; } };
@@ -2660,6 +2708,7 @@ function bindForms(){
   if (vol){
     vol.addEventListener("change", () => { vol.querySelector("[data-seats]").hidden = !vol.querySelector('input[name="has_car"]').checked; });
     const tagIn = vol.querySelector("[data-tagin]"), tagBox = vol.querySelector("[data-tags]");
+    attachAC(tagIn, () => addTag());
     const addTag = () => {
       const v = tagIn.value.trim(); if (!v) return;
       const k = cityKey(v);
