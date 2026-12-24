@@ -178,6 +178,17 @@ form{counter-reset:sec}.section-title{counter-increment:sec}.section-title::befo
 .tabs button.on{background:var(--night);color:#fff;border-color:var(--night)}
 .tabs .count{display:inline-block;min-width:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px}
 .sugg{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.who{border-radius:12px;padding:10px 14px;margin:10px 0}
+.who.req{background:#FDEFE7;border-inline-start:4px solid var(--brand)}
+.who.vol{background:transparent;border:1px solid var(--line);border-inline-start:4px solid #111}
+.who .kv{margin:6px 0 0}
+.rtag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.rtag.req{background:var(--brand-soft);color:var(--brand-dark)}
+.rtag.vol{background:#ECECEC;color:#111}
+.card.reqc{border-inline-start:4px solid var(--brand)} .card.volc{border-inline-start:4px solid #111}
+.sugg .item.who{border-bottom:0;margin:8px 0;padding:10px 14px}
+.soc-txt{background:#F1EADF;border-radius:6px;padding:1px 6px}
+.soc-box{background:#F7F2EA;border:1px solid var(--line);border-radius:10px;padding:8px 12px;white-space:pre-wrap;word-break:break-word}
 .sugg .item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .sugg .item:last-child{border-bottom:0}
 .empty{text-align:center;color:var(--muted);padding:28px 10px}
@@ -387,7 +398,7 @@ he:{
   people:"כמה אנשים יהיו בנוסף אליך?",
   genderPref:"מלווה מועדף", any:"ללא העדפה", female:"אישה", male:"גבר", other:"אחר",
   languages:"שפות", l_he:"עברית", l_ar:"ערבית", l_en:"אנגלית", l_ru:"רוסית", l_am:"אמהרית",
-  social:"קישור לפרופיל ברשת חברתית", socialNeedHint:"לא חובה, אבל עוזר למלווים להכיר אתכם.", socialGiveHint:"פייסבוק, אינסטגרם, לינקדאין או אחר. הרכזים יבדקו שהפרופיל אמיתי ופעיל.",
+  social:"פרופיל ברשת חברתית", socialPh:"קישור, או שם המשתמש ובאיזו רשת", socialIsText:"נכתב כטקסט ולא כקישור. אפשר לחפש את הפרופיל לפי הפרטים.", socialNeedHint:"קישור לפרופיל, או שם המשתמש שלכם ובאיזו רשת. לא חובה, אבל עוזר למלווים להכיר אתכם.", socialGiveHint:"קישור לפרופיל, או שם המשתמש שלכם ובאיזו רשת (פייסבוק, אינסטגרם, לינקדאין או אחרת). הרכזים יבדקו שהפרופיל אמיתי ופעיל.",
   notes:"הערות", notesPh:"למשל: נגישות, עגלת ילדים, שעה גמישה",
   age18:"אני בן או בת 18 ומעלה", privacyOk:"קראתי את מדיניות הפרטיות ואני מסכים/ה לה",
   submitNeed:"שליחת הבקשה", submitGive:"הצטרפות", saveGive:"שמירת השינויים",
@@ -564,7 +575,7 @@ ar:{
   people:"كم شخصًا آخر سيكون معك؟",
   genderPref:"المرافق المفضّل", any:"بدون تفضيل", female:"امرأة", male:"رجل", other:"آخر",
   languages:"اللغات", l_he:"العبرية", l_ar:"العربية", l_en:"الإنجليزية", l_ru:"الروسية", l_am:"الأمهرية",
-  social:"رابط لحسابكم في شبكة اجتماعية", socialNeedHint:"ليس إلزاميًا، لكنه يساعد المرافقين على التعرّف عليكم.", socialGiveHint:"فيسبوك، إنستغرام، لينكدإن أو غيرها. سيتحقق المنسّقون من أن الحساب حقيقي وفعّال.",
+  social:"حسابكم في شبكة اجتماعية", socialPh:"رابط، أو اسم المستخدم واسم الشبكة", socialIsText:"كُتب كنصّ وليس كرابط. يمكن البحث عن الحساب حسب هذه التفاصيل.", socialNeedHint:"رابط لحسابكم، أو اسم المستخدم واسم الشبكة. ليس إلزاميًا، لكنه يساعد المرافقين على التعرّف عليكم.", socialGiveHint:"رابط لحسابكم، أو اسم المستخدم واسم الشبكة (فيسبوك، إنستغرام، لينكدإن أو غيرها). سيتحقق المنسّقون من أن الحساب حقيقي وفعّال.",
   notes:"ملاحظات", notesPh:"مثلًا: إتاحة، عربة أطفال، ساعة مرنة",
   age18:"عمري 18 عامًا أو أكثر", privacyOk:"قرأت سياسة الخصوصية وأوافق عليها",
   submitNeed:"إرسال الطلب", submitGive:"الانضمام", saveGive:"حفظ التغييرات",
@@ -1938,7 +1949,7 @@ const cityDatalist = () => { const i = LANG === "ar" ? 2 : 1; return `<datalist 
 const tagHTML = (name, c) => `<span class="tag">${esc(cityName(c))}<input type="hidden" name="${name}" value="${esc(c)}"><button type="button" data-tagrm aria-label="×">×</button></span>`;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "";
+const safeUrl = (u) => { u = String(u||"").trim(); if (/^https?:\/\/\S+$/i.test(u)) return u; if (/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*)?$/i.test(u)) return "https://" + u; return ""; };
 const partOf = (time) => { const h = parseInt((time||"12").slice(0,2),10); return h < 11 ? "morning" : h < 16 ? "noon" : "evening"; };
 const dayOf = (date) => date ? new Date(date + "T12:00:00").getDay() : null;
 
@@ -2304,7 +2315,7 @@ function viewRequest(){
       ${field(t("genderPref"), `<select name="gender_pref">${["any","female","male"].map(g=>`<option value="${g}">${t(g)}</option>`).join("")}</select>`)}
     </div>
     ${field(t("languages"), chips("languages", LANGS, v=>t("l_"+v), p.languages||[]))}
-    ${field(t("social"), `<input type="url" name="social_url" value="${esc(p.social_url)}" class="ltr" placeholder="https://">`, t("socialNeedHint"))}
+    ${field(t("social"), `<input type="text" name="social_url" value="${esc(p.social_url)}" dir="auto" maxlength="300" placeholder="${t("socialPh")}">`, t("socialNeedHint"))}
     ${field(`${t("notesQ")} <span class="muted" style="font-weight:400">${t("notesQ2")}</span>`, `<textarea name="notes" placeholder="${t("notesPh")}"></textarea>`)}
 
     <div class="field" data-f="consent">
@@ -2339,7 +2350,7 @@ function viewVolunteer(){
     <div data-seats ${p.has_car?"":"hidden"}>${field(t("seats"), `<input type="number" name="car_seats" min="1" max="7" value="${esc(p.car_seats||1)}" style="max-width:140px">`)}</div>
 
     <div class="section-title">${t("sec_trust")}</div>
-    ${field(t("social")+" *", `<input type="url" name="social_url" value="${esc(p.social_url)}" class="ltr" placeholder="https://">`, t("socialGiveHint"), "social_url")}
+    ${field(t("social")+" *", `<input type="text" name="social_url" value="${esc(p.social_url)}" dir="auto" maxlength="300" placeholder="${t("socialPh")}">`, t("socialGiveHint"), "social_url")}
     ${field(t("recommender"), `<input type="text" name="recommender" value="${esc(p.recommender)}" placeholder="${t("recommenderPh")}">`)}
 
     <div class="card" style="background:var(--brand-soft);box-shadow:none;border:0">
@@ -2420,7 +2431,7 @@ function matchCardForRequester(m, r){
   ].join(" ");
   const card = `<div class="vcard" style="margin-top:12px"><div class="avatar">${esc((m.volunteer_first||"?").slice(0,1))}</div>
     <div><b>${name}</b><div class="row small" style="gap:6px;margin-top:2px">${badges}</div>
-    ${safeUrl(m.social_url) ? `<a class="small" href="${esc(safeUrl(m.social_url))}" target="_blank" rel="noopener">${t("viewProfile")} ↗</a>` : ""}</div></div>`;
+    ${(m.social_url||"").trim() ? `<div class="small">${socialA(m.social_url)}</div>` : ""}</div></div>`;
   if (m.status === "volunteer_accepted"){
     return `<div class="sugg"><b>${t("volFound")}</b>${card}<p class="hint">${t("volFoundHint")}</p>
       <div class="row"><button class="btn green small" data-act="req-approve" data-id="${m.id}">${t("approve")}</button>
@@ -2488,7 +2499,7 @@ async function viewAdmin(){
   const isOverdue = (m) => { const r = R(m.request_id); if (m.status!=="confirmed" || r.frequency!=="once" || m.arrived_at || !r.date) return false; return new Date(`${r.date}T${(r.time||"00:00").slice(0,5)}:00`).getTime() + 2*3600e3 < Date.now(); };
 
   const tabs = [["open",openReqs.length],["verify",pendingVols.length],["active",active.filter(isOverdue).length],["reports",reports.length],["vols",0],["people",0]];
-  const volLine = (v, extra="") => `<div><b>${personLink(v)}</b> <span class="small ltr">${esc(v.phone||"")}</span>${safeUrl(v.social_url)?` · <span class="small">${socialA(v.social_url)}</span>`:""}
+  const volLine = (v, extra="") => `<div><b>${personLink(v)}</b> <span class="small ltr">${esc(v.phone||"")}</span>${(v.social_url||"").trim()?` · <span class="small">${socialA(v.social_url)}</span>`:""}
      <div class="small muted">${(v.vol_cities||[]).map(cityName).join(", ")}${v.vol_areas?" · "+esc(v.vol_areas):""} · ${t(v.gender||"other")} · ${(v.languages||[]).map(l=>t("l_"+l)).join(", ")}</div>
      <div class="small">${typesText(v.vol_types)}</div>${extra}</div>`;
 
@@ -2501,18 +2512,19 @@ async function viewAdmin(){
       return `<div class="card">
         <div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge amber">${t("st_open")}</span></div>
         <div class="small muted">${whenText(r)} · ${typesText(r.types)}</div>
-        <dl class="kv"><dt>${t("requester")}</dt><dd>${personLink(q)} <span class="ltr">${esc(q.phone||"")}</span>${safeUrl(q.social_url)?` · ${socialA(q.social_url)}`:""}</dd>
+        <div class="who req"><span class="rtag req">${t("isReq")}</span>
+        <dl class="kv"><dt>${t("requester")}</dt><dd>${personLink(q)} <span class="ltr">${esc(q.phone||"")}</span>${(q.social_url||"").trim()?` · ${socialA(q.social_url)}`:""}</dd>
         <dt>${t("genderPref")}</dt><dd>${t(r.gender_pref||"any")}</dd><dt>${t("passengers")}</dt><dd>${esc(r.people||1)}</dd>
         ${(r.languages||[]).length?`<dt>${t("languages")}</dt><dd>${r.languages.map(l=>t("l_"+l)).join(", ")}</dd>`:""}
-        ${r.notes?`<dt>${t("notes")}</dt><dd>${esc(r.notes)}</dd>`:""}</dl>
+        ${r.notes?`<dt>${t("notes")}</dt><dd>${esc(r.notes)}</dd>`:""}</dl></div>
         ${sent.length?`<div class="small"><b>${t("proposedTo")}:</b> ${sent.map(m=>`${personLink(P(m.volunteer_id))} (${t("ms_"+m.status)})`).join(", ")}</div>`:""}
-        <div class="sugg"><b class="small">${t("suggested")}</b>
-          ${sug.length ? sug.slice(0,6).map(s => `<div class="item">${volLine(s.v, `<div class="small">${s.v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:`<span class="badge amber">${t("phoneOnly")}</span>`} ${s.types.map(tp=>TYPE_ICON[tp]).join(" ")}</div>`)}
+        <div class="sugg"><span class="rtag vol">${t("suggested")}</span>
+          ${sug.length ? sug.slice(0,6).map(s => `<div class="item who vol">${volLine(s.v, `<div class="small">${s.v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:`<span class="badge amber">${t("phoneOnly")}</span>`} ${s.types.map(tp=>TYPE_ICON[tp]).join(" ")}</div>`)}
              <button class="btn primary small" data-act="propose" data-r="${r.id}" data-v="${s.v.id}">${t("propose")}</button></div>`).join("") : `<p class="small muted">${t("noSuggest")}</p>`}
         </div></div>`;
     }).join("");
   } else if (adminTab === "verify"){
-    body = pendingVols.map(v => `<div class="card"><div class="item" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+    body = pendingVols.map(v => `<div class="card volc"><div class="item" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
       ${volLine(v, v.recommender?`<div class="small">${t("recommendedBy")}: ${esc(v.recommender)}</div>`:"")}
       <div class="row"><button class="btn green small" data-act="level" data-id="${v.id}" data-l="2">✓ ${t("verify")}</button><button class="btn danger small" data-act="level" data-id="${v.id}" data-l="-1">${t("block")}</button></div></div></div>`).join("");
   } else if (adminTab === "active"){
@@ -2521,11 +2533,12 @@ async function viewAdmin(){
         <div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge ${m.status==="confirmed"?"green":"amber"}">${t("ms_"+m.status)}</span></div>
         <div class="small muted">${whenText(r)}</div>
         ${isOverdue(m)?`<div class="notice err small">${icon("alert")} ${t("overdue")}</div>`:""}
-        <dl class="kv"><dt>${t("requester")}</dt><dd>${personLink(q)} <span class="ltr">${esc(q.phone||"")}</span>${safeUrl(q.social_url)?` · ${socialA(q.social_url)}`:""}</dd><dt>${t("escort")}</dt><dd>${personLink(v)} <span class="ltr">${esc(v.phone||"")}</span>${safeUrl(v.social_url)?` · ${socialA(v.social_url)}`:""}</dd></dl></div>`; }).join("");
+        <div class="who req"><span class="rtag req">${t("requester")}</span> <b>${personLink(q)}</b> <span class="ltr">${esc(q.phone||"")}</span>${(q.social_url||"").trim()?` · ${socialA(q.social_url)}`:""}</div>
+        <div class="who vol"><span class="rtag vol">${t("escort")}</span> <b>${personLink(v)}</b> <span class="ltr">${esc(v.phone||"")}</span>${(v.social_url||"").trim()?` · ${socialA(v.social_url)}`:""}</div></div>`; }).join("");
   } else if (adminTab === "reports"){
     body = reports.map(rep => { const m = d.matches.find(x=>x.id===rep.match_id)||{}; const r = R(m.request_id);
       return `<div class="card"><div class="small muted">${new Date(rep.created_at).toLocaleString("he-IL")} · ${personLink(P(rep.reporter_id))}</div>
-        <p style="margin:8px 0">${esc(rep.text)}</p>${r.id?`<div class="small muted">${routeText(r)} · ${t("escort")}: ${personLink(P(m.volunteer_id))}</div>`:""}
+        <p style="margin:8px 0">${esc(rep.text)}</p>${r.id?`<div class="small muted">${routeText(r)}</div><div class="small" style="margin-top:4px"><span class="rtag req">${t("requester")}</span> ${personLink(P(r.requester_id))} &nbsp; <span class="rtag vol">${t("escort")}</span> ${personLink(P(m.volunteer_id))}</div>`:""}
         <button class="btn ghost small" data-act="resolve" data-id="${rep.id}">${t("handled")}</button></div>`; }).join("");
   } else if (adminTab === "people"){
     const reqCities = (id) => d.requests.filter(r=>r.requester_id===id).map(r=>r.from_city);
@@ -2533,12 +2546,12 @@ async function viewAdmin(){
       .sort((a,b) => (a.full_name||"").localeCompare(b.full_name||"", "he"));
     body = `<input type="search" data-people-search placeholder="${t("searchPeople")}" style="margin-bottom:12px">` +
       people.map(p => { const cities = [...new Set([...(p.vol_cities||[]), ...reqCities(p.id)])].map(c=>cityName(c));
-        return `<div class="card" data-hay="${esc([p.full_name, p.phone, ...cities].join(" ").toLowerCase())}" style="padding:12px 16px">
-        <div class="row" style="justify-content:space-between;gap:8px"><div><b>${personLink(p)}</b> <span class="small ltr">${esc(p.phone||"")}</span>${safeUrl(p.social_url)?` · <span class="small">${socialA(p.social_url)}</span>`:""}
+        return `<div class="card ${p.is_volunteer?"volc":"reqc"}" data-hay="${esc([p.full_name, p.phone, ...cities].join(" ").toLowerCase())}" style="padding:12px 16px">
+        <div class="row" style="justify-content:space-between;gap:8px"><div><b>${personLink(p)}</b> <span class="small ltr">${esc(p.phone||"")}</span>${(p.social_url||"").trim()?` · <span class="small">${socialA(p.social_url)}</span>`:""}
         <div class="small muted">${esc(cities.join(", "))}</div></div>
-        <div>${p.is_volunteer?levelBadge(p):`<span class="badge">${t("isReq")}</span>`}</div></div></div>`; }).join("");
+        <div>${p.is_volunteer?`<span class="rtag vol">${t("isVol")}</span> ${levelBadge(p)}`:""}${d.requests.some(r=>r.requester_id===p.id)?` <span class="rtag req">${t("isReq")}</span>`:""}</div></div></div>`; }).join("");
   } else if (adminTab === "vols"){
-    body = allVols.map(v => `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${volLine(v)}
+    body = allVols.map(v => `<div class="card volc"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${volLine(v)}
       <div>${v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:v.vol_level===1?`<span class="badge amber">${t("phoneOnly")}</span>`:`<span class="badge red">${t("block")}</span>`}
       <div class="row" style="margin-top:6px">${v.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${v.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${v.id}" data-l="-1">${t("block")}</button>`}</div></div></div></div>`).join("");
   }
@@ -2551,7 +2564,7 @@ async function viewAdmin(){
 /* כרטיס משתמש מלא, לרכזים בלבד */
 const personHref = (id) => `#person?id=${encodeURIComponent(id||"")}`;
 const personLink = (p) => p && p.id ? `<a href="${personHref(p.id)}">${esc(p.full_name||"—")}</a>` : esc((p&&p.full_name)||"—");
-const socialA = (url, label) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${label||t("viewProfile")} ↗</a>` : "";
+const socialA = (url, label) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener" title="${esc(safeUrl(url))}">${label||t("viewProfile")} ↗</a>` : (String(url||"").trim() ? `<span class="soc-txt" dir="auto">${esc(String(url).trim())}</span>` : "");
 const telDigits = (ph) => String(ph||"").replace(/[^\d+]/g,"");
 const waHref = (ph) => { let d = telDigits(ph).replace(/^\+/,""); if (d.startsWith("0")) d = "972" + d.slice(1); return d ? `https://wa.me/${d}` : ""; };
 const levelBadge = (v) => v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:v.vol_level===1?`<span class="badge amber">${t("phoneOnly")}</span>`:v.vol_level===-1?`<span class="badge red">${t("block")}</span>`:"";
@@ -2573,8 +2586,10 @@ async function viewPerson(){
   const repAbout = d.reports.filter(r => r.match_id && myMatchIds.has(r.match_id) && r.reporter_id !== p.id);
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
   const ph = p.phone ? `<span class="ltr">${esc(p.phone)}</span> · <a href="tel:${esc(telDigits(p.phone))}">${t("phone")}</a> · <a href="${esc(waHref(p.phone))}" target="_blank" rel="noopener">${t("whatsapp")}</a>` : "—";
-  const social = safeUrl(p.social_url)
-    ? `<a class="btn secondary small" href="${esc(safeUrl(p.social_url))}" target="_blank" rel="noopener">${t("socialLink")} ↗</a><div class="small muted ltr" style="margin-top:4px;word-break:break-all">${esc(safeUrl(p.social_url))}</div>`
+  const rawSoc = String(p.social_url||"").trim();
+  const social = safeUrl(rawSoc)
+    ? `<a class="btn secondary small" href="${esc(safeUrl(rawSoc))}" target="_blank" rel="noopener">${t("socialLink")} ↗</a><div class="small muted ltr" style="margin-top:4px;word-break:break-all">${esc(rawSoc)}</div>`
+    : rawSoc ? `<div class="soc-box" dir="auto">${esc(rawSoc)}</div><div class="small muted" style="margin-top:4px">${t("socialIsText")}</div>`
     : `<span class="muted">${t("noSocial")}</span>`;
   const reportCard = (rep) => { const m = d.matches.find(x=>x.id===rep.match_id)||{}; const r = R(m.request_id);
     return `<div class="item"><div class="small muted">${new Date(rep.created_at).toLocaleString("he-IL")} · ${personLink(P(rep.reporter_id))}${rep.handled?" · ✓":""}</div><div>${esc(rep.text)}</div>${r.id?`<div class="small muted">${routeText(r)}</div>`:""}</div>`; };
@@ -2582,7 +2597,7 @@ async function viewPerson(){
       ${p.vol_level===1?`<button class="btn green small" data-act="level" data-id="${p.id}" data-l="2">✓ ${t("verify")}</button>`:""}
       ${p.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${p.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${p.id}" data-l="-1">${t("block")}</button>`}</div>` : "";
   return back + `<div class="page-head"><div class="ic">${icon("people")}</div><h1>${esc(p.full_name||"—")}</h1></div>
-  <div class="row" style="gap:6px;margin:-6px 0 12px">${p.is_volunteer?`<span class="badge">${t("isVol")}</span> ${levelBadge(p)}`:""}${reqs.length?` <span class="badge">${t("isReq")}</span>`:""}${["coordinator","admin"].includes(p.role)?` <span class="badge green">${t("role_"+p.role)}</span>`:""}</div>
+  <div class="row" style="gap:6px;margin:-6px 0 12px">${p.is_volunteer?`<span class="rtag vol">${t("isVol")}</span> ${levelBadge(p)}`:""}${reqs.length?` <span class="rtag req">${t("isReq")}</span>`:""}${["coordinator","admin"].includes(p.role)?` <span class="badge green">${t("role_"+p.role)}</span>`:""}</div>
   <div class="card"><h3>${t("socialLink")}</h3>${social}
     <dl class="kv" style="margin-top:12px">
       ${row(t("phone"), ph)}
@@ -2591,7 +2606,7 @@ async function viewPerson(){
       ${row(t("recommendedBy"), p.recommender ? esc(p.recommender) : "")}
       ${row(t("joinedT"), fmtDate(p.created_at))}
     </dl></div>
-  ${p.is_volunteer ? `<div class="card"><h3>${t("volStatus")} ${levelBadge(p)}</h3>
+  ${p.is_volunteer ? `<div class="card volc"><h3>${t("volStatus")} ${levelBadge(p)}</h3>
     <dl class="kv">
       ${row(t("citiesT"), (p.vol_cities||[]).map(c=>esc(cityName(c))).join(", "))}
       ${row(t("areasT"), p.vol_areas ? esc(p.vol_areas) : "")}
@@ -2601,12 +2616,12 @@ async function viewPerson(){
       ${row(t("carT"), p.has_car ? t("seatsN").replace("{n}", esc(p.car_seats||1)) : t("noCar"))}
       ${row(t("pledged"), p.pledged_at ? fmtDate(p.pledged_at) : "")}
     </dl>${actions}</div>` : ""}
-  ${reqs.length ? `<div class="card"><h3>${t("asRequester")} (${reqs.length})</h3>${reqs.map(r => { const ms = d.matches.filter(m=>m.request_id===r.id && !["declined","cancelled"].includes(m.status));
+  ${reqs.length ? `<div class="card reqc"><h3>${t("asRequester")} (${reqs.length})</h3>${reqs.map(r => { const ms = d.matches.filter(m=>m.request_id===r.id && !["declined","cancelled"].includes(m.status));
       return `<div class="item"><div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge">${t("st_"+r.status)}</span></div>
       <div class="small muted">${whenText(r)} · ${typesText(r.types)}</div>
       ${r.notes?`<div class="small">${esc(r.notes)}</div>`:""}
       ${ms.length?`<div class="small">${t("escort")}: ${ms.map(m=>`${personLink(P(m.volunteer_id))} (${t("ms_"+m.status)})`).join(", ")}</div>`:""}</div>`; }).join("")}</div>` : ""}
-  ${vm.length ? `<div class="card"><h3>${t("asVolunteer")} (${vm.length})</h3>${vm.map(m => { const r = R(m.request_id);
+  ${vm.length ? `<div class="card volc"><h3>${t("asVolunteer")} (${vm.length})</h3>${vm.map(m => { const r = R(m.request_id);
       return `<div class="item"><div class="row" style="justify-content:space-between"><b>${r.id?routeText(r):"—"}</b><span class="badge">${t("ms_"+m.status)}</span></div>
       <div class="small muted">${r.id?whenText(r):""} · ${t("requester")}: ${personLink(P(r.requester_id))}</div></div>`; }).join("")}</div>` : ""}
   ${repAbout.length ? `<div class="card" style="border-color:#f1c3bf"><h3>${t("reportsAbout")} (${repAbout.length})</h3>${repAbout.map(reportCard).join("")}</div>` : ""}
@@ -2860,7 +2875,7 @@ function bindForms(){
       if (!arr("vol_types").length) bad.push("vol_types");
       if (!arr("vol_days").length) bad.push("vol_days");
       if (!arr("vol_parts").length) bad.push("vol_parts");
-      if (!safeUrl((o.social_url||"").trim())) bad.push("social_url");
+      if ((o.social_url||"").trim().length < 2) bad.push("social_url");
       if (!o.pledge || !o.age18 || !o.privacy) bad.push("pledge");
       markErrors(vol, bad); if (bad.length) return;
       const btn = vol.querySelector('button[type="submit"]'); btn.disabled = true;
