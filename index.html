@@ -187,13 +187,14 @@ form{counter-reset:sec}.section-title{counter-increment:sec}.section-title::befo
 .rtag.vol{background:#ECECEC;color:#111}
 .card.reqc{border-inline-start:4px solid var(--brand)} .card.volc{border-inline-start:4px solid #111}
 .sugg .item.who{border-bottom:0;margin:8px 0;padding:10px 14px}
+details.card>summary{cursor:pointer;list-style:revert} .grid2 .check{align-self:end;margin-bottom:14px}
 .soc-txt{background:#F1EADF;border-radius:6px;padding:1px 6px}
 .soc-box{background:#F7F2EA;border:1px solid var(--line);border-radius:10px;padding:8px 12px;white-space:pre-wrap;word-break:break-word}
 .sugg .item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .sugg .item:last-child{border-bottom:0}
 .empty{text-align:center;color:var(--muted);padding:28px 10px}
 ul.clean{padding-inline-start:20px;margin:6px 0 12px} ul.clean li{margin:5px 0}
-.ltr{direction:ltr;unicode-bidi:embed}
+.ltr{direction:ltr;unicode-bidi:isolate}
 .mail{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap}
 .mail .addr{direction:rtl;unicode-bidi:bidi-override;user-select:none;-webkit-user-select:none;font-weight:600}
 .page-head{display:flex;gap:14px;align-items:center;margin:6px 0 6px}
@@ -378,6 +379,12 @@ he:{
   readSafety:"כללי הבטיחות",
   nav_home:"בית", nav_me:"האזור שלי", nav_safety:"בטיחות", nav_about:"מי אנחנו", nav_admin:"ניהול", nav_login:"כניסה", nav_logout:"יציאה",
   tab_people:"כל המשתמשים", personT:"פרטי משתמש", searchPeople:"חיפוש לפי שם, טלפון או עיר", socialLink:"פרופיל ברשת החברתית", noSocial:"לא נמסר קישור", whatsapp:"וואטסאפ", joinedT:"תאריך הצטרפות", pledged:"התחייבות לכללים", citiesT:"ערים ויישובים", areasT:"אזורים", daysT:"ימים", partsT:"שעות", carT:"רכב", seatsN:"{n} מקומות", noCar:"אין", roleT:"תפקיד", role_coordinator:"רכז/ת", role_admin:"מנהל/ת", asRequester:"בקשות ליווי", asVolunteer:"ליווים כמלווה", reportsBy:"דיווחים שכתב/ה", reportsAbout:"דיווחים על ליווים שלו/ה", volStatus:"סטטוס מלווה", backAdmin:"חזרה לניהול", personNotFound:"המשתמש לא נמצא, או שאין לך הרשאה לראות אותו.", isVol:"מלווה", isReq:"מבקש/ת ליווי",
+  a_tab_history:"ליווים שהסתיימו", a_reqT:"פרטי הבקשה", a_toReq:"לפרטי הבקשה", a_editReq:"עריכת הבקשה", a_editPerson:"עריכת פרטים", a_save:"שמירת השינויים",
+  a_complete:"✓ הליווי עבר בהצלחה", a_cancelMatch:"ביטול השיבוץ", a_reqDone:"סימון הבקשה כהושלמה", a_reqCancel:"ביטול הבקשה", a_reopen:"פתיחה מחדש", a_delReq:"מחיקת הבקשה",
+  a_confirmComplete:"לסמן שהליווי עבר בהצלחה? הבקשה תסומן כהושלמה.", a_confirmDelReq:"למחוק את הבקשה לצמיתות? גם השיבוצים שלה יימחקו. אי אפשר לבטל את זה.", a_confirmReqCancel:"לבטל את הבקשה? השיבוצים הפעילים שלה יבוטלו.",
+  a_unvol:"הסרה מרשימת המלווים", a_confirmUnvol:"להסיר מרשימת המלווים? הפרטים יישמרו, ואפשר יהיה להירשם שוב.", a_delUser:"מחיקת המשתמש וכל המידע שלו", a_confirmDelUser:"למחוק את המשתמש וכל המידע שלו לצמיתות? אי אפשר לבטל את זה.",
+  a_email:"מייל", a_call:"חיוג", a_isVol:"רשום/ה כמלווה", a_role_user:"משתמש/ת", a_coordCities:"ערים של הרכז/ת (מופרדות בפסיק)", a_volCities:"ערים ויישובים (מופרדים בפסיק)", a_status:"סטטוס", a_freq:"תדירות", a_arrived:"הגעה סומנה", a_created:"נשלחה",
+  a_noMatches:"עוד לא הוצע מלווה.", a_reqNotFound:"הבקשה לא נמצאה, או שנמחקה.", a_adminOnly:"שינוי תפקיד ומחיקת משתמשים: למנהלים בלבד.", a_matchesT:"מלווים שהוצעו", a_actionsT:"פעולות", a_noHistory:"עוד אין ליווים שהסתיימו.", a_date:"תאריך",
   err_too_many_open_requests:"יש לך כבר 5 בקשות פתוחות. אפשר לבטל אחת מהן באזור האישי, או לחכות שיטופלו.", err_too_many_requests_today:"שלחת היום הרבה בקשות. אפשר לנסות שוב מחר, או לכתוב לנו.", err_too_many_reports_today:"שלחת היום הרבה דיווחים. אם זה דחוף, כתבו לנו במייל.", err_toolong:"אחד השדות ארוך מדי. אפשר לקצר ולנסות שוב.",
   loginPrivacy:"מגוגל נקבל רק את השם וכתובת המייל שלכם. הם משמשים רק לזיהוי וליצירת קשר בנוגע לליווי, ולא מועברים לאף אחד. פרטים נוספים ב", loginTitle:"כניסה לאתר", loginWhy:"הכניסה נעשית עם חשבון גוגל. היא עוזרת לנו לשמור על הביטחון של כולם, ולא נפרסם שום דבר בשמכם.",
   google:"המשך עם Google", facebook:"המשך עם Facebook", emailLabel:"או קבלו קישור כניסה למייל", emailPh:"כתובת מייל", sendLink:"שליחת קישור", linkSent:"שלחנו קישור כניסה. בדקו את תיבת המייל.",
@@ -422,7 +429,7 @@ he:{
   st_open:"מחפשים מלווה", st_matched:"יש מלווה", st_done:"הושלם", st_cancelled:"בוטל",
   ms_proposed:"מחכה לתשובה שלכם", ms_volunteer_accepted:"מחכים לאישור המבקש", ms_confirmed:"מאושר", ms_completed:"הושלם",
   volFound:"מישהו מוכן ללוות אתכם", volFoundHint:"אפשר להציץ בפרופיל ברשת החברתית לפני שמאשרים. מותר לסרב בלי להסביר.",
-  approve:"מאשרים", decline:"לא מתאים", viewProfile:"לפרופיל", verified:"מאומת", phoneOnly:"ליווי בטלפון בלבד", withCar:"עם רכב",
+  approve:"מאשרים", decline:"לא מתאים", viewProfile:"לפרופיל ברשת החברתית", verified:"מאומת", phoneOnly:"ליווי בטלפון בלבד", withCar:"עם רכב",
   contactT:"פרטי קשר", contactHint:"תאמו ביניכם את הכתובת המדויקת ואת נקודת המפגש.",
   arrived:"הגעתי בשלום", arrivedThanks:"איזה יופי. תודה שעדכנתם.", arrivedAt:"דווח: הגיע בשלום",
   share:"שיתוף המסלול עם אדם קרוב", shareText:"אני יוצא/ת לדרך עם מלווה מ״שותפים לדרך״:", copied:"הועתק. אפשר להדביק ולשלוח.",
@@ -555,6 +562,12 @@ ar:{
   readSafety:"قواعد الأمان",
   nav_home:"الرئيسية", nav_me:"منطقتي", nav_safety:"الأمان", nav_about:"من نحن", nav_admin:"الإدارة", nav_login:"دخول", nav_logout:"خروج",
   tab_people:"كل المستخدمين", personT:"تفاصيل المستخدم", searchPeople:"بحث بالاسم أو الهاتف أو المدينة", socialLink:"الحساب على شبكة التواصل", noSocial:"لم يُرسَل رابط", whatsapp:"واتساب", joinedT:"تاريخ الانضمام", pledged:"الالتزام بالقواعد", citiesT:"المدن والبلدات", areasT:"المناطق", daysT:"الأيام", partsT:"الأوقات", carT:"سيارة", seatsN:"{n} مقاعد", noCar:"لا يوجد", roleT:"الدور", role_coordinator:"منسّق/ة", role_admin:"مدير/ة", asRequester:"طلبات المرافقة", asVolunteer:"مرافقات كمرافق/ة", reportsBy:"بلاغات كتبها/كتبتها", reportsAbout:"بلاغات عن مرافقاته/ا", volStatus:"حالة المرافق", backAdmin:"العودة إلى الإدارة", personNotFound:"لم يُعثر على المستخدم، أو أنه ليس لديك صلاحية لرؤيته.", isVol:"مرافق/ة", isReq:"طالب/ة مرافقة",
+  a_tab_history:"مرافقات انتهت", a_reqT:"تفاصيل الطلب", a_toReq:"إلى تفاصيل الطلب", a_editReq:"تعديل الطلب", a_editPerson:"تعديل التفاصيل", a_save:"حفظ التغييرات",
+  a_complete:"✓ تمّت المرافقة بنجاح", a_cancelMatch:"إلغاء التوفيق", a_reqDone:"وضع علامة: تمّ الطلب", a_reqCancel:"إلغاء الطلب", a_reopen:"إعادة فتح", a_delReq:"حذف الطلب",
+  a_confirmComplete:"تأكيد أنّ المرافقة تمّت بنجاح؟ سيُعلَّم الطلب كمكتمل.", a_confirmDelReq:"حذف الطلب نهائيًا؟ ستُحذف أيضًا التوفيقات المرتبطة به. لا يمكن التراجع عن ذلك.", a_confirmReqCancel:"إلغاء الطلب؟ ستُلغى التوفيقات الفعّالة المرتبطة به.",
+  a_unvol:"إزالة من قائمة المرافقين", a_confirmUnvol:"إزالة من قائمة المرافقين؟ ستُحفظ التفاصيل، ويمكن التسجيل من جديد.", a_delUser:"حذف المستخدم وكل معلوماته", a_confirmDelUser:"حذف المستخدم وكل معلوماته نهائيًا؟ لا يمكن التراجع عن ذلك.",
+  a_email:"البريد الإلكتروني", a_call:"اتصال", a_isVol:"مسجَّل/ة كمرافق/ة", a_role_user:"مستخدم/ة", a_coordCities:"مدن المنسّق/ة (مفصولة بفاصلة)", a_volCities:"المدن والبلدات (مفصولة بفاصلة)", a_status:"الحالة", a_freq:"التكرار", a_arrived:"تمّ تأكيد الوصول", a_created:"أُرسل",
+  a_noMatches:"لم يُقترح مرافق بعد.", a_reqNotFound:"لم يُعثر على الطلب، أو أنه حُذف.", a_adminOnly:"تغيير الدور وحذف المستخدمين: للمدراء فقط.", a_matchesT:"مرافقون اقتُرحوا", a_actionsT:"إجراءات", a_noHistory:"لا توجد بعد مرافقات انتهت.", a_date:"التاريخ",
   err_too_many_open_requests:"لديك 5 طلبات مفتوحة. يمكنكم إلغاء أحدها من صفحة حسابكم، أو الانتظار حتى تتمّ معالجتها.", err_too_many_requests_today:"أرسلتم اليوم طلبات كثيرة. حاولوا مرة أخرى غدًا، أو راسلونا.", err_too_many_reports_today:"أرسلتم اليوم بلاغات كثيرة. إذا كان الأمر عاجلًا، راسلونا بالبريد الإلكتروني.", err_toolong:"أحد الحقول طويل جدًا. اختصروه وحاولوا مرة أخرى.",
   loginPrivacy:"نتلقّى من Google اسمكم وعنوان بريدكم الإلكتروني فقط. نستخدمها للتعرّف عليكم وللتواصل بخصوص المرافقة، ولا ننقلها لأحد. تفاصيل إضافية في ", loginTitle:"تسجيل الدخول إلى الموقع", loginWhy:"يمكنكم تسجيل الدخول باستخدام حساب Google. يساعدنا ذلك في الحفاظ على أمان الجميع، ولن ننشر أي شيء باسمكم.",
   google:"المتابعة عبر Google", facebook:"المتابعة عبر Facebook", emailLabel:"أو استلموا رابط دخول إلى البريد الإلكتروني", emailPh:"البريد الإلكتروني", sendLink:"إرسال الرابط", linkSent:"أرسلنا رابط دخول. افحصوا بريدكم الإلكتروني.",
@@ -599,7 +612,7 @@ ar:{
   st_open:"نبحث عن مرافق", st_matched:"يوجد مرافق", st_done:"اكتمل", st_cancelled:"أُلغي",
   ms_proposed:"بانتظار ردّكم", ms_volunteer_accepted:"بانتظار موافقة طالب المرافقة", ms_confirmed:"مؤكَّد", ms_completed:"اكتمل",
   volFound:"شخص مستعد لمرافقتكم", volFoundHint:"يمكنكم إلقاء نظرة على حسابه في الشبكة الاجتماعية قبل الموافقة. يحق لكم الرفض دون تفسير.",
-  approve:"موافقة", decline:"غير مناسب", viewProfile:"إلى الحساب", verified:"موثَّق", phoneOnly:"مرافقة هاتفية فقط", withCar:"مع سيارة",
+  approve:"موافقة", decline:"غير مناسب", viewProfile:"إلى الحساب على شبكة التواصل", verified:"موثَّق", phoneOnly:"مرافقة هاتفية فقط", withCar:"مع سيارة",
   contactT:"تفاصيل التواصل", contactHint:"نسّقوا بينكم العنوان الدقيق ونقطة اللقاء.",
   arrived:"وصلت بسلام", arrivedThanks:"رائع. شكرًا على التحديث.", arrivedAt:"تم الإبلاغ: وصل بسلام",
   share:"مشاركة المسار مع شخص قريب", shareText:"أنا في الطريق مع مرافق من \"شركاء في الطريق\":", copied:"تم النسخ. يمكنكم اللصق والإرسال.",
@@ -1957,7 +1970,7 @@ const dayOf = (date) => date ? new Date(date + "T12:00:00").getDay() : null;
    שכבת נתונים — שתי מימושים עם אותו ממשק: הדגמה (localStorage) ו-Supabase
    ================================================================ */
 function makeDemoAPI(){
-  const KEY = "haverim_demo_v1";
+  const KEY = "haverim_demo_v2";
   const uid = () => Math.random().toString(36).slice(2,10);
   const now = () => new Date().toISOString();
   const seed = () => {
@@ -1965,11 +1978,12 @@ function makeDemoAPI(){
     const in2 = d.toISOString().slice(0,10);
     return {
       profiles:[
-        { id:"u_samah", full_name:"סמאח חורי", phone:"050-1234567", social_url:"https://facebook.com/", gender:"female", languages:["ar","he"], is_volunteer:false, vol_level:0, role:"user", created_at:now() },
-        { id:"u_rami", full_name:"ראמי נסאר", phone:"052-7654321", social_url:"", gender:"male", languages:["ar","he","en"], is_volunteer:false, vol_level:0, role:"user", created_at:now() },
-        { id:"u_michal", full_name:"מיכל כהן", phone:"054-1112233", social_url:"https://facebook.com/", gender:"female", languages:["he","en"], is_volunteer:true, vol_cities:["haifa"], vol_areas:"הדר, הכרמל", vol_types:["walk","transit","wait","phone","car_volunteer"], vol_days:[0,1,2,3,4], vol_parts:["morning","evening"], has_car:true, car_seats:3, recommender:"עמותת שכנים בהדר", vol_level:2, pledged_at:now(), role:"user", created_at:now() },
-        { id:"u_yoav", full_name:"יואב שמיר", phone:"053-9998877", social_url:"https://instagram.com/", gender:"male", languages:["he","ar"], is_volunteer:true, vol_cities:["jerusalem"], vol_areas:"בית הכרם, רחביה", vol_types:["walk","transit","phone"], vol_days:[0,2,4], vol_parts:["morning","noon"], has_car:false, recommender:"דנה, 050-0000000", vol_level:1, pledged_at:now(), role:"user", created_at:now() },
-        { id:"u_noa", full_name:"נועה רכזת", phone:"050-0000000", gender:"female", languages:["he","ar"], is_volunteer:false, vol_level:0, role:"coordinator", coord_cities:["haifa","jerusalem"], created_at:now() },
+        { id:"u_samah", email:"samah.k@example.com", full_name:"סמאח חורי", phone:"050-1234567", social_url:"https://facebook.com/", gender:"female", languages:["ar","he"], is_volunteer:false, vol_level:0, role:"user", created_at:now() },
+        { id:"u_rami", email:"rami.n@example.com", full_name:"ראמי נסאר", phone:"052-7654321", social_url:"", gender:"male", languages:["ar","he","en"], is_volunteer:false, vol_level:0, role:"user", created_at:now() },
+        { id:"u_michal", email:"michal.c@example.com", full_name:"מיכל כהן", phone:"054-1112233", social_url:"https://facebook.com/", gender:"female", languages:["he","en"], is_volunteer:true, vol_cities:["haifa"], vol_areas:"הדר, הכרמל", vol_types:["walk","transit","wait","phone","car_volunteer"], vol_days:[0,1,2,3,4], vol_parts:["morning","evening"], has_car:true, car_seats:3, recommender:"עמותת שכנים בהדר", vol_level:2, pledged_at:now(), role:"user", created_at:now() },
+        { id:"u_yoav", email:"yoav.s@example.com", full_name:"יואב שמיר", phone:"053-9998877", social_url:"https://instagram.com/", gender:"male", languages:["he","ar"], is_volunteer:true, vol_cities:["jerusalem"], vol_areas:"בית הכרם, רחביה", vol_types:["walk","transit","phone"], vol_days:[0,2,4], vol_parts:["morning","noon"], has_car:false, recommender:"דנה, 050-0000000", vol_level:1, pledged_at:now(), role:"user", created_at:now() },
+        { id:"u_admin", email:"admin@example.com", full_name:"דנה מנהלת", phone:"050-9999999", gender:"female", languages:["he","ar"], is_volunteer:false, vol_level:0, role:"admin", created_at:now() },
+        { id:"u_noa", email:"noa@example.com", full_name:"נועה רכזת", phone:"050-0000000", gender:"female", languages:["he","ar"], is_volunteer:false, vol_level:0, role:"coordinator", coord_cities:["haifa","jerusalem"], created_at:now() },
       ],
       requests:[
         { id:"r1", requester_id:"u_samah", types:["walk","transit"], from_city:"haifa", from_area:"ואדי ניסנאס", to_city:"חיפה", to_area:"בית החולים רמב״ם", frequency:"recurring", date:null, time:"07:15", days:[0,1,2,3,4], people:1, gender_pref:"female", languages:["ar","he"], notes:"", status:"open", created_at:now() },
@@ -1989,7 +2003,7 @@ function makeDemoAPI(){
   save();
   return {
     demo:true,
-    personas:() => [["u_samah","סמאח · מבקשת ליווי"],["u_rami","ראמי · מבקש ליווי"],["u_michal","מיכל · מלווה מאומתת"],["u_yoav","יואב · מלווה חדש"],["u_noa","נועה · רכזת"]],
+    personas:() => [["u_samah","סמאח · מבקשת ליווי"],["u_rami","ראמי · מבקש ליווי"],["u_michal","מיכל · מלווה מאומתת"],["u_yoav","יואב · מלווה חדש"],["u_noa","נועה · רכזת"],["u_admin","דנה · מנהלת"]],
     async session(){ return me && P(me) ? { id:me } : null; },
     async signIn(provider, email){ const id = "u_"+uid(); db.profiles.push({ id, email:email||"", languages:[], is_volunteer:false, vol_level:0, role:"user", created_at:now() }); save(); setMe(id); return { redirected:false }; },
     async signInAs(id){ setMe(id); },
@@ -2033,6 +2047,17 @@ function makeDemoAPI(){
     async setLevel(uid_, lvl){ const p = P(uid_); if (p){ p.vol_level = lvl; save(); } },
     async proposeMatch(reqId, volId){ db.matches.push({ id:"m_"+uid(), request_id:reqId, volunteer_id:volId, status:"proposed", proposed_by:me, created_at:now() }); save(); },
     async resolveReport(id){ const r = db.reports.find(x=>x.id===id); if (r){ r.handled = true; save(); } },
+    adminUpdateRequest(id, patch){ const r = R(id); if (r){ Object.assign(r, patch); save(); } },
+    adminDeleteRequest(id){ db.requests = db.requests.filter(r=>r.id!==id); db.matches = db.matches.filter(m=>m.request_id!==id); save(); },
+    adminUpdateProfile(id, patch){ const p = P(id); if (!p) return; const c = { ...patch }; delete c.id; delete c.email; if (P(me)?.role !== "admin"){ delete c.role; delete c.coord_cities; } Object.assign(p, c); save(); },
+    adminCompleteMatch(id){ const m = M(id); if (!m) return; const r = R(m.request_id); m.status = "completed"; m.arrived_at = m.arrived_at || now(); if (r) r.status = "done"; save(); },
+    adminCancelMatch(id){ const m = M(id); if (!m) return; const r = R(m.request_id); m.status = "cancelled"; if (r && r.status === "matched") r.status = "open"; save(); },
+    adminSetRequestStatus(id, s){ const r = R(id); if (!r) return; r.status = s;
+      if (s === "done" || s === "cancelled") db.matches.forEach(m => { if (m.request_id !== id) return;
+        if (["proposed","volunteer_accepted"].includes(m.status)) m.status = "cancelled";
+        else if (m.status === "confirmed") { m.status = s === "done" ? "completed" : "cancelled"; if (s === "done") m.arrived_at = m.arrived_at || now(); } });
+      save(); },
+    adminDeleteUser(id){ if (P(me)?.role !== "admin" || id === me) return; db.requests.filter(r=>r.requester_id===id).forEach(r=>{ db.matches = db.matches.filter(m=>m.request_id!==r.id); }); db.requests = db.requests.filter(r=>r.requester_id!==id); db.matches = db.matches.filter(m=>m.volunteer_id!==id); db.profiles = db.profiles.filter(p=>p.id!==id); save(); },
   };
 }
 
@@ -2089,6 +2114,16 @@ async function makeSupabaseAPI(){
     async setLevel(uid_, lvl){ ok(await sb.from("profiles").update({ vol_level:lvl }).eq("id", uid_)); },
     async proposeMatch(reqId, volId){ ok(await sb.from("matches").insert({ request_id:reqId, volunteer_id:volId, proposed_by:user.id })); },
     async resolveReport(id){ ok(await sb.from("reports").update({ handled:true }).eq("id", id)); },
+    async adminUpdateRequest(id, patch){ const c = { ...patch }; delete c.id; delete c.requester_id; delete c.created_at; ok(await sb.from("requests").update(c).eq("id", id)); },
+    async adminDeleteRequest(id){ ok(await sb.from("requests").delete().eq("id", id)); },
+    async adminUpdateProfile(id, patch){ const c = { ...patch }; delete c.id; delete c.email; delete c.created_at; if (PROFILE?.role !== "admin"){ delete c.role; delete c.coord_cities; } ok(await sb.from("profiles").update(c).eq("id", id)); },
+    async adminCompleteMatch(id){ const ts = new Date().toISOString(); const m = ok(await sb.from("matches").update({ status:"completed", arrived_at:ts, updated_at:ts }).eq("id", id).select().single()); ok(await sb.from("requests").update({ status:"done" }).eq("id", m.request_id)); },
+    async adminCancelMatch(id){ const m = ok(await sb.from("matches").update({ status:"cancelled", updated_at:new Date().toISOString() }).eq("id", id).select().single()); ok(await sb.from("requests").update({ status:"open" }).eq("id", m.request_id).eq("status", "matched")); },
+    async adminSetRequestStatus(id, s){ ok(await sb.from("requests").update({ status:s }).eq("id", id));
+      if (s === "done" || s === "cancelled"){ const ts = new Date().toISOString();
+        ok(await sb.from("matches").update({ status:"cancelled", updated_at:ts }).eq("request_id", id).in("status", ["proposed","volunteer_accepted"]));
+        ok(await sb.from("matches").update(s === "done" ? { status:"completed", arrived_at:ts, updated_at:ts } : { status:"cancelled", updated_at:ts }).eq("request_id", id).eq("status", "confirmed")); } },
+    async adminDeleteUser(id){ ok(await sb.rpc("admin_delete_user", { p_user:id })); },
   };
 }
 
@@ -2496,11 +2531,13 @@ async function viewAdmin(){
   const openReqs = d.requests.filter(r => r.status==="open" && mine(r.from_city));
   const active = d.matches.filter(m => ["proposed","volunteer_accepted","confirmed"].includes(m.status) && mine(R(m.request_id).from_city));
   const reports = d.reports.filter(r => !r.handled);
+  const history = d.requests.filter(r => ["done","cancelled"].includes(r.status) && mine(r.from_city));
   const isOverdue = (m) => { const r = R(m.request_id); if (m.status!=="confirmed" || r.frequency!=="once" || m.arrived_at || !r.date) return false; return new Date(`${r.date}T${(r.time||"00:00").slice(0,5)}:00`).getTime() + 2*3600e3 < Date.now(); };
 
-  const tabs = [["open",openReqs.length],["verify",pendingVols.length],["active",active.filter(isOverdue).length],["reports",reports.length],["vols",0],["people",0]];
-  const volLine = (v, extra="") => `<div><b>${personLink(v)}</b> <span class="small ltr">${esc(v.phone||"")}</span>${(v.social_url||"").trim()?` · <span class="small">${socialA(v.social_url)}</span>`:""}
-     <div class="small muted">${(v.vol_cities||[]).map(cityName).join(", ")}${v.vol_areas?" · "+esc(v.vol_areas):""} · ${t(v.gender||"other")} · ${(v.languages||[]).map(l=>t("l_"+l)).join(", ")}</div>
+  const tabs = [["open",openReqs.length],["verify",pendingVols.length],["active",active.filter(isOverdue).length],["history",0],["reports",reports.length],["vols",0],["people",0]];
+  const volLine = (v, extra="") => `<div><b>${personLink(v)}</b> ${phoneB(v.phone)}
+     <div class="small" style="margin:2px 0">${contactLine(v)}</div>
+     <div class="small muted">${(v.vol_cities||[]).map(c=>esc(cityName(c))).join(", ")}${v.vol_areas?" · "+esc(v.vol_areas):""} · ${t(v.gender||"other")} · ${(v.languages||[]).map(l=>t("l_"+l)).join(", ")}</div>
      <div class="small">${typesText(v.vol_types)}</div>${extra}</div>`;
 
   let body = "";
@@ -2510,16 +2547,12 @@ async function viewAdmin(){
       const sent = d.matches.filter(m => m.request_id===r.id && ["proposed","volunteer_accepted"].includes(m.status));
       const sug = suggestFor(r, d.profiles, d.matches.filter(m=>!["declined","cancelled"].includes(m.status)));
       return `<div class="card">
-        <div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge amber">${t("st_open")}</span></div>
+        <div class="row" style="justify-content:space-between"><b>${reqLink(r)}</b><span class="badge amber">${t("st_open")}</span></div>
         <div class="small muted">${whenText(r)} · ${typesText(r.types)}</div>
-        <div class="who req"><span class="rtag req">${t("isReq")}</span>
-        <dl class="kv"><dt>${t("requester")}</dt><dd>${personLink(q)} <span class="ltr">${esc(q.phone||"")}</span>${(q.social_url||"").trim()?` · ${socialA(q.social_url)}`:""}</dd>
-        <dt>${t("genderPref")}</dt><dd>${t(r.gender_pref||"any")}</dd><dt>${t("passengers")}</dt><dd>${esc(r.people||1)}</dd>
-        ${(r.languages||[]).length?`<dt>${t("languages")}</dt><dd>${r.languages.map(l=>t("l_"+l)).join(", ")}</dd>`:""}
-        ${r.notes?`<dt>${t("notes")}</dt><dd>${esc(r.notes)}</dd>`:""}</dl></div>
+        ${whoBox("req", t("isReq"), q, reqDetails(r))}
         ${sent.length?`<div class="small"><b>${t("proposedTo")}:</b> ${sent.map(m=>`${personLink(P(m.volunteer_id))} (${t("ms_"+m.status)})`).join(", ")}</div>`:""}
         <div class="sugg"><span class="rtag vol">${t("suggested")}</span>
-          ${sug.length ? sug.slice(0,6).map(s => `<div class="item who vol">${volLine(s.v, `<div class="small">${s.v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:`<span class="badge amber">${t("phoneOnly")}</span>`} ${s.types.map(tp=>TYPE_ICON[tp]).join(" ")}</div>`)}
+          ${sug.length ? sug.slice(0,6).map(s => `<div class="item who vol">${volLine(s.v, `<div class="small">${levelBadge(s.v)} ${s.types.map(tp=>TYPE_ICON[tp]).join(" ")}</div>`)}
              <button class="btn primary small" data-act="propose" data-r="${r.id}" data-v="${s.v.id}">${t("propose")}</button></div>`).join("") : `<p class="small muted">${t("noSuggest")}</p>`}
         </div></div>`;
     }).join("");
@@ -2530,15 +2563,25 @@ async function viewAdmin(){
   } else if (adminTab === "active"){
     body = active.sort((a,b)=>isOverdue(b)-isOverdue(a)).map(m => { const r = R(m.request_id); const v = P(m.volunteer_id); const q = P(r.requester_id);
       return `<div class="card" ${isOverdue(m)?'style="border-color:#f1c3bf;background:#fffafa"':""}>
-        <div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge ${m.status==="confirmed"?"green":"amber"}">${t("ms_"+m.status)}</span></div>
+        <div class="row" style="justify-content:space-between"><b>${reqLink(r)}</b><span class="badge ${m.status==="confirmed"?"green":"amber"}">${t("ms_"+m.status)}</span></div>
         <div class="small muted">${whenText(r)}</div>
         ${isOverdue(m)?`<div class="notice err small">${icon("alert")} ${t("overdue")}</div>`:""}
-        <div class="who req"><span class="rtag req">${t("requester")}</span> <b>${personLink(q)}</b> <span class="ltr">${esc(q.phone||"")}</span>${(q.social_url||"").trim()?` · ${socialA(q.social_url)}`:""}</div>
-        <div class="who vol"><span class="rtag vol">${t("escort")}</span> <b>${personLink(v)}</b> <span class="ltr">${esc(v.phone||"")}</span>${(v.social_url||"").trim()?` · ${socialA(v.social_url)}`:""}</div></div>`; }).join("");
+        ${whoBox("req", t("requester"), q)}
+        ${whoBox("vol", t("escort"), v)}
+        ${matchActions(m)}</div>`; }).join("");
+  } else if (adminTab === "history"){
+    body = history.map(r => { const q = P(r.requester_id);
+      const m = d.matches.find(x => x.request_id===r.id && x.status==="completed") || d.matches.find(x => x.request_id===r.id && x.arrived_at);
+      return `<div class="card">
+        <div class="row" style="justify-content:space-between"><b>${reqLink(r)}</b><span class="badge ${r.status==="done"?"green":""}">${t("st_"+r.status)}</span></div>
+        <div class="small muted">${whenText(r)} · ${typesText(r.types)}${m&&m.arrived_at?` · ${t("a_arrived")}: ${fmtDate(m.arrived_at)}`:""}</div>
+        ${whoBox("req", t("requester"), q)}
+        ${m ? whoBox("vol", t("escort"), P(m.volunteer_id)) : ""}
+        <div class="row" style="margin-top:8px"><button class="btn ghost small" data-act="a-req-status" data-id="${r.id}" data-s="open">${t("a_reopen")}</button></div></div>`; }).join("") || `<div class="card empty">${t("a_noHistory")}</div>`;
   } else if (adminTab === "reports"){
     body = reports.map(rep => { const m = d.matches.find(x=>x.id===rep.match_id)||{}; const r = R(m.request_id);
       return `<div class="card"><div class="small muted">${new Date(rep.created_at).toLocaleString("he-IL")} · ${personLink(P(rep.reporter_id))}</div>
-        <p style="margin:8px 0">${esc(rep.text)}</p>${r.id?`<div class="small muted">${routeText(r)}</div><div class="small" style="margin-top:4px"><span class="rtag req">${t("requester")}</span> ${personLink(P(r.requester_id))} &nbsp; <span class="rtag vol">${t("escort")}</span> ${personLink(P(m.volunteer_id))}</div>`:""}
+        <p style="margin:8px 0">${esc(rep.text)}</p>${r.id?`<div class="small">${reqLink(r)}</div><div class="small" style="margin-top:4px"><span class="rtag req">${t("requester")}</span> ${personLink(P(r.requester_id))} &nbsp; <span class="rtag vol">${t("escort")}</span> ${personLink(P(m.volunteer_id))}</div>`:""}
         <button class="btn ghost small" data-act="resolve" data-id="${rep.id}">${t("handled")}</button></div>`; }).join("");
   } else if (adminTab === "people"){
     const reqCities = (id) => d.requests.filter(r=>r.requester_id===id).map(r=>r.from_city);
@@ -2546,32 +2589,106 @@ async function viewAdmin(){
       .sort((a,b) => (a.full_name||"").localeCompare(b.full_name||"", "he"));
     body = `<input type="search" data-people-search placeholder="${t("searchPeople")}" style="margin-bottom:12px">` +
       people.map(p => { const cities = [...new Set([...(p.vol_cities||[]), ...reqCities(p.id)])].map(c=>cityName(c));
-        return `<div class="card ${p.is_volunteer?"volc":"reqc"}" data-hay="${esc([p.full_name, p.phone, ...cities].join(" ").toLowerCase())}" style="padding:12px 16px">
-        <div class="row" style="justify-content:space-between;gap:8px"><div><b>${personLink(p)}</b> <span class="small ltr">${esc(p.phone||"")}</span>${(p.social_url||"").trim()?` · <span class="small">${socialA(p.social_url)}</span>`:""}
+        return `<div class="card ${p.is_volunteer?"volc":"reqc"}" data-hay="${esc([p.full_name, p.phone, p.email, ...cities].join(" ").toLowerCase())}" style="padding:12px 16px">
+        <div class="row" style="justify-content:space-between;gap:8px"><div><b>${personLink(p)}</b> ${phoneB(p.phone)}
+        <div class="small" style="margin:2px 0">${contactLine(p)}</div>
         <div class="small muted">${esc(cities.join(", "))}</div></div>
         <div>${p.is_volunteer?`<span class="rtag vol">${t("isVol")}</span> ${levelBadge(p)}`:""}${d.requests.some(r=>r.requester_id===p.id)?` <span class="rtag req">${t("isReq")}</span>`:""}</div></div></div>`; }).join("");
   } else if (adminTab === "vols"){
     body = allVols.map(v => `<div class="card volc"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">${volLine(v)}
-      <div>${v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:v.vol_level===1?`<span class="badge amber">${t("phoneOnly")}</span>`:`<span class="badge red">${t("block")}</span>`}
+      <div>${levelBadge(v)}
       <div class="row" style="margin-top:6px">${v.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${v.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${v.id}" data-l="-1">${t("block")}</button>`}</div></div></div></div>`).join("");
   }
   return `<h1>${t("adminTitle")}</h1>
     <p class="small muted">${icon("pin")} ${myCities ? myCities.map(cityName).join(", ") : t("allCities")} · <a href="#guide">${t("nav_guide")}</a></p>
-    <div class="tabs">${tabs.map(([k,n]) => `<button class="${adminTab===k?"on":""}" data-act="tab" data-t="${k}">${t("tab_"+k)}${n?`<span class="count">${n}</span>`:""}</button>`).join("")}</div>
+    <div class="tabs">${tabs.map(([k,n]) => `<button class="${adminTab===k?"on":""}" data-act="tab" data-t="${k}">${t(k==="history"?"a_tab_history":"tab_"+k)}${n?`<span class="count">${n}</span>`:""}</button>`).join("")}</div>
     ${body || `<div class="card empty">${t("noItems")}</div>`}`;
 }
 
-/* כרטיס משתמש מלא, לרכזים בלבד */
+/* כרטיס משתמש מלא ופרטי בקשה, לרכזים בלבד */
+const isCoordUser = () => PROFILE && ["coordinator","admin"].includes(PROFILE.role);
+const isAdminUser = () => PROFILE && PROFILE.role === "admin";
 const personHref = (id) => `#person?id=${encodeURIComponent(id||"")}`;
-const personLink = (p) => p && p.id ? `<a href="${personHref(p.id)}">${esc(p.full_name||"—")}</a>` : esc((p&&p.full_name)||"—");
+const personLink = (p) => p && p.id ? `<bdi><a href="${personHref(p.id)}">${esc(p.full_name||"—")}</a></bdi>` : `<bdi>${esc((p&&p.full_name)||"—")}</bdi>`;
+const reqLink = (r) => r && r.id ? `<a href="#req?id=${encodeURIComponent(r.id)}">${routeText(r)}</a>` : "—";
 const socialA = (url, label) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener" title="${esc(safeUrl(url))}">${label||t("viewProfile")} ↗</a>` : (String(url||"").trim() ? `<span class="soc-txt" dir="auto">${esc(String(url).trim())}</span>` : "");
 const telDigits = (ph) => String(ph||"").replace(/[^\d+]/g,"");
 const waHref = (ph) => { let d = telDigits(ph).replace(/^\+/,""); if (d.startsWith("0")) d = "972" + d.slice(1); return d ? `https://wa.me/${d}` : ""; };
+const phoneB = (ph) => ph ? `<bdi class="ltr">${esc(ph)}</bdi>` : "";
+const contactLine = (p) => [
+  p.phone ? `<a href="tel:${esc(telDigits(p.phone))}">${t("a_call")}</a> · <a href="${esc(waHref(p.phone))}" target="_blank" rel="noopener">${t("whatsapp")}</a>` : "",
+  p.email ? `<a href="mailto:${esc(p.email)}"><bdi class="ltr">${esc(p.email)}</bdi></a>` : "",
+  (p.social_url||"").trim() ? socialA(p.social_url) : "",
+].filter(Boolean).join(" · ");
+const whoBox = (kind, label, p, extra="") => `<div class="who ${kind}"><span class="rtag ${kind}">${label}</span> <b>${personLink(p)}</b> ${phoneB((p||{}).phone)}<div class="small" style="margin-top:4px">${contactLine(p||{})}</div>${extra}</div>`;
+const reqDetails = (r) => `<dl class="kv">
+  <dt>${t("genderPref")}</dt><dd>${t(r.gender_pref||"any")}</dd><dt>${t("passengers")}</dt><dd>${esc(r.people||1)}</dd>
+  ${(r.languages||[]).length?`<dt>${t("languages")}</dt><dd>${r.languages.map(l=>t("l_"+l)).join(", ")}</dd>`:""}
+  ${r.notes?`<dt>${t("notes")}</dt><dd dir="auto">${esc(r.notes)}</dd>`:""}</dl>`;
+const matchActions = (m) => {
+  const b = [];
+  if (m.status === "confirmed") b.push(`<button class="btn green small" data-act="a-complete" data-id="${m.id}">${t("a_complete")}</button>`);
+  if (["proposed","volunteer_accepted","confirmed"].includes(m.status)) b.push(`<button class="btn ghost small" data-act="a-cancel-match" data-id="${m.id}">${t("a_cancelMatch")}</button>`);
+  return b.length ? `<div class="row" style="margin-top:8px">${b.join("")}</div>` : "";
+};
 const levelBadge = (v) => v.vol_level>=2?`<span class="badge green">✓ ${t("verified")}</span>`:v.vol_level===1?`<span class="badge amber">${t("phoneOnly")}</span>`:v.vol_level===-1?`<span class="badge red">${t("block")}</span>`:"";
 const fmtDate = (s) => s ? new Date(s).toLocaleDateString(LANG==="ar"?"ar":"he-IL") : "—";
+const citiesText = (arr) => (arr||[]).map(c=>cityName(c)).join(", ");
+const splitCities = (s) => String(s||"").split(/[,،;\n]/).map(x=>x.trim()).filter(Boolean).map(cityKey);
+
+async function viewReq(){
+  if (!isCoordUser()) return `<div class="card empty">${t("noAccess")}</div>`;
+  const id = route().q.get("id");
+  const d = await API.adminData();
+  const r = d.requests.find(x => x.id === id);
+  const back = `<p class="small"><a href="#admin">→ ${t("backAdmin")}</a></p>`;
+  if (!r) return back + `<div class="card empty">${t("a_reqNotFound")}</div>`;
+  const P = (x) => d.profiles.find(y=>y.id===x) || {};
+  const q = P(r.requester_id);
+  const ms = d.matches.filter(m => m.request_id === r.id);
+  const confirmed = ms.find(m => m.status === "confirmed");
+  const live = ["open","matched"].includes(r.status);
+  const actions = [
+    live && confirmed ? `<button class="btn green small" data-act="a-complete" data-id="${confirmed.id}">${t("a_complete")}</button>` : "",
+    live && !confirmed ? `<button class="btn green small" data-act="a-req-status" data-id="${r.id}" data-s="done">${t("a_reqDone")}</button>` : "",
+    live ? `<button class="btn ghost small" data-act="a-req-status" data-id="${r.id}" data-s="cancelled">${t("a_reqCancel")}</button>` : `<button class="btn ghost small" data-act="a-req-status" data-id="${r.id}" data-s="open">${t("a_reopen")}</button>`,
+    `<button class="btn danger small" data-act="a-req-delete" data-id="${r.id}">${t("a_delReq")}</button>`,
+  ].filter(Boolean).join("");
+  return back + `<div class="page-head"><div class="ic">${icon("pin")}</div><h1 style="font-size:26px">${routeText(r)}</h1></div>
+  <div class="row" style="gap:6px;margin:-6px 0 6px"><span class="badge ${r.status==="done"?"green":r.status==="open"?"amber":""}">${t("st_"+r.status)}</span></div>
+  <div class="small muted">${whenText(r)} · ${typesText(r.types)} · ${t("a_created")}: ${fmtDate(r.created_at)}</div>
+  ${whoBox("req", t("isReq"), q, reqDetails(r))}
+  <div class="card"><h3>${t("a_matchesT")}</h3>
+    ${ms.length ? ms.map(m => whoBox("vol", t("escort"), P(m.volunteer_id), `<div class="small" style="margin-top:6px"><span class="badge">${t("ms_"+m.status)}</span>${m.arrived_at?` · ${t("a_arrived")}: ${fmtDate(m.arrived_at)}`:""}</div>${matchActions(m)}`)).join("") : `<p class="small muted">${t("a_noMatches")}</p>`}
+  </div>
+  <div class="card"><h3>${t("a_actionsT")}</h3><div class="row">${actions}</div></div>
+  <details class="card"><summary><b>${t("a_editReq")}</b></summary>
+  <form data-form="admin-req" data-id="${r.id}" novalidate style="margin-top:12px">
+    ${field(t("typesTitle"), chips("types", TYPES, typeLabel, r.types||[]))}
+    <div class="grid2">
+      ${field(t("fromCity"), `<input type="text" name="from_city" autocomplete="off" value="${esc(cityName(r.from_city))}">`)}
+      ${field(t("fromArea"), `<input type="text" name="from_area" value="${esc(r.from_area)}">`)}
+      ${field(t("toCity"), `<input type="text" name="to_city" autocomplete="off" value="${esc(r.to_city)}">`)}
+      ${field(t("toArea"), `<input type="text" name="to_area" value="${esc(r.to_area)}">`)}
+    </div>
+    ${field(t("a_freq"), radios("frequency", ["once","recurring"], v=>t(v), r.frequency))}
+    <div class="grid2">
+      ${field(t("a_date"), `<input type="date" name="date" class="ltr" value="${esc(r.date||"")}">`)}
+      ${field(t("time"), `<input type="time" name="time" value="${esc((r.time||"").slice(0,5))}">`)}
+    </div>
+    ${field(t("days"), chips("days", [0,1,2,3,4,5,6].map(String), x=>DAYS[LANG][x], (r.days||[]).map(String)))}
+    <div class="grid2">
+      ${field(t("people"), `<input type="number" name="people" min="0" max="20" value="${esc(r.people??0)}">`)}
+      ${field(t("genderPref"), `<select name="gender_pref">${["any","female","male"].map(g=>`<option value="${g}" ${r.gender_pref===g?"selected":""}>${t(g)}</option>`).join("")}</select>`)}
+    </div>
+    ${field(t("languages"), chips("languages", LANGS, v=>t("l_"+v), r.languages||[]))}
+    ${field(t("notes"), `<textarea name="notes" dir="auto">${esc(r.notes)}</textarea>`)}
+    <button class="btn primary" type="submit">${t("a_save")}</button>
+  </form></details>`;
+}
 
 async function viewPerson(){
-  if (!PROFILE || !["coordinator","admin"].includes(PROFILE.role)) return `<div class="card empty">${t("noAccess")}</div>`;
+  if (!isCoordUser()) return `<div class="card empty">${t("noAccess")}</div>`;
   const id = route().q.get("id");
   const d = await API.adminData();
   const p = d.profiles.find(x => x.id === id);
@@ -2585,25 +2702,33 @@ async function viewPerson(){
   const repBy = d.reports.filter(r => r.reporter_id === p.id);
   const repAbout = d.reports.filter(r => r.match_id && myMatchIds.has(r.match_id) && r.reporter_id !== p.id);
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
-  const ph = p.phone ? `<span class="ltr">${esc(p.phone)}</span> · <a href="tel:${esc(telDigits(p.phone))}">${t("phone")}</a> · <a href="${esc(waHref(p.phone))}" target="_blank" rel="noopener">${t("whatsapp")}</a>` : "—";
+  const ph = p.phone ? `${phoneB(p.phone)} · <a href="tel:${esc(telDigits(p.phone))}">${t("a_call")}</a> · <a href="${esc(waHref(p.phone))}" target="_blank" rel="noopener">${t("whatsapp")}</a>` : "—";
   const rawSoc = String(p.social_url||"").trim();
   const social = safeUrl(rawSoc)
     ? `<a class="btn secondary small" href="${esc(safeUrl(rawSoc))}" target="_blank" rel="noopener">${t("socialLink")} ↗</a><div class="small muted ltr" style="margin-top:4px;word-break:break-all">${esc(rawSoc)}</div>`
     : rawSoc ? `<div class="soc-box" dir="auto">${esc(rawSoc)}</div><div class="small muted" style="margin-top:4px">${t("socialIsText")}</div>`
     : `<span class="muted">${t("noSocial")}</span>`;
   const reportCard = (rep) => { const m = d.matches.find(x=>x.id===rep.match_id)||{}; const r = R(m.request_id);
-    return `<div class="item"><div class="small muted">${new Date(rep.created_at).toLocaleString("he-IL")} · ${personLink(P(rep.reporter_id))}${rep.handled?" · ✓":""}</div><div>${esc(rep.text)}</div>${r.id?`<div class="small muted">${routeText(r)}</div>`:""}</div>`; };
-  const actions = p.is_volunteer ? `<div class="row" style="margin-top:10px">
-      ${p.vol_level===1?`<button class="btn green small" data-act="level" data-id="${p.id}" data-l="2">✓ ${t("verify")}</button>`:""}
-      ${p.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${p.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${p.id}" data-l="-1">${t("block")}</button>`}</div>` : "";
-  return back + `<div class="page-head"><div class="ic">${icon("people")}</div><h1>${esc(p.full_name||"—")}</h1></div>
+    return `<div class="item"><div class="small muted">${new Date(rep.created_at).toLocaleString("he-IL")} · ${personLink(P(rep.reporter_id))}${rep.handled?" · ✓":""}</div><div dir="auto">${esc(rep.text)}</div>${r.id?`<div class="small">${reqLink(r)}</div>`:""}</div>`; };
+  const actions = [
+    p.is_volunteer && p.vol_level===1 ? `<button class="btn green small" data-act="level" data-id="${p.id}" data-l="2">✓ ${t("verify")}</button>` : "",
+    p.is_volunteer ? (p.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${p.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${p.id}" data-l="-1">${t("block")}</button>`) : "",
+    p.is_volunteer ? `<button class="btn ghost small" data-act="a-unvol" data-id="${p.id}">${t("a_unvol")}</button>` : "",
+    isAdminUser() && p.id !== PROFILE.id ? `<button class="btn danger small" data-act="a-del-user" data-id="${p.id}">${t("a_delUser")}</button>` : "",
+  ].filter(Boolean).join("");
+  const roleSel = isAdminUser() ? `<div class="grid2">
+      ${field(t("roleT"), `<select name="role">${["user","coordinator","admin"].map(r=>`<option value="${r}" ${p.role===r?"selected":""}>${t(r==="user"?"a_role_user":"role_"+r)}</option>`).join("")}</select>`)}
+      ${field(t("a_coordCities"), `<input type="text" name="coord_cities" value="${esc(citiesText(p.coord_cities))}">`)}
+    </div>` : `<p class="hint">${t("a_adminOnly")}</p>`;
+  return back + `<div class="page-head"><div class="ic">${icon("people")}</div><h1><bdi>${esc(p.full_name||"—")}</bdi></h1></div>
   <div class="row" style="gap:6px;margin:-6px 0 12px">${p.is_volunteer?`<span class="rtag vol">${t("isVol")}</span> ${levelBadge(p)}`:""}${reqs.length?` <span class="rtag req">${t("isReq")}</span>`:""}${["coordinator","admin"].includes(p.role)?` <span class="badge green">${t("role_"+p.role)}</span>`:""}</div>
   <div class="card"><h3>${t("socialLink")}</h3>${social}
     <dl class="kv" style="margin-top:12px">
       ${row(t("phone"), ph)}
+      ${row(t("a_email"), p.email ? `<a href="mailto:${esc(p.email)}"><bdi class="ltr">${esc(p.email)}</bdi></a>` : "")}
       ${row(t("gender"), p.gender ? t(p.gender) : "")}
       ${row(t("languages"), (p.languages||[]).map(l=>t("l_"+l)).join(", "))}
-      ${row(t("recommendedBy"), p.recommender ? esc(p.recommender) : "")}
+      ${row(t("recommendedBy"), p.recommender ? `<span dir="auto">${esc(p.recommender)}</span>` : "")}
       ${row(t("joinedT"), fmtDate(p.created_at))}
     </dl></div>
   ${p.is_volunteer ? `<div class="card volc"><h3>${t("volStatus")} ${levelBadge(p)}</h3>
@@ -2615,17 +2740,43 @@ async function viewPerson(){
       ${row(t("partsT"), (p.vol_parts||[]).map(x=>t("p_"+x)).join(", "))}
       ${row(t("carT"), p.has_car ? t("seatsN").replace("{n}", esc(p.car_seats||1)) : t("noCar"))}
       ${row(t("pledged"), p.pledged_at ? fmtDate(p.pledged_at) : "")}
-    </dl>${actions}</div>` : ""}
+    </dl></div>` : ""}
+  ${actions ? `<div class="card"><h3>${t("a_actionsT")}</h3><div class="row">${actions}</div></div>` : ""}
   ${reqs.length ? `<div class="card reqc"><h3>${t("asRequester")} (${reqs.length})</h3>${reqs.map(r => { const ms = d.matches.filter(m=>m.request_id===r.id && !["declined","cancelled"].includes(m.status));
-      return `<div class="item"><div class="row" style="justify-content:space-between"><b>${routeText(r)}</b><span class="badge">${t("st_"+r.status)}</span></div>
+      return `<div class="item"><div class="row" style="justify-content:space-between"><b>${reqLink(r)}</b><span class="badge">${t("st_"+r.status)}</span></div>
       <div class="small muted">${whenText(r)} · ${typesText(r.types)}</div>
-      ${r.notes?`<div class="small">${esc(r.notes)}</div>`:""}
+      ${r.notes?`<div class="small" dir="auto">${esc(r.notes)}</div>`:""}
       ${ms.length?`<div class="small">${t("escort")}: ${ms.map(m=>`${personLink(P(m.volunteer_id))} (${t("ms_"+m.status)})`).join(", ")}</div>`:""}</div>`; }).join("")}</div>` : ""}
   ${vm.length ? `<div class="card volc"><h3>${t("asVolunteer")} (${vm.length})</h3>${vm.map(m => { const r = R(m.request_id);
-      return `<div class="item"><div class="row" style="justify-content:space-between"><b>${r.id?routeText(r):"—"}</b><span class="badge">${t("ms_"+m.status)}</span></div>
+      return `<div class="item"><div class="row" style="justify-content:space-between"><b>${reqLink(r)}</b><span class="badge">${t("ms_"+m.status)}</span></div>
       <div class="small muted">${r.id?whenText(r):""} · ${t("requester")}: ${personLink(P(r.requester_id))}</div></div>`; }).join("")}</div>` : ""}
   ${repAbout.length ? `<div class="card" style="border-color:#f1c3bf"><h3>${t("reportsAbout")} (${repAbout.length})</h3>${repAbout.map(reportCard).join("")}</div>` : ""}
-  ${repBy.length ? `<div class="card"><h3>${t("reportsBy")} (${repBy.length})</h3>${repBy.map(reportCard).join("")}</div>` : ""}`;
+  ${repBy.length ? `<div class="card"><h3>${t("reportsBy")} (${repBy.length})</h3>${repBy.map(reportCard).join("")}</div>` : ""}
+  <details class="card"><summary><b>${t("a_editPerson")}</b></summary>
+  <form data-form="admin-person" data-id="${p.id}" novalidate style="margin-top:12px">
+    <div class="grid2">
+      ${field(t("fullName"), `<input type="text" name="full_name" dir="auto" value="${esc(p.full_name)}">`)}
+      ${field(t("phone"), `<input type="tel" name="phone" class="ltr" value="${esc(p.phone)}">`)}
+    </div>
+    ${field(t("social"), `<input type="text" name="social_url" dir="auto" maxlength="300" value="${esc(p.social_url)}">`)}
+    <div class="grid2">
+      ${field(t("gender"), `<select name="gender"><option value=""></option>${["female","male","other"].map(g=>`<option value="${g}" ${p.gender===g?"selected":""}>${t(g)}</option>`).join("")}</select>`)}
+      ${field(t("recommender"), `<input type="text" name="recommender" dir="auto" value="${esc(p.recommender)}">`)}
+    </div>
+    ${field(t("languages"), chips("languages", LANGS, v=>t("l_"+v), p.languages||[]))}
+    <label class="check"><input type="checkbox" name="is_volunteer" ${p.is_volunteer?"checked":""}> <b>${t("a_isVol")}</b></label>
+    ${field(t("a_volCities"), `<input type="text" name="vol_cities" value="${esc(citiesText(p.vol_cities))}">`)}
+    ${field(t("areasT"), `<input type="text" name="vol_areas" value="${esc(p.vol_areas)}">`)}
+    ${field(t("typesTitle"), chips("vol_types", TYPES, typeLabel, p.vol_types||[]))}
+    ${field(t("daysT"), chips("vol_days", [0,1,2,3,4,5,6].map(String), x=>DAYS[LANG][x], (p.vol_days||[]).map(String)))}
+    ${field(t("partsT"), chips("vol_parts", PARTS, v=>t("p_"+v), p.vol_parts||[]))}
+    <div class="grid2">
+      <label class="check"><input type="checkbox" name="has_car" ${p.has_car?"checked":""}> <span>🚗 ${t("hasCar")}</span></label>
+      ${field(t("seats"), `<input type="number" name="car_seats" min="0" max="10" value="${esc(p.car_seats??"")}">`)}
+    </div>
+    ${roleSel}
+    <button class="btn primary" type="submit">${t("a_save")}</button>
+  </form></details>`;
 }
 
 function viewGuide(){
@@ -2702,6 +2853,7 @@ async function render(){
     else if (path === "me") content = (await needLogin("me")) ? "" : await viewMe();
     else if (path === "admin") content = (await needLogin("admin")) ? "" : await viewAdmin();
     else if (path === "person") content = (await needLogin("admin")) ? "" : await viewPerson();
+    else if (path === "req") content = (await needLogin("admin")) ? "" : await viewReq();
     else if (path === "safety") content = viewSafety();
     else if (path === "about") content = viewAbout();
     else if (path === "privacy") content = viewPrivacy();
@@ -2709,7 +2861,7 @@ async function render(){
     else if (path === "guide") content = (await needLogin("guide")) ? "" : viewGuide();
     else content = await viewHome();
   } catch(e){ console.error(e); content = `<div class="notice err">${t("error")}</div>`; }
-  const isHome = path === "" || !["login","request","volunteer","thanks-need","thanks-give","me","admin","safety","about","privacy","guide","terms","person"].includes(path);
+  const isHome = path === "" || !["login","request","volunteer","thanks-need","thanks-give","me","admin","safety","about","privacy","guide","terms","person","req"].includes(path);
   app.innerHTML = header() + (isHome ? `<main class="home">${content}</main>` : `<main><div class="wrap">${content}</div></main>`) + footer();
   bindForms();
 }
@@ -2892,6 +3044,44 @@ function bindForms(){
       } catch(err){ showError(err); btn.disabled = false; }
     });
   }
+  const areq = document.querySelector('form[data-form="admin-req"]');
+  if (areq){
+    areq.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { o, arr } = formVals(areq); const btn = areq.querySelector('button[type="submit"]'); btn.disabled = true;
+      try {
+        await API.adminUpdateRequest(areq.dataset.id, {
+          types:arr("types"), from_city:cityKey(o.from_city||""), from_area:(o.from_area||"").trim(), to_city:(o.to_city||"").trim(), to_area:(o.to_area||"").trim(),
+          frequency:o.frequency||"once", date:o.date||null, time:o.time||null, days:arr("days").map(Number),
+          people:Math.max(0, parseInt(o.people||"0",10)||0), gender_pref:o.gender_pref||"any", languages:arr("languages"), notes:(o.notes||"").trim(),
+        });
+        toast("✓"); await render();
+      } catch(err){ showError(err); btn.disabled = false; }
+    });
+  }
+  const aper = document.querySelector('form[data-form="admin-person"]');
+  if (aper){
+    aper.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { o, arr } = formVals(aper); const btn = aper.querySelector('button[type="submit"]'); btn.disabled = true;
+      try {
+        const d = await API.adminData(); const old = d.profiles.find(x => x.id === aper.dataset.id) || {};
+        const isVol = !!o.is_volunteer;
+        const patch = {
+          full_name:(o.full_name||"").trim(), phone:(o.phone||"").trim(), social_url:(o.social_url||"").trim(), gender:o.gender||null,
+          recommender:(o.recommender||"").trim(), languages:arr("languages"), is_volunteer:isVol,
+          vol_cities:splitCities(o.vol_cities), vol_areas:(o.vol_areas||"").trim(), vol_types:arr("vol_types"),
+          vol_days:arr("vol_days").map(Number), vol_parts:arr("vol_parts"), has_car:!!o.has_car,
+          car_seats:o.has_car ? Math.max(1, parseInt(o.car_seats||"1",10)||1) : null,
+        };
+        if (!isVol && old.vol_level !== 0) patch.vol_level = 0;
+        if (isVol && !old.vol_level) patch.vol_level = 1;
+        if (isAdminUser() && o.role){ patch.role = o.role; patch.coord_cities = splitCities(o.coord_cities); }
+        await API.adminUpdateProfile(aper.dataset.id, patch);
+        toast("✓"); await render();
+      } catch(err){ showError(err); btn.disabled = false; }
+    });
+  }
   const em = document.querySelector('form[data-form="email"]');
   if (em){
     em.addEventListener("submit", async (e) => {
@@ -2932,6 +3122,12 @@ document.addEventListener("click", async (e) => {
     case "mail": location.href = "mailto:" + CONFIG.CONTACT.join("@"); break;
     case "propose": run(() => API.proposeMatch(b.dataset.r, b.dataset.v), "✓"); break;
     case "level": run(() => API.setLevel(id, parseInt(b.dataset.l,10)), "✓"); break;
+    case "a-complete": if (await ask(t("a_confirmComplete"))) run(() => API.adminCompleteMatch(id), "✓"); break;
+    case "a-cancel-match": if (await ask(t("confirmCancel"))) run(() => API.adminCancelMatch(id), "✓"); break;
+    case "a-req-status": { const s = b.dataset.s; if (s === "cancelled" && !(await ask(t("a_confirmReqCancel")))) break; run(() => API.adminSetRequestStatus(id, s), "✓"); break; }
+    case "a-req-delete": if (await ask(t("a_confirmDelReq"))) { b.disabled = true; try { await API.adminDeleteRequest(id); toast("✓"); go("admin"); } catch(err){ showError(err); b.disabled = false; } } break;
+    case "a-unvol": if (await ask(t("a_confirmUnvol"))) run(() => API.adminUpdateProfile(id, { is_volunteer:false, vol_level:0 }), "✓"); break;
+    case "a-del-user": if (await ask(t("a_confirmDelUser"))) { b.disabled = true; try { await API.adminDeleteUser(id); toast("✓"); adminTab = "people"; go("admin"); } catch(err){ showError(err); b.disabled = false; } } break;
     case "resolve": run(() => API.resolveReport(id), "✓"); break;
   }
 });
