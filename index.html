@@ -2022,7 +2022,7 @@ function makeDemoAPI(){
 }
 
 async function makeSupabaseAPI(){
-  const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm");
   const sb = mod.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, { auth:{ flowType:"pkce", detectSessionInUrl:true, persistSession:true } });
   const ok = ({ data, error }) => { if (error) throw error; return data; };
   let user = (await sb.auth.getSession()).data.session?.user || null;
