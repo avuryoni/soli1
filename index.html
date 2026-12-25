@@ -188,6 +188,9 @@ form{counter-reset:sec}.section-title{counter-increment:sec}.section-title::befo
 .card.reqc{border-inline-start:4px solid var(--brand)} .card.volc{border-inline-start:4px solid #111}
 .sugg .item.who{border-bottom:0;margin:8px 0;padding:10px 14px}
 details.card>summary{cursor:pointer;list-style:revert} .grid2 .check{align-self:end;margin-bottom:14px}
+.guide-block{border-top:1px solid var(--line);padding:10px 0}
+.guide-block>summary{cursor:pointer;font-size:16px}
+ol.howto{display:block;margin:8px 0 4px;padding-inline-start:22px;list-style:decimal} ol.howto li{display:list-item;margin:6px 0}
 .soc-txt{background:#F1EADF;border-radius:6px;padding:1px 6px}
 .soc-box{background:#F7F2EA;border:1px solid var(--line);border-radius:10px;padding:8px 12px;white-space:pre-wrap;word-break:break-word}
 .sugg .item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -379,6 +382,23 @@ he:{
   readSafety:"כללי הבטיחות",
   nav_home:"בית", nav_me:"האזור שלי", nav_safety:"בטיחות", nav_about:"מי אנחנו", nav_admin:"ניהול", nav_login:"כניסה", nav_logout:"יציאה",
   tab_people:"כל המשתמשים", personT:"פרטי משתמש", searchPeople:"חיפוש לפי שם, טלפון או עיר", socialLink:"פרופיל ברשת החברתית", noSocial:"לא נמסר קישור", whatsapp:"וואטסאפ", joinedT:"תאריך הצטרפות", pledged:"התחייבות לכללים", citiesT:"ערים ויישובים", areasT:"אזורים", daysT:"ימים", partsT:"שעות", carT:"רכב", seatsN:"{n} מקומות", noCar:"אין", roleT:"תפקיד", role_coordinator:"רכז/ת", role_admin:"מנהל/ת", asRequester:"בקשות ליווי", asVolunteer:"ליווים כמלווה", reportsBy:"דיווחים שכתב/ה", reportsAbout:"דיווחים על ליווים שלו/ה", volStatus:"סטטוס מלווה", backAdmin:"חזרה לניהול", personNotFound:"המשתמש לא נמצא, או שאין לך הרשאה לראות אותו.", isVol:"מלווה", isReq:"מבקש/ת ליווי",
+  me_detailsT:"הפרטים שלי", me_editVol:"עריכת הפרטים", me_detailsHint:"השם והטלפון מתעדכנים גם כששולחים בקשת ליווי חדשה.", me_noPhone:"עוד לא מסרת טלפון",
+  me_nextT:"מה עושים עכשיו?", me_nextStep:"הצעד הבא שלך",
+  me_g_req:"כשמבקשים ליווי", me_g_vol:"כשמלווים", me_g_coord:"כרכז/ת", me_g_admin:"כמנהל/ת",
+  me_req_steps:["שולחים בקשה: מאיפה, לאן, מתי ואיזה ליווי מתאים לכם.","רכז או רכזת מחפשים מלווה מתאים. זה יכול לקחת כמה ימים.","כשמלווה מסכים, ההצעה מופיעה כאן עם השם, השפות וקישור לפרופיל שלו. אם זה מתאים, לוחצים ״מאשרים״.","אחרי האישור מופיע כאן הטלפון של המלווה, והוא מקבל את שלכם. מתקשרים ומתאמים נקודת מפגש.","בסוף הדרך לוחצים ״הגעתי בשלום״. אם משהו לא היה בסדר, לוחצים ״דיווח לרכזים״."],
+  me_vol_steps:["רכז או רכזת יבדקו את הפרטים שלך ויתקשרו להכיר. עד אז אפשר ללוות רק בטלפון.","כשיש בקשה שמתאימה לך, היא מופיעה כאן. בודקים את הפרטים ולוחצים ״מתאים לי״ או ״לא הפעם״.","אחרי שגם המבקש מאשר, מופיע כאן הטלפון שלו. מתקשרים ומתאמים נקודת מפגש.","לפני הליווי הראשון כדאי לקרוא את עמוד הבטיחות ואת ״איך המערכת עובדת״.","אם משהו השתבש או הרגיש לא בסדר, לוחצים ״דיווח לרכזים״."],
+  me_coord_steps:["נכנסים לעמוד הניהול כל יום, כדי שאף בקשה לא תחכה.","בלשונית ״מתנדבים לאימות״: בודקים את הפרופיל ברשת החברתית, מתקשרים להכיר, ואם יש ממליץ בודקים גם איתו. אחר כך מאמתים או משהים.","בלשונית ״בקשות פתוחות״ מציעים לכל בקשה מלווה מתאים. אפשר להציע כמה מלווים לאותה בקשה.","בלשונית ״ליווים פעילים״ עוקבים אחרי ליווים. אחרי שהליווי עבר, לוחצים ״הליווי עבר בהצלחה״. ליווי שהתאריך שלו עבר בלי אישור הגעה מסומן באדום: כדאי להתקשר ולבדוק.","בלשונית ״דיווחים״ מטפלים בכל דיווח, ומסמנים ״טופל״."],
+  me_admin_steps:["ממנים רכזים: בכרטיס של המשתמש, ב״עריכת פרטים״, בוחרים תפקיד ״רכז/ת״ וכותבים את הערים שלו.","מוודאים שלכל עיר שיש בה בקשות יש רכז.","מחיקת משתמש היא סופית. כדאי להעדיף השהיה או הסרה מרשימת המלווים.","פעם בשבוע כדאי לייצא גיבוי של הטבלאות מ־Supabase."],
+  me_next_none:"אין כרגע משהו שמחכה לך. אפשר לשלוח בקשת ליווי, או להצטרף כמלווה.",
+  me_next_waitReq:"הבקשה שלך התקבלה. רכז או רכזת מחפשים לך מלווה.",
+  me_next_approve:"יש מלווה שמחכה לאישור שלך. גללו למטה ולחצו ״מאשרים״ אם זה מתאים.",
+  me_next_call:"הליווי מאושר. הטלפון של המלווה מופיע למטה, כדאי להתקשר ולתאם.",
+  me_next_volWait:"הפרטים שלך התקבלו. רכז או רכזת יתקשרו להכיר.",
+  me_next_volProposal:"יש בקשת ליווי שמחכה לתשובה שלך. גללו למטה.",
+  me_next_volCall:"יש ליווי מאושר. הטלפון של המבקש מופיע למטה, כדאי להתקשר ולתאם.",
+  me_next_volIdle:"אין כרגע הצעות. כשתהיה בקשה מתאימה, היא תופיע כאן.",
+  me_next_coord:"בעמוד הניהול מחכים: {open} בקשות פתוחות, {verify} מתנדבים לאימות, {reports} דיווחים.",
+  me_toAdmin:"לעמוד הניהול",
   a_tab_history:"ליווים שהסתיימו", a_reqT:"פרטי הבקשה", a_toReq:"לפרטי הבקשה", a_editReq:"עריכת הבקשה", a_editPerson:"עריכת פרטים", a_save:"שמירת השינויים",
   a_complete:"✓ הליווי עבר בהצלחה", a_cancelMatch:"ביטול השיבוץ", a_reqDone:"סימון הבקשה כהושלמה", a_reqCancel:"ביטול הבקשה", a_reopen:"פתיחה מחדש", a_delReq:"מחיקת הבקשה",
   a_confirmComplete:"לסמן שהליווי עבר בהצלחה? הבקשה תסומן כהושלמה.", a_confirmDelReq:"למחוק את הבקשה לצמיתות? גם השיבוצים שלה יימחקו. אי אפשר לבטל את זה.", a_confirmReqCancel:"לבטל את הבקשה? השיבוצים הפעילים שלה יבוטלו.",
@@ -562,6 +582,23 @@ ar:{
   readSafety:"قواعد الأمان",
   nav_home:"الرئيسية", nav_me:"منطقتي", nav_safety:"الأمان", nav_about:"من نحن", nav_admin:"الإدارة", nav_login:"دخول", nav_logout:"خروج",
   tab_people:"كل المستخدمين", personT:"تفاصيل المستخدم", searchPeople:"بحث بالاسم أو الهاتف أو المدينة", socialLink:"الحساب على شبكة التواصل", noSocial:"لم يُرسَل رابط", whatsapp:"واتساب", joinedT:"تاريخ الانضمام", pledged:"الالتزام بالقواعد", citiesT:"المدن والبلدات", areasT:"المناطق", daysT:"الأيام", partsT:"الأوقات", carT:"سيارة", seatsN:"{n} مقاعد", noCar:"لا يوجد", roleT:"الدور", role_coordinator:"منسّق/ة", role_admin:"مدير/ة", asRequester:"طلبات المرافقة", asVolunteer:"مرافقات كمرافق/ة", reportsBy:"بلاغات كتبها/كتبتها", reportsAbout:"بلاغات عن مرافقاته/ا", volStatus:"حالة المرافق", backAdmin:"العودة إلى الإدارة", personNotFound:"لم يُعثر على المستخدم، أو أنه ليس لديك صلاحية لرؤيته.", isVol:"مرافق/ة", isReq:"طالب/ة مرافقة",
+  me_detailsT:"تفاصيلي", me_editVol:"تعديل التفاصيل", me_detailsHint:"يتحدّث الاسم ورقم الهاتف أيضًا عند إرسال طلب مرافقة جديد.", me_noPhone:"لم تُضيفوا رقم هاتف بعد",
+  me_nextT:"ماذا نفعل الآن؟", me_nextStep:"خطوتكم التالية",
+  me_g_req:"عند طلب مرافقة", me_g_vol:"عند المرافقة", me_g_coord:"كمنسّق/ة", me_g_admin:"كمدير/ة",
+  me_req_steps:["ترسلون طلبًا: من أين، إلى أين، متى، وأيّ مرافقة تناسبكم.","يبحث منسّق أو منسّقة عن مرافق مناسب. قد يستغرق ذلك بضعة أيام.","عندما يوافق مرافق، يظهر الاقتراح هنا مع اسمه ولغاته ورابط لحسابه. إذا كان مناسبًا، اضغطوا «موافقة».","بعد الموافقة يظهر هنا رقم هاتف المرافق، ويحصل هو على رقمكم. اتصلوا ونسّقوا نقطة اللقاء.","في نهاية الطريق اضغطوا «وصلت بسلام». إذا حدث أمر غير مريح، اضغطوا «إبلاغ المنسّقين»."],
+  me_vol_steps:["سيراجع منسّق أو منسّقة تفاصيلكم ويتصل للتعارف. حتى ذلك الحين يمكن المرافقة بالهاتف فقط.","عندما يكون هناك طلب يناسبكم، يظهر هنا. راجعوا التفاصيل واضغطوا «يناسبني» أو «ليس هذه المرة».","بعد أن يوافق طالب المرافقة أيضًا، يظهر هنا رقم هاتفه. اتصلوا ونسّقوا نقطة اللقاء.","قبل المرافقة الأولى يُستحسن قراءة صفحة الأمان وصفحة «كيف يعمل النظام».","إذا حدث خطأ أو شعرتم بعدم الارتياح، اضغطوا «إبلاغ المنسّقين»."],
+  me_coord_steps:["ادخلوا صفحة الإدارة كل يوم، كي لا ينتظر أيّ طلب.","في تبويب «متطوعون للتوثيق»: راجعوا الحساب على شبكة التواصل، واتصلوا للتعارف، وإن وُجد موصٍ تحقّقوا معه أيضًا. بعد ذلك وثّقوا أو أوقفوا.","في تبويب «طلبات مفتوحة» اقترحوا لكل طلب مرافقًا مناسبًا. يمكن اقتراح أكثر من مرافق للطلب نفسه.","في تبويب «مرافقات جارية» تابعوا المرافقات. بعد انتهاء المرافقة اضغطوا «تمّت المرافقة بنجاح». المرافقة التي مرّ موعدها دون تأكيد وصول تظهر بالأحمر: يُستحسن الاتصال والتحقّق.","في تبويب «بلاغات» عالجوا كل بلاغ، وضعوا علامة «تمّت المعالجة»."],
+  me_admin_steps:["عيّنوا منسّقين: في بطاقة المستخدم، في «تعديل التفاصيل»، اختاروا الدور «منسّق/ة» واكتبوا مدنه.","تأكّدوا أنّ لكل مدينة فيها طلبات منسّقًا.","حذف المستخدم نهائي. يُفضَّل الإيقاف أو الإزالة من قائمة المرافقين.","مرة في الأسبوع يُستحسن تصدير نسخة احتياطية من الجداول في Supabase."],
+  me_next_none:"لا يوجد حاليًا ما ينتظركم. يمكنكم إرسال طلب مرافقة، أو الانضمام كمرافقين.",
+  me_next_waitReq:"وصل طلبكم. منسّق أو منسّقة يبحثون لكم عن مرافق.",
+  me_next_approve:"هناك مرافق ينتظر موافقتكم. انزلوا إلى الأسفل واضغطوا «موافقة» إذا كان مناسبًا.",
+  me_next_call:"المرافقة مؤكَّدة. رقم هاتف المرافق يظهر في الأسفل، يُستحسن الاتصال والتنسيق.",
+  me_next_volWait:"وصلت تفاصيلكم. سيتصل منسّق أو منسّقة للتعارف.",
+  me_next_volProposal:"هناك طلب مرافقة ينتظر ردّكم. انزلوا إلى الأسفل.",
+  me_next_volCall:"هناك مرافقة مؤكَّدة. رقم هاتف طالب المرافقة يظهر في الأسفل، يُستحسن الاتصال والتنسيق.",
+  me_next_volIdle:"لا توجد اقتراحات حاليًا. عندما يكون هناك طلب مناسب، سيظهر هنا.",
+  me_next_coord:"في صفحة الإدارة بانتظاركم: {open} طلبات مفتوحة، {verify} متطوعون للتوثيق، {reports} بلاغات.",
+  me_toAdmin:"إلى صفحة الإدارة",
   a_tab_history:"مرافقات انتهت", a_reqT:"تفاصيل الطلب", a_toReq:"إلى تفاصيل الطلب", a_editReq:"تعديل الطلب", a_editPerson:"تعديل التفاصيل", a_save:"حفظ التغييرات",
   a_complete:"✓ تمّت المرافقة بنجاح", a_cancelMatch:"إلغاء التوفيق", a_reqDone:"وضع علامة: تمّ الطلب", a_reqCancel:"إلغاء الطلب", a_reopen:"إعادة فتح", a_delReq:"حذف الطلب",
   a_confirmComplete:"تأكيد أنّ المرافقة تمّت بنجاح؟ سيُعلَّم الطلب كمكتمل.", a_confirmDelReq:"حذف الطلب نهائيًا؟ ستُحذف أيضًا التوفيقات المرتبطة به. لا يمكن التراجع عن ذلك.", a_confirmReqCancel:"إلغاء الطلب؟ ستُلغى التوفيقات الفعّالة المرتبطة به.",
@@ -2448,8 +2485,67 @@ async function viewMe(){
     volSection = `<h2>${t("myEscorts")}</h2><div class="card"><p>${t("notVolunteer")}</p><a class="btn secondary small" href="#volunteer">${t("ctaGive")}</a></div>`;
   }
 
+
+  // ---- הפרטים שלי ----
+  const email = p.email || SESSION?.email || "";
+  const roleTags = [
+    reqs.length ? `<span class="rtag req">${t("isReq")}</span>` : "",
+    p.is_volunteer ? `<span class="rtag vol">${t("isVol")}</span> ${levelBadge(p)}` : "",
+    ["coordinator","admin"].includes(p.role) ? `<span class="badge green">${t("role_"+p.role)}</span>` : "",
+  ].filter(Boolean).join(" ");
+  const rowMe = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+  const details = `<div class="card">
+    <div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">${t("me_detailsT")}</h3>${p.is_volunteer?`<a class="small" href="#volunteer">${t("me_editVol")}</a>`:""}</div>
+    <div style="margin:10px 0 4px;font-size:20px;font-weight:700"><bdi>${esc(p.full_name||"—")}</bdi> ${roleTags?`<span style="font-size:14px;font-weight:400">${roleTags}</span>`:""}</div>
+    <dl class="kv">
+      ${rowMe(t("phone"), p.phone ? phoneB(p.phone) : `<span class="muted">${t("me_noPhone")}</span>`)}
+      ${rowMe(t("a_email"), email ? `<bdi class="ltr">${esc(email)}</bdi>` : "")}
+      ${rowMe(t("social"), (p.social_url||"").trim() ? socialA(p.social_url) : "")}
+      ${rowMe(t("languages"), (p.languages||[]).map(l=>t("l_"+l)).join(", "))}
+      ${p.is_volunteer ? rowMe(t("citiesT"), (p.vol_cities||[]).map(c=>esc(cityName(c))).join(", ")) : ""}
+      ${["coordinator","admin"].includes(p.role) && (p.coord_cities||[]).length ? rowMe(t("a_coordCities").replace(/\s*\(.*\)/,""), (p.coord_cities||[]).map(c=>esc(cityName(c))).join(", ")) : ""}
+    </dl>
+    ${p.is_volunteer ? "" : `<div class="hint">${t("me_detailsHint")}</div>`}
+  </div>`;
+
+  // ---- מה עושים עכשיו? ----
+  const isCoordMe = ["coordinator","admin"].includes(p.role);
+  const nexts = [];
+  if (isCoordMe){
+    try {
+      const d = await API.adminData();
+      const mc = p.role==="admin" || !(p.coord_cities||[]).length ? null : p.coord_cities;
+      const mine = (c) => !mc || mc.some(m => sameCity(m, c));
+      const n = { open: d.requests.filter(r => r.status==="open" && mine(r.from_city)).length,
+                  verify: d.profiles.filter(x => x.is_volunteer && x.vol_level===1 && (!mc || (x.vol_cities||[]).some(mine))).length,
+                  reports: d.reports.filter(r => !r.handled).length };
+      if (n.open || n.verify || n.reports) nexts.push(`${t("me_next_coord").replace("{open}",n.open).replace("{verify}",n.verify).replace("{reports}",n.reports)} <a href="#admin">${t("me_toAdmin")}</a>`);
+    } catch(e){}
+  }
+  if (rms.some(m => m.status==="volunteer_accepted")) nexts.push(t("me_next_approve"));
+  else if (rms.some(m => m.status==="confirmed")) nexts.push(t("me_next_call"));
+  else if (reqs.some(r => r.status==="open")) nexts.push(t("me_next_waitReq"));
+  if (p.is_volunteer){
+    if (vms.some(m => m.status==="proposed")) nexts.push(t("me_next_volProposal"));
+    else if (vms.some(m => m.status==="confirmed")) nexts.push(t("me_next_volCall"));
+    else if (p.vol_level===1) nexts.push(t("me_next_volWait"));
+    else if (p.vol_level>=2 && !isCoordMe) nexts.push(t("me_next_volIdle"));
+  }
+  if (!nexts.length) nexts.push(t("me_next_none"));
+  const guide = (key, steps, open, extra="") => `<details class="guide-block" ${open?"open":""}><summary><b>${t(key)}</b></summary><ol class="howto">${t(steps).map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${extra}</details>`;
+  const primary = isCoordMe ? "coord" : p.is_volunteer ? "vol" : "req";
+  const howto = `<div class="card">
+    <h3 style="margin-top:0">${t("me_nextT")}</h3>
+    <div class="notice small" style="margin-bottom:12px;background:var(--cream)"><b>${t("me_nextStep")}:</b><ul class="clean" style="margin:4px 0 0">${nexts.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    ${p.role==="admin" ? guide("me_g_admin", "me_admin_steps", false) : ""}
+    ${isCoordMe ? guide("me_g_coord", "me_coord_steps", primary==="coord", `<p class="small"><a href="#admin">${t("me_toAdmin")}</a> · <a href="#guide">${t("nav_guide")}</a></p>`) : ""}
+    ${p.is_volunteer ? guide("me_g_vol", "me_vol_steps", primary==="vol", `<p class="small"><a href="#safety">${t("nav_safety")}</a> · <a href="#guide">${t("nav_guide")}</a></p>`) : ""}
+    ${guide("me_g_req", "me_req_steps", primary==="req" && !p.is_volunteer, `<p class="small"><a href="#request">+ ${t("newRequest")}</a></p>`)}
+  </div>`;
   return `
   <h1>${t("nav_me")}</h1>
+  ${details}
+  ${howto}
   <div class="row" style="justify-content:space-between;margin-top:20px"><h2 style="margin:0">${t("myRequests")}</h2><a class="btn primary small" href="#request">+ ${t("newRequest")}</a></div>
   ${reqCards || `<div class="card empty">${t("noRequests")}</div>`}
   ${volSection}
