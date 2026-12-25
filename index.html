@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aWFPUK0Q+bTIniSMSsQrJxob6m89Z0wkrRrkrxmhMUs=' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://www.gstatic.com; connect-src 'self' https://llbtczcyxupxxcjycftg.supabase.co wss://llbtczcyxupxxcjycftg.supabase.co https://accounts.google.com/gsi/ https://cdn.jsdelivr.net; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>שותפים לדרך · شركاء في الطريق</title>
 <meta name="claude:search" content="Bilingual Hebrew and Arabic volunteer escort matching website, demo version. People request an escort for a walk, bus ride, car ride or phone call along their route, volunteers sign up, and coordinators match them. Warm terracotta and green design with a personal area, safety rules and a coordinator dashboard.">
@@ -191,6 +193,11 @@ details.card>summary{cursor:pointer;list-style:revert} .grid2 .check{align-self:
 .guide-block{border-top:1px solid var(--line);padding:10px 0}
 .guide-block>summary{cursor:pointer;font-size:16px}
 ol.howto{display:block;margin:8px 0 4px;padding-inline-start:22px;list-style:decimal} ol.howto li{display:list-item;margin:6px 0}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.avatar.sm{width:34px;height:34px;font-size:14px;display:inline-flex;vertical-align:middle;margin-inline-end:6px}
+.avatar.big{width:76px;height:76px;font-size:30px;background:#E9E2D6;color:var(--muted)}
+.page-head .avatar.big{background:none}
+.photo-pick{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .soc-txt{background:#F1EADF;border-radius:6px;padding:1px 6px}
 .soc-box{background:#F7F2EA;border:1px solid var(--line);border-radius:10px;padding:8px 12px;white-space:pre-wrap;word-break:break-word}
 .sugg .item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -270,6 +277,9 @@ const CONFIG = {
   GOOGLE_CLIENT_ID: "569700933827-5qs1dutgbuc2k8g0lij871e5i68r21qk.apps.googleusercontent.com",      // ה-Client ID מ-Google Cloud (מסתיים ב-.apps.googleusercontent.com). כשהוא מוגדר, הכניסה עם גוגל נעשית בחלון של גוגל עם שם האתר שלכם
   CONTACT: ["avuryoni", "gmail.com"],   // מייל ליצירת קשר, מפוצל לשניים כדי שרובוטים לא יאספו אותו
 };
+/* הגנה מפני הטמעת האתר בתוך אתר אחר (clickjacking) — רק באתר האמיתי */
+if (CONFIG.SUPABASE_URL && window.top !== window.self){ document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch(e){} }
+
 const DEMO = !(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
 
 /* ---------------- אחסון מקומי בטוח ---------------- */
@@ -360,6 +370,7 @@ he:{
     ["מי אנחנו","״שותפים לדרך״ הוא מיזם התנדבותי. צוות המתנדבים של המיזם אחראי על המידע שנאסף באתר, ואפשר לפנות אליו בכתובת שבתחתית העמוד."],
     ["איזה מידע אנחנו אוספים","שם, טלפון, כתובת המייל של החשבון שאיתו נכנסתם, וקישור לרשת חברתית אם מסרתם. מבקשי ליווי: עיר, שכונה או רחוב, יעד, ימים ושעות, סוג הליווי, שפות והערות. מלווים: מגדר, ערים, ימים ושעות פנויים, האם יש רכב, וממליץ אם מסרתם. אנחנו לא שואלים על לאום, דת או מספר תעודת זהות."],
     ["מידע מחשבון גוגל","הכניסה לאתר נעשית עם חשבון גוגל. גוגל מעבירה לנו רק את השם, את כתובת המייל ואת מזהה החשבון, ולפעמים גם קישור לתמונת הפרופיל. אנחנו משתמשים בהם רק כדי לזהות אתכם בכניסה, למלא מראש את השם בטפסים וליצור איתכם קשר בנוגע לליווי. בתמונה אנחנו לא משתמשים. אין לנו גישה לסיסמה, למיילים, לאנשי הקשר או לקבצים שלכם בגוגל. המידע נשמר אצל Supabase עם שאר פרטי החשבון, ונמחק כשאתם מוחקים את החשבון. אנחנו לא מוכרים אותו, לא מעבירים אותו לאחרים ולא משתמשים בו לפרסום. השימוש במידע שמתקבל מ־Google APIs עומד ב־Google API Services User Data Policy, כולל דרישות ה־Limited Use."],
+    ["תמונה","אפשר להוסיף תמונה, וזה לא חובה. התמונה מוקטנת בדפדפן לפני השמירה. תמונה של מלווה מוצגת למבקש הליווי כשמוצעת לו התאמה איתו. תמונה של מבקש ליווי מוצגת למלווה רק אחרי ששניהם אישרו את הליווי. הרכזים רואים את כל התמונות. אפשר להסיר את התמונה בכל רגע, והיא נמחקת יחד עם החשבון."],
     ["למה אנחנו צריכים את המידע","רק כדי להתאים ליווי, לשמור על הביטחון של כל המשתתפים ולטפל בדיווחים."],
     ["מי רואה מה","הבקשות לא מתפרסמות באתר. רכזים רואים את פרטי הבקשות והמלווים כדי להתאים ביניהם. מלווה רואה רק תקציר של בקשה שהוצעה לו, בלי טלפון ובלי כתובת מדויקת. הטלפון של כל צד נחשף לצד השני רק אחרי ששניכם אישרתם."],
     ["כמה זמן המידע נשמר","בקשות חד־פעמיות נמחקות 30 יום אחרי שהסתיימו או בוטלו. שאר המידע נשמר כל עוד החשבון פעיל."],
@@ -382,6 +393,9 @@ he:{
   readSafety:"כללי הבטיחות",
   nav_home:"בית", nav_me:"האזור שלי", nav_safety:"בטיחות", nav_about:"מי אנחנו", nav_admin:"ניהול", nav_login:"כניסה", nav_logout:"יציאה",
   tab_people:"כל המשתמשים", personT:"פרטי משתמש", searchPeople:"חיפוש לפי שם, טלפון או עיר", socialLink:"פרופיל ברשת החברתית", noSocial:"לא נמסר קישור", whatsapp:"וואטסאפ", joinedT:"תאריך הצטרפות", pledged:"התחייבות לכללים", citiesT:"ערים ויישובים", areasT:"אזורים", daysT:"ימים", partsT:"שעות", carT:"רכב", seatsN:"{n} מקומות", noCar:"אין", roleT:"תפקיד", role_coordinator:"רכז/ת", role_admin:"מנהל/ת", asRequester:"בקשות ליווי", asVolunteer:"ליווים כמלווה", reportsBy:"דיווחים שכתב/ה", reportsAbout:"דיווחים על ליווים שלו/ה", volStatus:"סטטוס מלווה", backAdmin:"חזרה לניהול", personNotFound:"המשתמש לא נמצא, או שאין לך הרשאה לראות אותו.", isVol:"מלווה", isReq:"מבקש/ת ליווי",
+  ph_label:"תמונה (לא חובה)", ph_add:"הוספת תמונה", ph_change:"החלפת תמונה", ph_remove:"הסרת התמונה", ph_bad:"לא הצלחנו לקרוא את התמונה. אפשר לנסות תמונה אחרת.", ph_confirmRemove:"להסיר את התמונה של המשתמש?",
+  ph_hintReq:"התמונה תוצג למלווה רק אחרי ששניכם אישרתם את הליווי, וגם לרכזים. היא נשמרת בגודל קטן.",
+  ph_hintVol:"התמונה תוצג למבקשי ליווי כשמוצעת להם התאמה איתך, וגם לרכזים. היא נשמרת בגודל קטן.",
   me_detailsT:"הפרטים שלי", me_editVol:"עריכת הפרטים", me_detailsHint:"השם והטלפון מתעדכנים גם כששולחים בקשת ליווי חדשה.", me_noPhone:"עוד לא מסרת טלפון",
   me_nextT:"מה עושים עכשיו?", me_nextStep:"הצעד הבא שלך",
   me_g_req:"כשמבקשים ליווי", me_g_vol:"כשמלווים", me_g_coord:"כרכז/ת", me_g_admin:"כמנהל/ת",
@@ -419,8 +433,8 @@ he:{
   t_car_volunteer:"נסיעה ברכב של המלווה", t_car_mine:"מלווה מצטרף לנסיעה ברכב של המבקש",
   t_transit:"נסיעה משותפת בתחבורה ציבורית", t_walk:"ליווי בהליכה", t_wait:"המתנה יחד בתחנה", t_phone:"ליווי בטלפון לאורך הדרך",
   carNoInsurance:"שימו לב: נסיעה ברכב של מתנדב היא בהתנדבות מלאה, בלי תשלום ובלי החזר דלק.",
-  fromCity:"עיר יציאה", fromArea:"שכונה או רחוב", fromAreaHint:"בלי מספר בית. את הכתובת המדויקת תמסרו ישירות למלווה.",
-  toCity:"לאן?", toCityPh:"עיר או יישוב", toArea:"שכונה, רחוב או מקום", toAreaPh:"למשל: בית החולים רמב״ם",
+  fromCity:"עיר יציאה", fromArea:"שכונה, רחוב או שם המקום", fromAreaHint:"בלי מספר בית. את הכתובת המדויקת תמסרו ישירות למלווה.",
+  toCity:"לאן?", toCityPh:"עיר או יישוב", toArea:"שכונה, רחוב או שם המקום", toAreaPh:"למשל: בית החולים רמב״ם",
   once:"פעם אחת", recurring:"קבוע", date:"תאריך", time:"שעה משוערת", days:"באילו ימים?",
   people:"כמה אנשים יהיו בנוסף אליך?",
   genderPref:"מלווה מועדף", any:"ללא העדפה", female:"אישה", male:"גבר", other:"אחר",
@@ -560,6 +574,7 @@ ar:{
     ["من نحن","«شركاء في الطريق» مبادرة تطوّعية. فريق متطوّعي المبادرة مسؤول عن المعلومات التي تُجمع في الموقع، ويمكن التواصل معه عبر العنوان في أسفل الصفحة."],
     ["ما المعلومات التي نجمعها؟","الاسم، ورقم الهاتف، وعنوان البريد الإلكتروني للحساب الذي سجّلتم الدخول به، ورابط ملفّكم الشخصي على إحدى منصّات التواصل الاجتماعي إن شاركتموه معنا. لطالبي المرافقة: المدينة، الحي أو الشارع، الوجهة، الأيام والساعات، نوع المرافقة، اللغات والملاحظات. للمرافقين: النوع الاجتماعي، المدن، الأيام والساعات المتاحة، وجود سيارة، وبيانات شخص يمكن الرجوع إليه للتزكية، إن شاركتموها معنا. لا نسأل عن القومية أو الدين أو رقم الهوية."],
     ["معلومات من حساب Google","يتمّ تسجيل الدخول إلى الموقع بحساب Google. تنقل لنا Google الاسم وعنوان البريد الإلكتروني ومعرّف الحساب فقط، وأحيانًا رابط صورة الملف الشخصي. نستخدمها فقط للتعرّف عليكم عند الدخول، وتعبئة الاسم مسبقًا في النماذج، والتواصل معكم بخصوص المرافقة. لا نستخدم الصورة. ليس لدينا وصول إلى كلمة المرور أو الرسائل أو جهات الاتصال أو الملفات في حسابكم على Google. تُحفظ هذه المعلومات لدى Supabase مع باقي تفاصيل الحساب، وتُحذف عند حذف الحساب. لا نبيعها ولا ننقلها لأيّ جهة ولا نستخدمها للإعلانات. يلتزم استخدام المعلومات التي نتلقّاها من Google APIs بسياسة Google API Services User Data Policy، بما في ذلك متطلّبات Limited Use."],
+    ["الصورة","يمكن إضافة صورة، وهذا ليس إلزاميًا. تُصغَّر الصورة في المتصفّح قبل حفظها. صورة المرافق تظهر لطالب المرافقة عندما يُقترح عليه التوفيق معه. صورة طالب المرافقة تظهر للمرافق فقط بعد أن يوافق الطرفان على المرافقة. يرى المنسّقون جميع الصور. يمكن إزالة الصورة في أيّ وقت، وتُحذف مع حذف الحساب."],
     ["لماذا نحتاج إلى هذه المعلومات؟","نستخدم هذه المعلومات فقط للتوفيق بين طالبي المرافقة والمرافقين، والحفاظ على سلامة جميع المشاركين، ومعالجة البلاغات."],
     ["من يمكنه الاطّلاع على أيّ معلومات؟","الطلبات لا تُنشر في الموقع. المنسّقون يرون تفاصيل الطلبات والمرافقين كي يطابقوا بينهم. المرافق يرى فقط ملخصًا لطلب اقتُرح عليه، بدون هاتف وبدون عنوان دقيق. لا يظهر رقم هاتف أيّ من الطرفين للطرف الآخر إلا بعد موافقة الطرفين على المرافقة."],
     ["كم من الوقت تُحفظ المعلومات؟","الطلبات لمرة واحدة تُحذف بعد 30 يومًا من انتهائها أو إلغائها. باقي المعلومات تُحفظ ما دام الحساب فعّالًا."],
@@ -582,6 +597,9 @@ ar:{
   readSafety:"قواعد الأمان",
   nav_home:"الرئيسية", nav_me:"منطقتي", nav_safety:"الأمان", nav_about:"من نحن", nav_admin:"الإدارة", nav_login:"دخول", nav_logout:"خروج",
   tab_people:"كل المستخدمين", personT:"تفاصيل المستخدم", searchPeople:"بحث بالاسم أو الهاتف أو المدينة", socialLink:"الحساب على شبكة التواصل", noSocial:"لم يُرسَل رابط", whatsapp:"واتساب", joinedT:"تاريخ الانضمام", pledged:"الالتزام بالقواعد", citiesT:"المدن والبلدات", areasT:"المناطق", daysT:"الأيام", partsT:"الأوقات", carT:"سيارة", seatsN:"{n} مقاعد", noCar:"لا يوجد", roleT:"الدور", role_coordinator:"منسّق/ة", role_admin:"مدير/ة", asRequester:"طلبات المرافقة", asVolunteer:"مرافقات كمرافق/ة", reportsBy:"بلاغات كتبها/كتبتها", reportsAbout:"بلاغات عن مرافقاته/ا", volStatus:"حالة المرافق", backAdmin:"العودة إلى الإدارة", personNotFound:"لم يُعثر على المستخدم، أو أنه ليس لديك صلاحية لرؤيته.", isVol:"مرافق/ة", isReq:"طالب/ة مرافقة",
+  ph_label:"صورة (اختياري)", ph_add:"إضافة صورة", ph_change:"تغيير الصورة", ph_remove:"إزالة الصورة", ph_bad:"لم نتمكّن من قراءة الصورة. جرّبوا صورة أخرى.", ph_confirmRemove:"إزالة صورة المستخدم؟",
+  ph_hintReq:"تظهر الصورة للمرافق فقط بعد أن توافقا كلاكما على المرافقة، وتظهر أيضًا للمنسّقين. تُحفظ بحجم صغير.",
+  ph_hintVol:"تظهر الصورة لطالبي المرافقة عندما يُقترح عليهم التوفيق معكم، وتظهر أيضًا للمنسّقين. تُحفظ بحجم صغير.",
   me_detailsT:"تفاصيلي", me_editVol:"تعديل التفاصيل", me_detailsHint:"يتحدّث الاسم ورقم الهاتف أيضًا عند إرسال طلب مرافقة جديد.", me_noPhone:"لم تُضيفوا رقم هاتف بعد",
   me_nextT:"ماذا نفعل الآن؟", me_nextStep:"خطوتكم التالية",
   me_g_req:"عند طلب مرافقة", me_g_vol:"عند المرافقة", me_g_coord:"كمنسّق/ة", me_g_admin:"كمدير/ة",
@@ -619,8 +637,8 @@ ar:{
   t_car_volunteer:"السفر في سيارة المرافق", t_car_mine:"مرافقة طالب المرافقة في سيارته",
   t_transit:"التنقّل معًا بوسائل النقل العام", t_walk:"مرافقة سيرًا على الأقدام", t_wait:"الانتظار معًا في المحطة", t_phone:"مرافقة هاتفية طوال الطريق",
   carNoInsurance:"انتبهوا: السفر في سيارة متطوع هو تطوع كامل، بلا دفع وبلا تعويض عن الوقود.",
-  fromCity:"مدينة الانطلاق", fromArea:"الحي أو الشارع", fromAreaHint:"بدون رقم البيت. العنوان الدقيق تعطونه للمرافق مباشرة.",
-  toCity:"إلى أين؟", toCityPh:"مدينة أو بلدة", toArea:"الحي أو الشارع أو المكان", toAreaPh:"مثلًا: مستشفى رمبام",
+  fromCity:"مدينة الانطلاق", fromArea:"الحي أو الشارع أو اسم المكان", fromAreaHint:"بدون رقم البيت. العنوان الدقيق تعطونه للمرافق مباشرة.",
+  toCity:"إلى أين؟", toCityPh:"مدينة أو بلدة", toArea:"الحي أو الشارع أو اسم المكان", toAreaPh:"مثلًا: مستشفى رمبام",
   once:"مرة واحدة", recurring:"بشكل ثابت", date:"التاريخ", time:"الساعة التقريبية", days:"في أي أيام؟",
   people:"كم شخصًا آخر سيكون معك؟",
   genderPref:"المرافق المفضّل", any:"بدون تفضيل", female:"امرأة", male:"رجل", other:"آخر",
@@ -2084,6 +2102,12 @@ function makeDemoAPI(){
     async setLevel(uid_, lvl){ const p = P(uid_); if (p){ p.vol_level = lvl; save(); } },
     async proposeMatch(reqId, volId){ db.matches.push({ id:"m_"+uid(), request_id:reqId, volunteer_id:volId, status:"proposed", proposed_by:me, created_at:now() }); save(); },
     async resolveReport(id){ const r = db.reports.find(x=>x.id===id); if (r){ r.handled = true; save(); } },
+    async getPhotos(ids){ const meP = P(me); const coord = meP && ["coordinator","admin"].includes(meP.role); const ph = db.photos || {}; const out = {}; (ids||[]).forEach(id => { if ((id === me || coord) && ph[id]) out[id] = ph[id]; }); return out; },
+    async matchPhotos(){ const ph = db.photos || {}; const out = {}; db.matches.forEach(m => { const r = R(m.request_id); if (!r) return;
+      if (r.requester_id === me && ["volunteer_accepted","confirmed","completed"].includes(m.status) && ph[m.volunteer_id]) out[m.id] = ph[m.volunteer_id];
+      if (m.volunteer_id === me && ["confirmed","completed"].includes(m.status) && ph[r.requester_id]) out[m.id] = ph[r.requester_id]; }); return out; },
+    async setMyPhoto(d){ db.photos = db.photos || {}; if (d) db.photos[me] = d; else delete db.photos[me]; save(); },
+    async adminDeletePhoto(id){ if (db.photos) delete db.photos[id]; save(); },
     adminUpdateRequest(id, patch){ const r = R(id); if (r){ Object.assign(r, patch); save(); } },
     adminDeleteRequest(id){ db.requests = db.requests.filter(r=>r.id!==id); db.matches = db.matches.filter(m=>m.request_id!==id); save(); },
     adminUpdateProfile(id, patch){ const p = P(id); if (!p) return; const c = { ...patch }; delete c.id; delete c.email; if (P(me)?.role !== "admin"){ delete c.role; delete c.coord_cities; } Object.assign(p, c); save(); },
@@ -2151,6 +2175,12 @@ async function makeSupabaseAPI(){
     async setLevel(uid_, lvl){ ok(await sb.from("profiles").update({ vol_level:lvl }).eq("id", uid_)); },
     async proposeMatch(reqId, volId){ ok(await sb.from("matches").insert({ request_id:reqId, volunteer_id:volId, proposed_by:user.id })); },
     async resolveReport(id){ ok(await sb.from("reports").update({ handled:true }).eq("id", id)); },
+    async getPhotos(ids){ if (!ids || !ids.length) return {}; const rows = ok(await sb.from("photos").select("user_id,data").in("user_id", ids)); return Object.fromEntries((rows||[]).map(r => [r.user_id, r.data])); },
+    async matchPhotos(){ const rows = ok(await sb.rpc("my_match_photos")); return Object.fromEntries((rows||[]).map(r => [r.match_id, r.photo])); },
+    async setMyPhoto(d){ const { data:{ user } } = await sb.auth.getUser(); if (!user) return;
+      if (d) ok(await sb.from("photos").upsert({ user_id:user.id, data:d, updated_at:new Date().toISOString() }));
+      else ok(await sb.from("photos").delete().eq("user_id", user.id)); },
+    async adminDeletePhoto(id){ ok(await sb.from("photos").delete().eq("user_id", id)); },
     async adminUpdateRequest(id, patch){ const c = { ...patch }; delete c.id; delete c.requester_id; delete c.created_at; ok(await sb.from("requests").update(c).eq("id", id)); },
     async adminDeleteRequest(id){ ok(await sb.from("requests").delete().eq("id", id)); },
     async adminUpdateProfile(id, patch){ const c = { ...patch }; delete c.id; delete c.email; delete c.created_at; if (PROFILE?.role !== "admin"){ delete c.role; delete c.coord_cities; } ok(await sb.from("profiles").update(c).eq("id", id)); },
@@ -2370,7 +2400,7 @@ function viewRequest(){
     <div class="section-title">${t("sec_route")}</div>
     <div class="grid2">
       ${field(t("fromCity")+" *", `<input type="text" name="from_city" autocomplete="off" placeholder="${t("cityPh")}">`, "", "from_city")}
-      ${field(t("fromArea")+" *", `<input type="text" name="from_area">`, t("fromAreaHint"), "from_area")}
+      ${field(t("fromArea"), `<input type="text" name="from_area">`, t("fromAreaHint"), "from_area")}
       ${field(t("toCity")+" *", `<input type="text" name="to_city" autocomplete="off" placeholder="${t("toCityPh")}">`, "", "to_city")}
       ${field(t("toArea"), `<input type="text" name="to_area" placeholder="${t("toAreaPh")}">`)}
     </div>
@@ -2387,6 +2417,7 @@ function viewRequest(){
       ${field(t("genderPref"), `<select name="gender_pref">${["any","female","male"].map(g=>`<option value="${g}">${t(g)}</option>`).join("")}</select>`)}
     </div>
     ${field(t("languages"), chips("languages", LANGS, v=>t("l_"+v), p.languages||[]))}
+    ${photoField("ph_hintReq")}
     ${field(t("social"), `<input type="text" name="social_url" value="${esc(p.social_url)}" dir="auto" maxlength="300" placeholder="${t("socialPh")}">`, t("socialNeedHint"))}
     ${field(`${t("notesQ")} <span class="muted" style="font-weight:400">${t("notesQ2")}</span>`, `<textarea name="notes" placeholder="${t("notesPh")}"></textarea>`)}
 
@@ -2422,6 +2453,7 @@ function viewVolunteer(){
     <div data-seats ${p.has_car?"":"hidden"}>${field(t("seats"), `<input type="number" name="car_seats" min="1" max="7" value="${esc(p.car_seats||1)}" style="max-width:140px">`)}</div>
 
     <div class="section-title">${t("sec_trust")}</div>
+    ${photoField("ph_hintVol")}
     ${field(t("social")+" *", `<input type="text" name="social_url" value="${esc(p.social_url)}" dir="auto" maxlength="300" placeholder="${t("socialPh")}">`, t("socialGiveHint"), "social_url")}
     ${field(t("recommender"), `<input type="text" name="recommender" value="${esc(p.recommender)}" placeholder="${t("recommenderPh")}">`)}
 
@@ -2496,7 +2528,7 @@ async function viewMe(){
   const rowMe = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
   const details = `<div class="card">
     <div class="row" style="justify-content:space-between;gap:8px"><h3 style="margin:0">${t("me_detailsT")}</h3>${p.is_volunteer?`<a class="small" href="#volunteer">${t("me_editVol")}</a>`:""}</div>
-    <div style="margin:10px 0 4px;font-size:20px;font-weight:700"><bdi>${esc(p.full_name||"—")}</bdi> ${roleTags?`<span style="font-size:14px;font-weight:400">${roleTags}</span>`:""}</div>
+    <div style="margin:10px 0 4px;font-size:20px;font-weight:700"><span class="avatar" data-photo-uid="${esc(p.id||"")}" hidden style="display:inline-flex;vertical-align:middle;margin-inline-end:8px"></span><bdi>${esc(p.full_name||"—")}</bdi> ${roleTags?`<span style="font-size:14px;font-weight:400">${roleTags}</span>`:""}</div>
     <dl class="kv">
       ${rowMe(t("phone"), p.phone ? phoneB(p.phone) : `<span class="muted">${t("me_noPhone")}</span>`)}
       ${rowMe(t("a_email"), email ? `<bdi class="ltr">${esc(email)}</bdi>` : "")}
@@ -2560,7 +2592,7 @@ function matchCardForRequester(m, r){
     m.has_car ? `<span class="badge">${t("withCar")}</span>` : "",
     (m.languages||[]).length ? `<span class="badge">${(m.languages||[]).map(l=>t("l_"+l)).join(", ")}</span>` : "",
   ].join(" ");
-  const card = `<div class="vcard" style="margin-top:12px"><div class="avatar">${esc((m.volunteer_first||"?").slice(0,1))}</div>
+  const card = `<div class="vcard" style="margin-top:12px"><div class="avatar" data-photo-match="${esc(m.id)}">${esc((m.volunteer_first||"?").slice(0,1))}</div>
     <div><b>${name}</b><div class="row small" style="gap:6px;margin-top:2px">${badges}</div>
     ${(m.social_url||"").trim() ? `<div class="small">${socialA(m.social_url)}</div>` : ""}</div></div>`;
   if (m.status === "volunteer_accepted"){
@@ -2583,7 +2615,7 @@ function matchCardForRequester(m, r){
 function matchCardForVolunteer(m){
   const head = `<div class="row" style="justify-content:space-between"><b>${routeText(m)}</b><span class="badge ${m.status==="confirmed"?"green":m.status==="proposed"?"brand":"amber"}">${t("ms_"+m.status)}</span></div>
     <div class="small muted" style="margin-top:4px">${whenText(m)} · ${typesText(m.types)}</div>
-    <dl class="kv">${m.requester_first?`<dt>${t("requester")}</dt><dd>${esc(m.requester_first)}</dd>`:""}<dt>${t("passengers")}</dt><dd>${esc(m.people||1)}</dd>
+    <dl class="kv">${m.requester_first?`<dt>${t("requester")}</dt><dd><span class="avatar sm" data-photo-match="${esc(m.id)}" hidden></span><bdi>${esc(m.requester_first)}</bdi></dd>`:""}<dt>${t("passengers")}</dt><dd>${esc(m.people||1)}</dd>
     ${(m.languages||[]).length?`<dt>${t("languages")}</dt><dd>${m.languages.map(l=>t("l_"+l)).join(", ")}</dd>`:""}
     ${m.notes?`<dt>${t("notes")}</dt><dd>${esc(m.notes)}</dd>`:""}</dl>`;
   let actions = "";
@@ -2631,7 +2663,7 @@ async function viewAdmin(){
   const isOverdue = (m) => { const r = R(m.request_id); if (m.status!=="confirmed" || r.frequency!=="once" || m.arrived_at || !r.date) return false; return new Date(`${r.date}T${(r.time||"00:00").slice(0,5)}:00`).getTime() + 2*3600e3 < Date.now(); };
 
   const tabs = [["open",openReqs.length],["verify",pendingVols.length],["active",active.filter(isOverdue).length],["history",0],["reports",reports.length],["vols",0],["people",0]];
-  const volLine = (v, extra="") => `<div><b>${personLink(v)}</b> ${phoneB(v.phone)}
+  const volLine = (v, extra="") => `<div><span class="avatar sm" data-photo-uid="${esc(v.id)}" hidden></span><b>${personLink(v)}</b> ${phoneB(v.phone)}
      <div class="small" style="margin:2px 0">${contactLine(v)}</div>
      <div class="small muted">${(v.vol_cities||[]).map(c=>esc(cityName(c))).join(", ")}${v.vol_areas?" · "+esc(v.vol_areas):""} · ${t(v.gender||"other")} · ${(v.languages||[]).map(l=>t("l_"+l)).join(", ")}</div>
      <div class="small">${typesText(v.vol_types)}</div>${extra}</div>`;
@@ -2701,6 +2733,60 @@ async function viewAdmin(){
     ${body || `<div class="card empty">${t("noItems")}</div>`}`;
 }
 
+/* ---------------- תמונות ---------------- */
+let PENDING_PHOTO; // undefined: no change · null: remove · string: new photo
+const photoField = (hintKey) => `<div class="field"><label>${t("ph_label")}</label>
+  <div class="photo-pick"><span class="avatar big" data-photo-uid="${esc(PROFILE?.id||"")}" data-photo-pick>👤</span>
+  <div class="row"><label class="btn ghost small" style="cursor:pointer">${t("ph_add")}<input type="file" accept="image/*" data-photo-input hidden></label>
+  <button type="button" class="btn ghost small" data-act="photo-remove" hidden>${t("ph_remove")}</button></div></div>
+  <div class="hint">${t(hintKey)}</div></div>`;
+function shrinkImage(file){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => {
+      const S = 256, s = Math.min(img.naturalWidth, img.naturalHeight);
+      if (!s){ URL.revokeObjectURL(url); rej(new Error("bad image")); return; }
+      const c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0,0,S,S);
+      g.drawImage(img, (img.naturalWidth-s)/2, (img.naturalHeight-s)/2, s, s, 0, 0, S, S);
+      URL.revokeObjectURL(url);
+      let q = 0.82, d = c.toDataURL("image/jpeg", q);
+      while (d.length > 60000 && q > 0.4){ q -= 0.1; d = c.toDataURL("image/jpeg", q); }
+      res(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad image")); };
+    img.src = url;
+  });
+}
+const okPhoto = (src) => typeof src === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src);
+function putPhoto(el, src){
+  if (!okPhoto(src)) return;
+  el.innerHTML = `<img src="${src}" alt="">`; el.hidden = false;
+  const pick = el.closest(".photo-pick"); if (pick){ const b = pick.querySelector('[data-act="photo-remove"]'); if (b) b.hidden = false; }
+  const uid = el.dataset.photoUid; if (uid) document.querySelectorAll(`[data-photo-btn="${CSS.escape(uid)}"]`).forEach(b => b.hidden = false);
+}
+async function hydratePhotos(){
+  const uidEls = [...document.querySelectorAll("[data-photo-uid]")], mEls = [...document.querySelectorAll("[data-photo-match]")];
+  try {
+    const ids = [...new Set(uidEls.map(e => e.dataset.photoUid).filter(Boolean))];
+    if (ids.length){ const map = await API.getPhotos(ids); uidEls.forEach(e => putPhoto(e, map[e.dataset.photoUid])); }
+    if (mEls.length){ const map = await API.matchPhotos(); mEls.forEach(e => putPhoto(e, map[e.dataset.photoMatch])); }
+  } catch(e){ console.warn("photos", e); }
+}
+async function savePendingPhoto(){
+  if (PENDING_PHOTO === undefined) return;
+  try { await API.setMyPhoto(PENDING_PHOTO); } catch(e){ console.warn("photo save", e); }
+  PENDING_PHOTO = undefined;
+}
+document.addEventListener("change", async (e) => {
+  const inp = e.target.closest && e.target.closest("[data-photo-input]"); if (!inp || !inp.files || !inp.files[0]) return;
+  try {
+    const d = await shrinkImage(inp.files[0]); PENDING_PHOTO = d;
+    const pick = inp.closest(".photo-pick"); const av = pick.querySelector("[data-photo-pick]"); putPhoto(av, d);
+  } catch(err){ toast(t("ph_bad")); }
+  inp.value = "";
+});
+
 /* כרטיס משתמש מלא ופרטי בקשה, לרכזים בלבד */
 const isCoordUser = () => PROFILE && ["coordinator","admin"].includes(PROFILE.role);
 const isAdminUser = () => PROFILE && PROFILE.role === "admin";
@@ -2716,7 +2802,7 @@ const contactLine = (p) => [
   p.email ? `<a href="mailto:${esc(p.email)}"><bdi class="ltr">${esc(p.email)}</bdi></a>` : "",
   (p.social_url||"").trim() ? socialA(p.social_url) : "",
 ].filter(Boolean).join(" · ");
-const whoBox = (kind, label, p, extra="") => `<div class="who ${kind}"><span class="rtag ${kind}">${label}</span> <b>${personLink(p)}</b> ${phoneB((p||{}).phone)}<div class="small" style="margin-top:4px">${contactLine(p||{})}</div>${extra}</div>`;
+const whoBox = (kind, label, p, extra="") => `<div class="who ${kind}"><span class="rtag ${kind}">${label}</span> <span class="avatar sm" data-photo-uid="${esc((p||{}).id||"")}" hidden></span><b>${personLink(p)}</b> ${phoneB((p||{}).phone)}<div class="small" style="margin-top:4px">${contactLine(p||{})}</div>${extra}</div>`;
 const reqDetails = (r) => `<dl class="kv">
   <dt>${t("genderPref")}</dt><dd>${t(r.gender_pref||"any")}</dd><dt>${t("passengers")}</dt><dd>${esc(r.people||1)}</dd>
   ${(r.languages||[]).length?`<dt>${t("languages")}</dt><dd>${r.languages.map(l=>t("l_"+l)).join(", ")}</dd>`:""}
@@ -2810,13 +2896,14 @@ async function viewPerson(){
     p.is_volunteer && p.vol_level===1 ? `<button class="btn green small" data-act="level" data-id="${p.id}" data-l="2">✓ ${t("verify")}</button>` : "",
     p.is_volunteer ? (p.vol_level===-1?`<button class="btn ghost small" data-act="level" data-id="${p.id}" data-l="1">${t("unblock")}</button>`:`<button class="btn danger small" data-act="level" data-id="${p.id}" data-l="-1">${t("block")}</button>`) : "",
     p.is_volunteer ? `<button class="btn ghost small" data-act="a-unvol" data-id="${p.id}">${t("a_unvol")}</button>` : "",
+    `<button class="btn ghost small" data-act="a-del-photo" data-id="${p.id}" data-photo-btn="${esc(p.id)}" hidden>${t("ph_remove")}</button>`,
     isAdminUser() && p.id !== PROFILE.id ? `<button class="btn danger small" data-act="a-del-user" data-id="${p.id}">${t("a_delUser")}</button>` : "",
   ].filter(Boolean).join("");
   const roleSel = isAdminUser() ? `<div class="grid2">
       ${field(t("roleT"), `<select name="role">${["user","coordinator","admin"].map(r=>`<option value="${r}" ${p.role===r?"selected":""}>${t(r==="user"?"a_role_user":"role_"+r)}</option>`).join("")}</select>`)}
       ${field(t("a_coordCities"), `<input type="text" name="coord_cities" value="${esc(citiesText(p.coord_cities))}">`)}
     </div>` : `<p class="hint">${t("a_adminOnly")}</p>`;
-  return back + `<div class="page-head"><div class="ic">${icon("people")}</div><h1><bdi>${esc(p.full_name||"—")}</bdi></h1></div>
+  return back + `<div class="page-head"><span class="avatar big" data-photo-uid="${esc(p.id)}" hidden></span><div class="ic" style="display:none"></div><h1><bdi>${esc(p.full_name||"—")}</bdi></h1></div>
   <div class="row" style="gap:6px;margin:-6px 0 12px">${p.is_volunteer?`<span class="rtag vol">${t("isVol")}</span> ${levelBadge(p)}`:""}${reqs.length?` <span class="rtag req">${t("isReq")}</span>`:""}${["coordinator","admin"].includes(p.role)?` <span class="badge green">${t("role_"+p.role)}</span>`:""}</div>
   <div class="card"><h3>${t("socialLink")}</h3>${social}
     <dl class="kv" style="margin-top:12px">
@@ -2837,7 +2924,7 @@ async function viewPerson(){
       ${row(t("carT"), p.has_car ? t("seatsN").replace("{n}", esc(p.car_seats||1)) : t("noCar"))}
       ${row(t("pledged"), p.pledged_at ? fmtDate(p.pledged_at) : "")}
     </dl></div>` : ""}
-  ${actions ? `<div class="card"><h3>${t("a_actionsT")}</h3><div class="row">${actions}</div></div>` : ""}
+  <div class="card"><h3>${t("a_actionsT")}</h3><div class="row">${actions}</div></div>
   ${reqs.length ? `<div class="card reqc"><h3>${t("asRequester")} (${reqs.length})</h3>${reqs.map(r => { const ms = d.matches.filter(m=>m.request_id===r.id && !["declined","cancelled"].includes(m.status));
       return `<div class="item"><div class="row" style="justify-content:space-between"><b>${reqLink(r)}</b><span class="badge">${t("st_"+r.status)}</span></div>
       <div class="small muted">${whenText(r)} · ${typesText(r.types)}</div>
@@ -2958,8 +3045,10 @@ async function render(){
     else content = await viewHome();
   } catch(e){ console.error(e); content = `<div class="notice err">${t("error")}</div>`; }
   const isHome = path === "" || !["login","request","volunteer","thanks-need","thanks-give","me","admin","safety","about","privacy","guide","terms","person","req"].includes(path);
+  PENDING_PHOTO = undefined;
   app.innerHTML = header() + (isHome ? `<main class="home">${content}</main>` : `<main><div class="wrap">${content}</div></main>`) + footer();
   bindForms();
+  hydratePhotos();
 }
 
 document.addEventListener("input", (e) => {
@@ -3076,7 +3165,6 @@ function bindForms(){
       if (!/\d{7,}/.test((o.phone||"").replace(/\D/g,""))) bad.push("phone");
       if (!arr("types").length) bad.push("types");
       if (!o.from_city?.trim()) bad.push("from_city");
-      if (!o.from_area?.trim()) bad.push("from_area");
       if (!o.to_city?.trim()) bad.push("to_city");
       if (rec){ if (!arr("days").length) bad.push("days"); }
       else { if (!o.date) bad.push("date"); if (!o.time) bad.push("time"); }
@@ -3092,6 +3180,7 @@ function bindForms(){
           days: rec ? arr("days").map(Number) : [], people: 1 + Math.max(0, parseInt(o.people||"0",10) || 0), gender_pref:o.gender_pref||"any",
           languages:arr("languages"), notes:(o.notes||"").trim(),
         });
+        await savePendingPhoto();
         go("thanks-need");
       } catch(err){ showError(err); btn.disabled = false; }
     });
@@ -3136,6 +3225,7 @@ function bindForms(){
           car_seats:o.has_car ? Math.max(1, parseInt(o.car_seats||"1",10)) : null,
           social_url:o.social_url.trim(), recommender:(o.recommender||"").trim(), pledged_at: PROFILE?.pledged_at || new Date().toISOString(),
         });
+        await savePendingPhoto();
         if (wasVol){ toast("✓"); go("me"); } else go("thanks-give");
       } catch(err){ showError(err); btn.disabled = false; }
     });
@@ -3218,6 +3308,8 @@ document.addEventListener("click", async (e) => {
     case "mail": location.href = "mailto:" + CONFIG.CONTACT.join("@"); break;
     case "propose": run(() => API.proposeMatch(b.dataset.r, b.dataset.v), "✓"); break;
     case "level": run(() => API.setLevel(id, parseInt(b.dataset.l,10)), "✓"); break;
+    case "photo-remove": { PENDING_PHOTO = null; const pick = b.closest(".photo-pick"); const av = pick && pick.querySelector("[data-photo-pick]"); if (av) av.textContent = "👤"; b.hidden = true; break; }
+    case "a-del-photo": if (await ask(t("ph_confirmRemove"))) run(() => API.adminDeletePhoto(id), "✓"); break;
     case "a-complete": if (await ask(t("a_confirmComplete"))) run(() => API.adminCompleteMatch(id), "✓"); break;
     case "a-cancel-match": if (await ask(t("confirmCancel"))) run(() => API.adminCancelMatch(id), "✓"); break;
     case "a-req-status": { const s = b.dataset.s; if (s === "cancelled" && !(await ask(t("a_confirmReqCancel")))) break; run(() => API.adminSetRequestStatus(id, s), "✓"); break; }
